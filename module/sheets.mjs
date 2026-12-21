@@ -1,4 +1,5 @@
 import { HM } from "./config.mjs";
+import { quickStart } from "./quickstart.mjs";
 import { rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -48,6 +49,46 @@ class HarrowmereActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       hmEditImage: HarrowmereActorSheet.#onEditImage
     }
   };
+
+  /** Our own drop handler, so dragging items in works the same on every Foundry version. */
+  async _hmDrop(event) {
+    const TE = foundry.applications.ux.TextEditor.implementation;
+    const data = TE.getDragEventData(event);
+    if (!data?.type) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const actor = this.document;
+    let docs = [];
+    if (data.type === "Item") {
+      const item = await Item.implementation.fromDropData(data);
+      if (!item || item.parent === actor) return;
+      docs = [item];
+    } else if (data.type === "Folder") {
+      const folder = await fromUuid(data.uuid);
+      if (folder?.type !== "Item") return;
+      docs = folder.contents?.length ? folder.contents : [];
+      if (folder.pack) docs = await Promise.all(docs.map(d => d.uuid ? fromUuid(d.uuid) : d));
+    } else return;
+    const create = [];
+    const upd = {};
+    for (const it of docs.filter(Boolean)) {
+      const obj = it.toObject();
+      delete obj._id; delete obj.folder;
+      if (actor.type === "villager" && it.type === "trait") {
+        if (it.system.kind === "boon" && !actor.system.boon) upd["system.boon"] = it.name;
+        if (it.system.kind === "burden" && !actor.system.burden) upd["system.burden"] = it.name;
+      }
+      // A second copy of gear just adds to the pile.
+      const same = actor.items.find(i => i.type === "gear" && it.type === "gear" && i.name === it.name);
+      if (same) { await same.update({ "system.quantity": same.system.quantity + (it.system.quantity || 1) }); continue; }
+      create.push(obj);
+    }
+    if (!foundry.utils.isEmpty(upd)) await actor.update(upd);
+    if (create.length) {
+      await actor.createEmbeddedDocuments("Item", create);
+      ui.notifications.info(`Added ${create.map(c => c.name).join(", ")} to ${actor.name}.`);
+    }
+  }
 
   _itemFrom(target) {
     const id = target.closest("[data-item-id]")?.dataset.itemId;
@@ -101,6 +142,12 @@ class HarrowmereActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   _onRender(context, options) {
     super._onRender?.(context, options);
+    const zone = this.element.querySelector(".hm-sheet");
+    if (zone && this.isEditable) {
+      zone.addEventListener("dragover", ev => { ev.preventDefault(); zone.classList.add("hm-dragover"); });
+      zone.addEventListener("dragleave", ev => { if (!zone.contains(ev.relatedTarget)) zone.classList.remove("hm-dragover"); });
+      zone.addEventListener("drop", ev => { zone.classList.remove("hm-dragover"); this._hmDrop(ev); });
+    }
     this.element.querySelectorAll("input.hm-equip").forEach(box => {
       box.addEventListener("change", ev => {
         ev.stopPropagation();
@@ -119,12 +166,14 @@ export class VillagerSheet extends HarrowmereActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["villager"],
     position: { width: 720, height: 860 },
-    actions: { hmTab: VillagerSheet.#onTab }
+    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart }
   };
 
   static PARTS = { sheet: { template: "systems/harrowmere/templates/villager.hbs", scrollable: [".hm-body"] } };
 
   _tab = "main";
+
+  static #onQuickStart() { if (this.isEditable) return quickStart(this.document); }
 
   static #onTab(event, target) {
     this._tab = target.dataset.tab;
@@ -147,7 +196,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
       gifts: of("gift").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.giftKinds[i.system.kind] ?? "" })),
       traits: of("trait").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.traitKinds[i.system.kind] ?? "" })),
       gear: of("gear"),
-      ranks: HM.ranks, paths: HM.paths,
+      ranks: HM.ranks, paths: HM.paths, blank: items.length === 0,
       ...ladderContext(actor)
     });
     return ctx;

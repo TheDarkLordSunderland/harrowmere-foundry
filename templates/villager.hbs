@@ -2,7 +2,8 @@
   <header class="hm-head">
     <img class="hm-portrait" src="{{actor.img}}" alt="" data-action="hmEditImage" title="Change portrait">
     <div class="hm-head-main">
-      <input class="hm-name" type="text" name="name" value="{{actor.name}}" placeholder="Name">
+      <div class="hm-name-row"><input class="hm-name" type="text" name="name" value="{{actor.name}}" placeholder="Name">
+        {{#if editable}}<button type="button" class="hm-quick-btn" data-action="quickStart" title="Roll a ready-to-play villager"><i class="fa-solid fa-dice"></i> Quick start</button>{{/if}}</div>
       <div class="hm-row">
         <label>Origin <input type="text" name="system.origin" value="{{system.origin}}" placeholder="Local or outsider"></label>
         <label>Profession <input type="text" name="system.profession" value="{{system.profession}}"></label>
@@ -26,6 +27,7 @@
   </nav>
 
   <section class="hm-body">
+    {{#if blank}}{{#if editable}}<div class="hm-banner"><b>New villager?</b> Press <a data-action="quickStart"><i class="fa-solid fa-dice"></i> Quick start</a> to roll one in a few seconds, or fill it in by hand. Drag gifts, boons, burdens and kit onto this sheet from the compendiums.</div>{{/if}}{{/if}}
     <div class="hm-tab {{#if (hmEq tab 'main')}}active{{/if}}" data-tab="main">
       <div class="hm-abilities">
         {{#each abilities}}

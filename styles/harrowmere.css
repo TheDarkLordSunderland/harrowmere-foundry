@@ -146,3 +146,10 @@
 .hm-ballad label { display: flex; align-items: center; gap: 2px; white-space: nowrap; font-size: 11px; }
 .hm-siege-foot { display: flex; gap: 6px; margin-top: 14px; border-top: 1px solid var(--hm-line); padding-top: 8px; }
 .hm-open-siege { width: auto; flex: 1 1 100%; }
+.hm-name-row { display: flex; gap: 8px; align-items: center; }
+.hm-name-row .hm-name { flex: 1; }
+.hm-quick-btn { flex: none; width: auto; line-height: 24px; font-size: 12px; }
+.hm-banner { border: 1.5px dashed var(--hm-red); background: #fff; padding: 6px 10px; margin-bottom: 8px; }
+.hm-dragover { outline: 3px dashed var(--hm-red); outline-offset: -6px; }
+.hm-quick .hm-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.hm-quick .hm-checks label { display: flex; align-items: center; gap: 4px; font-size: 12px; }
