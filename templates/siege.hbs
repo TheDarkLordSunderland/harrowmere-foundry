@@ -8,13 +8,39 @@
     <a class="hm-fire {{#if s.fire}}lit{{/if}}" {{#if gm}}data-action="fire"{{/if}} title="The tower fire">
       <i class="fa-solid fa-fire"></i> Tower fire {{#if s.fire}}lit{{else}}out{{/if}}</a>
     {{#if gm}}
-    <div class="hm-dread" title="Your Dread pool. It resets to one per player at the start of each phase.">
+    <div class="hm-dread" title="Your Dread pool. It resets each phase: one per player, six at most with seven or more players.">
       Dread <a data-action="track" data-key="dread" data-delta="-1">−</a><b>{{s.dread}}</b><a data-action="track" data-key="dread" data-delta="1">+</a>
       <label>Players <input type="number" data-hm-field="players" value="{{s.players}}" min="1"></label>
     </div>
-    <button type="button" class="hm-schemes-btn" data-action="schemes"><i class="fa-solid fa-dice"></i> Schemes step</button>
+    <button type="button" class="hm-schemes-btn" data-action="schemes" title="Resets Dread, restores Power at dawn, counts nights, rolls the schemes"><i class="fa-solid fa-forward-step"></i> Next phase{{#if nextLabel}}: {{nextLabel}}{{/if}}</button>
     {{/if}}
   </div>
+
+  {{#if gm}}
+  <div class="hm-gm-tools">
+    <button type="button" data-action="spawnWave"><i class="fa-solid fa-skull"></i> Send in a wave</button>
+    <button type="button" data-action="areaHit"><i class="fa-solid fa-burst"></i> Hit everything selected</button>
+    <button type="button" data-action="ledger"><i class="fa-solid fa-book-skull"></i> Rook's ledger</button>
+    <button type="button" data-action="seatWarboss"><i class="fa-solid fa-crown"></i> Warboss seat{{#if seatName}}: {{seatName}}{{/if}}</button>
+  </div>
+  {{/if}}
+
+  {{#if canWarband}}
+  <div class="hm-warband">
+    <h3 class="hm-h">Gutrakk's warband {{#if warboss}}<small>this panel is yours, warboss</small>{{else}}{{#if seatName}}<small>{{seatName}} commands it</small>{{/if}}{{/if}}</h3>
+    <div class="hm-warband-row">
+      <div class="hm-roar"><span class="hm-track-label">Roar</span>
+        <a data-action="warboss" data-op="roar" data-delta="-1" title="Spend one: rally a broken mob, or shrug off one hit">−</a>
+        <span class="hm-roar-cells">{{#each roarCells}}<span class="{{#if this}}on{{/if}}"></span>{{/each}}</span>
+        <a data-action="warboss" data-op="roar" data-delta="1" title="A villager went Down">+</a></div>
+      <div class="hm-plunder"><span class="hm-track-label">Plunder</span>
+        <a data-action="warboss" data-op="plunder" data-delta="-1">−</a><b>{{s.plunder}}</b><a data-action="warboss" data-op="plunder" data-delta="1">+</a></div>
+      {{#if bell}}<div class="hm-bell">{{{bell.svg}}}<span><b>Take the Bell</b><br>{{bell.filled}}/{{bell.segments}}</span>
+        <a data-action="warboss" data-op="bell" data-delta="-1">−</a><a data-action="warboss" data-op="bell" data-delta="1">+</a></div>{{/if}}
+    </div>
+    <p class="hm-hint">Gain a Roar each time a villager goes Down. Plunder: 15 on your first Grenn night, 25 in the finale. Your units and Mogrub's contraptions are in the Actors tab, in "Gutrakk's warband".</p>
+  </div>
+  {{/if}}
 
   <div class="hm-tracks">
     {{#each tracks}}

@@ -1,4 +1,6 @@
 import { HM } from "./config.mjs";
+import { spawnWave, areaHit, seatWarboss, isWarboss } from "./tools.mjs";
+import { Ledger } from "./ledger.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -21,7 +23,7 @@ const CLOCKS = [
 export function freshSiege() {
   return {
     version: 1,
-    phase: 0, fire: true, players: 9, dread: 9,
+    phase: 0, fire: true, players: 9, dread: 6, roar: 0, plunder: 15,
     walls: 10, stores: 10, courage: 10,
     places: [
       { name: "North Gate", state: 0 }, { name: "South Gate", state: 0 }, { name: "River Gate", state: 0 },
@@ -54,7 +56,25 @@ export function campaignSiege() {
 }
 
 export const Siege = {
-  get() { return foundry.utils.deepClone(game.settings.get(HM.id, "siege")); },
+  get() {
+    const s = foundry.utils.deepClone(game.settings.get(HM.id, "siege"));
+    s.roar ??= 0; s.plunder ??= 0;
+    return s;
+  },
+  /** Dread each phase: one per player, but six at most with seven or more (Running it for Nine). */
+  dreadFor(players) { return players >= 7 ? 6 : players; },
+  /** What the warboss may change: Roar, plunder and the Take the Bell clock. */
+  async warbossOp(op, delta) {
+    const s = this.get();
+    if (op === "roar") s.roar = Math.max(0, Math.min(6, s.roar + delta));
+    else if (op === "plunder") s.plunder = Math.max(0, s.plunder + delta);
+    else if (op === "bell") {
+      const c = s.clocks.find(x => x.name === "Take the Bell");
+      if (!c) return;
+      c.filled = Math.max(0, Math.min(c.segments, c.filled + delta));
+    } else return;
+    return this.set(s);
+  },
   async set(data) {
     if (!game.user.isGM) return ui.notifications.warn("Only the GM can change the siege board.");
     return game.settings.set(HM.id, "siege", data);
@@ -71,6 +91,10 @@ export const Siege = {
 export function registerSiegeSettings() {
   game.settings.register(HM.id, "siege", {
     scope: "world", config: false, type: Object, default: campaignSiege(),
+    onChange: () => SiegeBoard.instance?.render()
+  });
+  game.settings.register(HM.id, "warbossUser", {
+    scope: "world", config: false, type: String, default: "",
     onChange: () => SiegeBoard.instance?.render()
   });
 }
@@ -116,6 +140,11 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       balladAdd: SiegeBoard.#onBalladAdd,
       balladDelete: SiegeBoard.#onBalladDelete,
       schemes: SiegeBoard.#onSchemes,
+      warboss: SiegeBoard.#onWarboss,
+      spawnWave: () => spawnWave(),
+      areaHit: () => areaHit(),
+      ledger: () => Ledger.open(),
+      seatWarboss: () => seatWarboss(),
       reset: SiegeBoard.#onReset,
       setupWorld: () => game.harrowmere.setupWorld()
     }
@@ -126,6 +155,9 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext() {
     const s = Siege.get();
     const gm = game.user.isGM;
+    const warboss = isWarboss();
+    const seatId = game.settings.get(HM.id, "warbossUser");
+    const bell = s.clocks.find(c => c.name === "Take the Bell");
     const tracks = [
       ["walls", "Walls", "At 0 the enemy is inside: the last stand is in the church."],
       ["stores", "Stores", "Powder, food and timber. At 0 every gun gets one shot per scene."],
@@ -142,7 +174,11 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       svg: pie(c, gm)
     }));
     return {
-      gm, s,
+      gm, s, warboss, canWarband: gm || warboss,
+      seatName: game.users.get(seatId)?.name ?? "",
+      bell: bell ? { ...bell, svg: pie(bell, false) } : null,
+      roarCells: Array.from({ length: 6 }, (_, i) => i < s.roar),
+      nextLabel: HM.phases[s.phase + 1] ?? "",
       phaseLabel: HM.phases[s.phase] ?? "?",
       isNight: (s.phase % 2) === 1,
       tracks,
@@ -182,6 +218,14 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
     const s = Siege.get();
     s[target.dataset.key] = Number(target.dataset.i);
     return Siege.set(s);
+  }
+
+  static async #onWarboss(event, target) {
+    const op = target.dataset.op, delta = Number(target.dataset.delta);
+    if (game.user.isGM) return Siege.warbossOp(op, delta);
+    if (!isWarboss()) return;
+    if (!game.users.activeGM) return ui.notifications.warn("The GM needs to be online.");
+    game.socket.emit(`system.${HM.id}`, { type: "warboss", userId: game.user.id, op, delta });
   }
 
   static async #onFire() {
@@ -284,17 +328,59 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
     if (ok) return Siege.set(which === "fresh" ? freshSiege() : campaignSiege());
   }
 
-  /** The schemes step: move the phase, reset Dread, and roll every live clock in the open. */
+  /** Next phase: everything that changes when Day turns to Night or Night to Day, then the schemes. */
   static async #onSchemes() {
     const s = Siege.get();
+    if (s.phase >= HM.phases.length - 1) return ui.notifications.warn("That was the last phase on the board.");
+    const from = HM.phases[s.phase], to = HM.phases[s.phase + 1];
+    const dawn = s.phase % 2 === 1;
+    const dread = Siege.dreadFor(s.players);
     const ok = await foundry.applications.api.DialogV2.confirm({
-      window: { title: "The schemes step" },
-      content: `<p>Move from <b>${HM.phases[s.phase]}</b> to <b>${HM.phases[s.phase + 1] ?? "the end"}</b>, reset Dread to ${s.players}, tick Brandt's farm, and roll a d6 for every clock in play?</p>`,
+      window: { title: `Next phase: ${to}` },
+      content: `<p>Move from <b>${from}</b> to <b>${to}</b>?</p><ul>
+        <li>Dread resets to ${dread}.</li>
+        ${dawn ? "<li>Dawn: every villager gets their Power back, counts a night survived (and may rank up), and anyone with 3 deeds takes an improvement. Last night's Ballad reroll expires and a new verse is added.</li>"
+          : `<li>Nightfall.${s.fire ? "" : " The tower fire is out: Courage -2."}</li>`}
+        <li>Anyone Snafued shakes it off.</li>
+        <li>Brandt's farm ticks, and every clock in play rolls a d6 in the open.</li></ul>`,
       rejectClose: false
     });
     if (!ok) return;
-    s.phase = Math.min(HM.phases.length - 1, s.phase + 1);
-    s.dread = s.players;
+    s.phase += 1;
+    s.dread = dread;
+    const notes = [`Dread resets to ${dread}.`];
+
+    // Villagers
+    const villagers = game.actors.filter(a => a.type === "villager");
+    const improve = [], ranked = [];
+    for (const a of villagers) {
+      const sys = a.system, upd = {};
+      if (sys.wounds.value === 1) upd["system.wounds.value"] = 0;
+      if (dawn && sys.wounds.value < 5) {
+        if (sys.power.value < sys.power.max) upd["system.power.value"] = sys.power.max;
+        const nights = sys.nights + 1;
+        upd["system.nights"] = nights;
+        const rank = nights >= 2 ? (sys.rank === "captain" ? "captain" : "veteran") : "blooded";
+        if (rank !== sys.rank && HM.ranks[rank]) { upd["system.rank"] = rank; ranked.push(`${foundry.utils.escapeHTML(a.name)} is now ${HM.ranks[rank]}`); }
+        if (sys.deeds >= 3) { upd["system.deeds"] = 0; improve.push(foundry.utils.escapeHTML(a.name)); }
+      }
+      if (!foundry.utils.isEmpty(upd)) await a.update(upd);
+    }
+    if (dawn) {
+      notes.push("Dawn: every villager's Power is back. One knack each for surviving the night (or a path step).");
+      if (ranked.length) notes.push(ranked.join(". ") + ".");
+      if (improve.length) notes.push(`Three deeds, so an improvement now: ${improve.join(", ")}.`);
+      if (villagers.some(a => a.system.nights >= 3)) notes.push("Third night survived: a villager with Standing 14+ can be named Captain of the Gate by the council.");
+      s.ballad.forEach(b => b.used = true);
+      s.ballad.push({ night: from, villager: "", line: "", used: false });
+      notes.push(`The table writes a line of the Ballad for ${from}. That villager gets one reroll before the next dawn.`);
+      if (from === "Night 4" && !s.fire) notes.push("The tower fire was out at the end of Night 4: the army turns back.");
+    } else if (!s.fire) {
+      s.courage = Math.max(0, s.courage - 2);
+      notes.push("The tower fire is out as night falls: Courage -2.");
+    }
+
+    // The schemes
     const pub = [], gm = [];
     for (const c of s.clocks) {
       if (!c.active || c.filled >= c.segments) continue;
@@ -313,9 +399,10 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     await Siege.set(s);
     await ChatMessage.create({
-      speaker: { alias: "The schemes" },
-      content: `<div class="hm-roll hm-schemes"><header><h3>${HM.phases[s.phase]}</h3><span class="hm-target">the schemes step</span></header>
-        <p>Dread resets to ${s.players}.</p><ul>${pub.join("") || "<li>No clocks in play.</li>"}</ul>
+      speaker: { alias: "Harrowmere" },
+      content: `<div class="hm-roll hm-schemes"><header><h3>${dawn ? "Dawn" : "Nightfall"}: ${to}</h3><span class="hm-target">next phase</span></header>
+        ${notes.map(n => `<p>${n}</p>`).join("")}
+        <p><b>The schemes</b></p><ul>${pub.join("") || "<li>No clocks in play.</li>"}</ul>
         <p class="hm-parts">1-2: +1 · 3-5: +2 · 6: +3. Push a clock back one segment for each scheme you hinder.</p></div>`
     });
     if (gm.length) await ChatMessage.create({

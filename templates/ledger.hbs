@@ -1,0 +1,25 @@
+<div class="hm-ledger-body">
+  <p class="hm-hint">Rook writes down every gift he sees. Suspicion rising and gifts used are noted here automatically; delete what nobody saw. When the army comes, read it out and pass sentence.</p>
+  {{#each rows}}
+  <div class="hm-ledger-row {{#if dead}}dead{{/if}}">
+    <header>
+      <img src="{{img}}" alt="">
+      <b class="nm">{{name}}</b>
+      <span class="hm-pill"><span>Suspicion</span> <b>{{suspicion}}</b></span>
+      <span class="hm-pill"><span>Marks</span> <b>{{marks}}</b></span>
+      <select data-sentence="{{id}}">{{selectOptions ../sentences selected=sentence}}</select>
+    </header>
+    <ol>
+      {{#each entries}}
+      <li><span class="ph">{{phase}}</span> {{text}}{{#if susp}} <b>(+{{susp}})</b>{{/if}} <a data-action="remove" data-id="{{id}}" title="Strike it out"><i class="fa-solid fa-xmark"></i></a></li>
+      {{else}}<li class="hm-empty">Nothing written yet.</li>{{/each}}
+    </ol>
+    <div class="hm-ledger-add">
+      <input type="text" name="text" placeholder="What Rook saw or heard">
+      <input type="number" name="susp" value="0" title="Suspicion to add">
+      <button type="button" data-action="add" data-actor="{{id}}">Write it down</button>
+    </div>
+  </div>
+  {{else}}<p class="hm-empty">No villagers in this world yet.</p>{{/each}}
+  <footer class="hm-siege-foot"><button type="button" data-action="readAloud"><i class="fa-solid fa-scroll"></i> Read the ledger aloud</button></footer>
+</div>

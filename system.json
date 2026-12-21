@@ -2,7 +2,7 @@
   "id": "harrowmere",
   "title": "Hold the Line at Harrowmere",
   "description": "A cooperative siege game on Paranoia-style roll-under rules: villagers hold a backwater town for four nights until the king's army comes. Sheets with click-to-roll, the damage ladder, Grit and Dread, a shared siege board with the faction clocks, and the whole adventure's stat blocks.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"

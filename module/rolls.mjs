@@ -67,6 +67,7 @@ export async function rollCheck(o) {
   if (o.gift) {
     if (o.gift.backlashOn && n >= o.gift.backlashOn) lines.push(`<p class="hm-warn"><b>Backlash!</b> The gift turns on its user (${o.gift.backlashOn}-20).</p>`);
     if (mods.drain > 0) lines.push(`<p>Power drained: <b>${mods.drain}</b>. It comes back at dawn.</p>`);
+    if (complication && isVillager) lines.push(`<p class="hm-warn"><b>Backfire!</b> The gift goes wrong, and ${foundry.utils.escapeHTML(actor.name)} gains a Mark.</p>`);
   }
 
   // Damage
@@ -102,7 +103,8 @@ export async function rollCheck(o) {
     content,
     rolls: [roll],
     sound: CONFIG.sounds.dice,
-    flags: { harrowmere: { hit, targets, complication: complication && isVillager } }
+    flags: { harrowmere: { hit, targets, complication: complication && isVillager,
+      gift: o.gift && actor ? { actorId: actor.id, name: o.gift.name ?? o.label, backfire: complication } : null } }
   };
   ChatMessage.applyRollMode(msgData, game.settings.get("core", "rollMode"));
   await ChatMessage.create(msgData);
@@ -112,6 +114,7 @@ export async function rollCheck(o) {
     const upd = {};
     if (mods.ownGrit) upd["system.grit"] = Math.max(0, grit - mods.ownGrit);
     if (o.gift && mods.drain) upd["system.power.value"] = Math.max(0, (actor.system.power?.value ?? 0) - mods.drain);
+    if (o.gift && complication && isVillager) upd["system.marks"] = Math.min(10, actor.system.marks + 1);
     if (!foundry.utils.isEmpty(upd)) await actor.update(upd);
   }
   return { roll, total, margin, success, stylish, complication, hit };
@@ -218,6 +221,7 @@ export function rollGift(actor, item) {
   return rollCheck({
     actor, label, target,
     gift: {
+      name: item.name,
       drain: drainOptions.includes(s.drain) ? s.drain : drainOptions[0],
       drainOptions,
       tierLabels: s.tiers ? { 1: "gently", 3: "strongly", 5: "all-in" } : null,
@@ -243,7 +247,7 @@ export async function applyHit(hit, actors, opts = {}) {
   for (const actor of actors) {
     const s = actor.system;
     const r = resolveHit({
-      step: hit.step, ap: hit.ap, armour: s.armour ?? 0, protection: s.protection ?? 0,
+      step: hit.step, ap: hit.ap, armour: opts.ignoreArmour ? 0 : (s.armour ?? 0), protection: opts.ignoreArmour ? 0 : (s.protection ?? 0),
       current: s.wounds.value, ignore: s.ignore ?? 0, lives: s.lives ?? 1, killsTaken: s.killsTaken ?? 0,
       extraArmour: opts.extraArmour ?? 0, flesh: opts.flesh ?? 0
     });
@@ -339,6 +343,10 @@ export function registerChatListeners() {
 export function registerSocket() {
   game.socket.on(`system.${HM.id}`, async data => {
     if (game.users.activeGM?.id !== game.user.id) return;
+    if (data.type === "warboss") {
+      if (game.settings.get(HM.id, "warbossUser") !== data.userId) return;
+      return game.harrowmere.siege.warbossOp(data.op, data.delta);
+    }
     if (data.type === "applyHit") {
       const actors = [];
       for (const u of data.uuids) { const a = await fromUuid(u); if (a) actors.push(a); }

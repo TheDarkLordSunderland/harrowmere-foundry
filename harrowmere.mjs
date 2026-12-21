@@ -8,6 +8,8 @@ import { HarrowmereActor } from "./module/documents.mjs";
 import { VillagerSheet, NpcSheet, HarrowmereItemSheet } from "./module/sheets.mjs";
 import { rollCheck, applyHit, registerChatListeners, registerSocket } from "./module/rolls.mjs";
 import { Siege, SiegeBoard, registerSiegeSettings } from "./module/siege.mjs";
+import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss } from "./module/tools.mjs";
+import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
 const MAP = "systems/harrowmere/assets/harrowmere-map.webp";
 
@@ -36,7 +38,10 @@ Hooks.once("init", () => {
   Handlebars.registerHelper("hmEq", (a, b) => a === b);
 
   registerSiegeSettings();
+  registerLedgerSettings();
   registerChatListeners();
+  registerLedgerHooks();
+  registerHotbar();
   game.settings.register(HM.id, "setupDone", { scope: "world", config: false, type: Boolean, default: false });
 
   game.keybindings.register(HM.id, "siegeBoard", {
@@ -44,12 +49,19 @@ Hooks.once("init", () => {
     editable: [{ key: "KeyB", modifiers: ["Shift"] }],
     onDown: () => { SiegeBoard.open(); return true; }
   });
+  game.keybindings.register(HM.id, "areaHit", {
+    name: "Hit every selected token at once",
+    editable: [{ key: "KeyH", modifiers: ["Shift"] }],
+    onDown: () => { areaHit(); return true; }
+  });
 
-  game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld };
+  game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
+    spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open() };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
-    "systems/harrowmere/templates/clock.hbs"
+    "systems/harrowmere/templates/clock.hbs",
+    "systems/harrowmere/templates/ledger.hbs"
   ]);
 });
 
