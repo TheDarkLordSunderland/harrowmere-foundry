@@ -1,0 +1,27 @@
+{
+ "_id": "P1b6birxRZSpj2Rn",
+ "name": "Foresight",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): One friend rolls twice this round and keeps the better</p><p><b>Strongly</b> (drain 3): You and two friends do</p><p><b>All-in</b> (drain 5): Ask the GM one true question about the next scene</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 150,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!P1b6birxRZSpj2Rn",
+ "folder": "qzldfHKMB3MSD34r"
+}

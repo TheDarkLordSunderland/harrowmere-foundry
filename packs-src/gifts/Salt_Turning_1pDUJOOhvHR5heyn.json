@@ -1,0 +1,27 @@
+{
+ "_id": "1pDUJOOhvHR5heyn",
+ "name": "Salt-Turning",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Turn a cup of one thing to another: water to wine, powder to sand</p><p><b>Strongly</b> (drain 3): A door to stone, a cask to vinegar, a horse&#x27;s shoes to lead</p><p><b>All-in</b> (drain 5): Turn one person&#x27;s flesh to salt (W3K). +1 Suspicion every time</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 190,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!1pDUJOOhvHR5heyn",
+ "folder": "qzldfHKMB3MSD34r"
+}

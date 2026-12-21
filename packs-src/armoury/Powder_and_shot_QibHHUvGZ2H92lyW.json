@@ -1,0 +1,24 @@
+{
+ "_id": "QibHHUvGZ2H92lyW",
+ "name": "Powder and shot",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "2p",
+  "description": "<p>Ten shots</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 110,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!QibHHUvGZ2H92lyW",
+ "folder": "9321i6PbJ41Tg0xE"
+}

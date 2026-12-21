@@ -1,0 +1,331 @@
+import { HM } from "./config.mjs";
+
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+
+const CLOCKS = [
+  ["The Grenn", "Take the Bell", 8, false, true, "Full assault on the church tower, Gutrakk leading."],
+  ["The Hornkin", "Claim the Witch-Blood", 6, false, true, "They drag a touched villager into the forest."],
+  ["The Hornkin", "Wake the Relic", 8, false, false, "Ulmoth reaches the crypt; things from the Other Side pour through."],
+  ["The Gnawkin", "Undermine the Walls", 6, false, true, "A wall collapses (Walls -4); they swarm the cellars."],
+  ["Countess Varn", "The Tithe", 6, false, true, "Nine thralls open the River Gate at midnight."],
+  ["Ninefold Brotherhood", "Open the Gate", 6, true, false, "Cultists kill the guards and open the North Gate."],
+  ["Margravate of Ostrel", "Bleed the Crown", 8, true, true, "The bridge burns: the army arrives a phase late."],
+  ["Holy Office", "The Pyre", 6, true, false, "Rook arrives early, names one accused, starts his ledger."],
+  ["Freeholders' League", "Raise the Valley", 6, true, false, "Rebels arrive, but the army now sees a rebel town."],
+  ["The Thorn Court", "The Harvest", 4, false, false, "A night raid from the black ship takes captives."],
+  ["Brandt's farm", "The Quickening", 8, true, true, "The darkened birth (see its faction sheet). Ticks +1 every phase, no roll."]
+];
+
+/** A fresh siege, before Night 1. */
+export function freshSiege() {
+  return {
+    version: 1,
+    phase: 0, fire: true, players: 9, dread: 9,
+    walls: 10, stores: 10, courage: 10,
+    places: [
+      { name: "North Gate", state: 0 }, { name: "South Gate", state: 0 }, { name: "River Gate", state: 0 },
+      { name: "Barricade", state: 0 }, { name: "Church roof", state: 0 }, { name: "Bell tower and signal fire", state: 0 },
+      { name: "Granary (the stores)", state: 0 }, { name: "Armoury", state: 0 }, { name: "Watermill", state: 0 }
+    ],
+    clocks: CLOCKS.map(([faction, name, segments, hidden, active, when], i) => ({
+      id: foundry.utils.randomID(), faction, name, segments, filled: 0, hidden, active, when, auto: faction === "Brandt's farm"
+    })),
+    ballad: [],
+    chronicle: ""
+  };
+}
+
+/** Where John's table left off after the first session (21 December). */
+export function campaignSiege() {
+  const s = freshSiege();
+  s.phase = 1; // Night 1, about two-thirds through
+  const set = (name, st) => { const p = s.places.find(x => x.name === name); if (p) p.state = st; };
+  set("North Gate", 2); set("South Gate", 2); set("Church roof", 2); set("Barricade", 1); set("Granary (the stores)", 1);
+  const c = n => s.clocks.find(x => x.name === n);
+  c("Take the Bell").filled = 5;
+  c("The Tithe").filled = 2;
+  c("The Quickening").filled = 6;
+  s.chronicle = "Session 0 and Day 1 played. Bodies washed up by the river.\n"
+    + "Night 1, about two-thirds through: Grant destroyed the church roof. The North and South gates are wrecked. "
+    + "The warboss's scouting party did heavy damage to the walls and stores. Take the Bell reached 5 of 8.\n"
+    + "(Set Walls and Stores to match your paper board.)";
+  return s;
+}
+
+export const Siege = {
+  get() { return foundry.utils.deepClone(game.settings.get(HM.id, "siege")); },
+  async set(data) {
+    if (!game.user.isGM) return ui.notifications.warn("Only the GM can change the siege board.");
+    return game.settings.set(HM.id, "siege", data);
+  },
+  async adjust(key, delta) {
+    const s = this.get();
+    const max = ["walls", "stores", "courage"].includes(key) ? 10 : 99;
+    s[key] = Math.max(0, Math.min(max, (Number(s[key]) || 0) + delta));
+    return this.set(s);
+  },
+  open() { return SiegeBoard.open(); }
+};
+
+export function registerSiegeSettings() {
+  game.settings.register(HM.id, "siege", {
+    scope: "world", config: false, type: Object, default: campaignSiege(),
+    onChange: () => SiegeBoard.instance?.render()
+  });
+}
+
+/* -------------------------------------------- */
+
+function pie(clock, gm) {
+  const n = clock.segments, r = 46, c = 50;
+  let g = "";
+  for (let i = 0; i < n; i++) {
+    const a0 = i / n * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / n * 2 * Math.PI - Math.PI / 2;
+    const d = `M${c} ${c}L${(c + r * Math.cos(a0)).toFixed(2)} ${(c + r * Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(c + r * Math.cos(a1)).toFixed(2)} ${(c + r * Math.sin(a1)).toFixed(2)}Z`;
+    g += `<path d="${d}" class="seg ${i < clock.filled ? "filled" : ""}" ${gm ? `data-action="clockSeg" data-clock="${clock.id}" data-seg="${i}"` : ""}/>`;
+  }
+  return `<svg viewBox="0 0 100 100" class="hm-pie">${g}</svg>`;
+}
+
+export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
+  static instance = null;
+
+  static open() {
+    if (!this.instance) this.instance = new SiegeBoard();
+    return this.instance.render({ force: true });
+  }
+
+  static DEFAULT_OPTIONS = {
+    id: "harrowmere-siege",
+    classes: ["harrowmere", "hm-siege"],
+    window: { title: "The Siege of Harrowmere", icon: "fa-solid fa-chess-rook", resizable: true },
+    position: { width: 860, height: 820 },
+    actions: {
+      phase: SiegeBoard.#onPhase,
+      track: SiegeBoard.#onTrack,
+      cell: SiegeBoard.#onCell,
+      fire: SiegeBoard.#onFire,
+      place: SiegeBoard.#onPlace,
+      clockSeg: SiegeBoard.#onClockSeg,
+      clockFlag: SiegeBoard.#onClockFlag,
+      clockDelete: SiegeBoard.#onClockDelete,
+      clockEdit: SiegeBoard.#onClockEdit,
+      clockAdd: SiegeBoard.#onClockAdd,
+      placeAdd: SiegeBoard.#onPlaceAdd,
+      balladAdd: SiegeBoard.#onBalladAdd,
+      balladDelete: SiegeBoard.#onBalladDelete,
+      schemes: SiegeBoard.#onSchemes,
+      reset: SiegeBoard.#onReset,
+      setupWorld: () => game.harrowmere.setupWorld()
+    }
+  };
+
+  static PARTS = { board: { template: "systems/harrowmere/templates/siege.hbs", scrollable: [".hm-siege-body"] } };
+
+  async _prepareContext() {
+    const s = Siege.get();
+    const gm = game.user.isGM;
+    const tracks = [
+      ["walls", "Walls", "At 0 the enemy is inside: the last stand is in the church."],
+      ["stores", "Stores", "Powder, food and timber. At 0 every gun gets one shot per scene."],
+      ["courage", "Courage", "At 0 half the town flees and someone opens a gate."]
+    ].map(([key, label, hint]) => ({
+      key, label, hint, value: s[key],
+      cells: Array.from({ length: 11 }, (_, i) => ({ i, on: i <= s[key] && i > 0, cur: i === s[key] }))
+    }));
+    const clocks = s.clocks.filter(c => gm || c.active).map(c => ({
+      ...c,
+      shownName: !gm && c.hidden ? "A face-down scheme" : c.name,
+      shownFaction: !gm && c.hidden ? "Unknown" : c.faction,
+      full: c.filled >= c.segments,
+      svg: pie(c, gm)
+    }));
+    return {
+      gm, s,
+      phaseLabel: HM.phases[s.phase] ?? "?",
+      isNight: (s.phase % 2) === 1,
+      tracks,
+      places: s.places.map((p, i) => ({ ...p, i, label: HM.placeStates[p.state] ?? "Intact" })),
+      active: clocks.filter(c => c.active),
+      benched: clocks.filter(c => !c.active),
+      ballad: s.ballad.map((b, i) => ({ ...b, i })),
+      chronicleHTML: esc(s.chronicle).replace(/\n/g, "<br>")
+    };
+  }
+
+  _onRender(context, options) {
+    super._onRender?.(context, options);
+    if (!game.user.isGM) return;
+    // Text fields save on change.
+    this.element.querySelectorAll("[data-hm-field]").forEach(el => {
+      el.addEventListener("change", async () => {
+        const s = Siege.get();
+        const path = el.dataset.hmField;
+        let v = el.type === "checkbox" ? el.checked : el.value;
+        if (el.type === "number") v = Number(v) || 0;
+        foundry.utils.setProperty(s, path, v);
+        await Siege.set(s);
+      });
+    });
+  }
+
+  static async #onPhase(event, target) {
+    const s = Siege.get();
+    s.phase = Math.max(0, Math.min(HM.phases.length - 1, s.phase + Number(target.dataset.delta)));
+    return Siege.set(s);
+  }
+
+  static #onTrack(event, target) { return Siege.adjust(target.dataset.key, Number(target.dataset.delta)); }
+
+  static async #onCell(event, target) {
+    const s = Siege.get();
+    s[target.dataset.key] = Number(target.dataset.i);
+    return Siege.set(s);
+  }
+
+  static async #onFire() {
+    const s = Siege.get();
+    s.fire = !s.fire;
+    await Siege.set(s);
+    ChatMessage.create({ speaker: { alias: "Harrowmere" }, content: `<div class="hm-roll"><p><b>The tower fire is ${s.fire ? "lit" : "out"}.</b>${s.fire ? "" : " Out at night: Courage -2. Out at the end of Night 4: the army turns back."}</p></div>` });
+  }
+
+  static async #onPlace(event, target) {
+    const s = Siege.get();
+    const p = s.places[Number(target.dataset.i)];
+    if (event.shiftKey) { s.places.splice(Number(target.dataset.i), 1); return Siege.set(s); }
+    p.state = (p.state + 1) % HM.placeStates.length;
+    return Siege.set(s);
+  }
+
+  static async #onPlaceAdd() {
+    const s = Siege.get();
+    s.places.push({ name: "New place", state: 0 });
+    return Siege.set(s);
+  }
+
+  static async #onClockSeg(event, target) {
+    const s = Siege.get();
+    const c = s.clocks.find(x => x.id === target.dataset.clock);
+    if (!c) return;
+    const seg = Number(target.dataset.seg);
+    c.filled = c.filled === seg + 1 ? seg : seg + 1;
+    return Siege.set(s);
+  }
+
+  static async #onClockFlag(event, target) {
+    const s = Siege.get();
+    const c = s.clocks.find(x => x.id === target.dataset.clock);
+    if (!c) return;
+    const flag = target.dataset.flag;
+    c[flag] = !c[flag];
+    return Siege.set(s);
+  }
+
+  static async #onClockDelete(event, target) {
+    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Remove clock" }, content: "<p>Remove this clock?</p>", rejectClose: false });
+    if (!ok) return;
+    const s = Siege.get();
+    s.clocks = s.clocks.filter(x => x.id !== target.dataset.clock);
+    return Siege.set(s);
+  }
+
+  static async #onClockEdit(event, target) {
+    const s = Siege.get();
+    const c = s.clocks.find(x => x.id === target.dataset.clock);
+    if (!c) return;
+    const res = await foundry.applications.api.DialogV2.wait({
+      window: { title: "Edit clock" },
+      content: `<div class="hm-dialog">
+        <div class="form-group"><label>Faction</label><div class="form-fields"><input type="text" name="faction" value="${esc(c.faction)}"></div></div>
+        <div class="form-group"><label>Scheme</label><div class="form-fields"><input type="text" name="name" value="${esc(c.name)}"></div></div>
+        <div class="form-group"><label>Segments</label><div class="form-fields"><input type="number" name="segments" value="${c.segments}" min="2" max="12"></div></div>
+        <div class="form-group"><label>Filled</label><div class="form-fields"><input type="number" name="filled" value="${c.filled}" min="0" max="12"></div></div>
+        <div class="form-group"><label>When it fills</label><div class="form-fields"><input type="text" name="when" value="${esc(c.when)}"></div></div></div>`,
+      rejectClose: false,
+      buttons: [{ action: "ok", label: "Save", default: true, callback: (e, b) => {
+        const f = b.form.elements;
+        return { faction: f.faction.value, name: f.namedItem("name").value, segments: Math.max(2, Math.min(12, Number(f.segments.value) || 6)), filled: Math.max(0, Number(f.filled.value) || 0), when: f.when.value };
+      } }, { action: "cancel", label: "Cancel" }]
+    });
+    if (!res) return;
+    Object.assign(c, res);
+    c.filled = Math.min(c.filled, c.segments);
+    return Siege.set(s);
+  }
+
+  static async #onClockAdd() {
+    const s = Siege.get();
+    s.clocks.push({ id: foundry.utils.randomID(), faction: "Faction", name: "New scheme", segments: 6, filled: 0, hidden: false, active: true, when: "", auto: false });
+    return Siege.set(s);
+  }
+
+  static async #onBalladAdd() {
+    const s = Siege.get();
+    s.ballad.push({ night: HM.phases[s.phase] ?? "", villager: "", line: "", used: false });
+    return Siege.set(s);
+  }
+
+  static async #onBalladDelete(event, target) {
+    const s = Siege.get();
+    s.ballad.splice(Number(target.dataset.i), 1);
+    return Siege.set(s);
+  }
+
+  static async #onReset(event, target) {
+    const which = target.dataset.which;
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: "Reset the siege board" },
+      content: which === "fresh" ? "<p>Start a brand new siege? Every track and clock goes back to the start.</p>"
+        : "<p>Load where your table left off after the first session? This replaces the board.</p>",
+      rejectClose: false
+    });
+    if (ok) return Siege.set(which === "fresh" ? freshSiege() : campaignSiege());
+  }
+
+  /** The schemes step: move the phase, reset Dread, and roll every live clock in the open. */
+  static async #onSchemes() {
+    const s = Siege.get();
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: "The schemes step" },
+      content: `<p>Move from <b>${HM.phases[s.phase]}</b> to <b>${HM.phases[s.phase + 1] ?? "the end"}</b>, reset Dread to ${s.players}, tick Brandt's farm, and roll a d6 for every clock in play?</p>`,
+      rejectClose: false
+    });
+    if (!ok) return;
+    s.phase = Math.min(HM.phases.length - 1, s.phase + 1);
+    s.dread = s.players;
+    const pub = [], gm = [];
+    for (const c of s.clocks) {
+      if (!c.active || c.filled >= c.segments) continue;
+      const name = c.hidden ? "A face-down scheme" : `${esc(c.faction)}: ${esc(c.name)}`;
+      let add, rollTxt;
+      if (c.auto) { add = 1; rollTxt = "ticks"; }
+      else {
+        const r = await new Roll("1d6").evaluate();
+        add = r.total <= 2 ? 1 : r.total <= 5 ? 2 : 3;
+        rollTxt = `d6 ${r.total}`;
+      }
+      c.filled = Math.min(c.segments, c.filled + add);
+      const full = c.filled >= c.segments;
+      pub.push(`<li>${name}: ${rollTxt}, +${add} → <b>${c.filled}/${c.segments}</b>${full ? ` <b class="hm-full">FULL</b>` : ""}</li>`);
+      if (full) gm.push(`<li><b>${esc(c.name)}</b> fills this phase: ${esc(c.when)}</li>`);
+    }
+    await Siege.set(s);
+    await ChatMessage.create({
+      speaker: { alias: "The schemes" },
+      content: `<div class="hm-roll hm-schemes"><header><h3>${HM.phases[s.phase]}</h3><span class="hm-target">the schemes step</span></header>
+        <p>Dread resets to ${s.players}.</p><ul>${pub.join("") || "<li>No clocks in play.</li>"}</ul>
+        <p class="hm-parts">1-2: +1 · 3-5: +2 · 6: +3. Push a clock back one segment for each scheme you hinder.</p></div>`
+    });
+    if (gm.length) await ChatMessage.create({
+      speaker: { alias: "The schemes" }, whisper: ChatMessage.getWhisperRecipients("GM"),
+      content: `<div class="hm-roll"><header><h3>A clock is full</h3></header><ul>${gm.join("")}</ul><p>It happens now, in this phase. Then set it aside.</p></div>`
+    });
+  }
+
+  _onClose(options) {
+    super._onClose?.(options);
+    if (SiegeBoard.instance === this) SiegeBoard.instance = null;
+  }
+}

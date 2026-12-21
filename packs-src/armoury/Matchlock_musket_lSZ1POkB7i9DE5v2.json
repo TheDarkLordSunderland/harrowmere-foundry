@@ -1,0 +1,30 @@
+{
+ "_id": "lSZ1POkB7i9DE5v2",
+ "name": "Matchlock musket",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "M3K",
+  "skill": "Firearms",
+  "ability": "dex",
+  "ap": true,
+  "powder": "matchlock",
+  "attack": 0,
+  "reload": "2 rounds to reload",
+  "price": "6s",
+  "description": "<p>Specialty: Firearms.</p><p>Armour-piercing; 2 rounds to reload; damp powder fails on 15+</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 180,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!lSZ1POkB7i9DE5v2",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

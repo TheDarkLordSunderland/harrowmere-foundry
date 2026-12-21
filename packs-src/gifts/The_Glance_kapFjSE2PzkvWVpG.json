@@ -1,0 +1,27 @@
+{
+ "_id": "kapFjSE2PzkvWVpG",
+ "name": "The Glance",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "You forget something of your own: the GM picks",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>8.</b> Hold someone&#x27;s eyes and change their last few minutes of memory. They resist</p><p><i>Tell: You forget something of your own: the GM picks</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!kapFjSE2PzkvWVpG",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

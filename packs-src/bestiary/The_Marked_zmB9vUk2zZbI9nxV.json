@@ -1,0 +1,66 @@
+{
+ "_id": "zmB9vUk2zZbI9nxV",
+ "name": "The Marked",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "Men and worse",
+  "attack": 12,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 1,
+  "protection": 0,
+  "breaksAt": 6,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Claws W3K, plus one enemy gift</p><p>Darkened cultist. Witch-Scent smells them a street away.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "SfKfiTLs7JkU3G5C",
+ "sort": 20,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "The Marked",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!zmB9vUk2zZbI9nxV"
+}

@@ -1,0 +1,24 @@
+{
+ "_id": "WlrcLNyTtpGmUUDA",
+ "name": "Hallowing the Yard",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Lantern rite · Major",
+  "description": "<p><i>Lantern rite · Major</i></p><p><b>Needs:</b> Grave-salt and a full mass</p><p>The churchyard can&#x27;t be raised by the dead for the rest of the siege.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 20,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!WlrcLNyTtpGmUUDA",
+ "folder": "avnJJwexehcrhacd"
+}

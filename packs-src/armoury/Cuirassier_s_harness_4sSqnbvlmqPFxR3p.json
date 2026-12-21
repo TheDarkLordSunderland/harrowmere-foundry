@@ -1,0 +1,26 @@
+{
+ "_id": "4sSqnbvlmqPFxR3p",
+ "name": "Cuirassier's harness",
+ "type": "armour",
+ "img": "icons/svg/shield.svg",
+ "system": {
+  "rating": 4,
+  "protection": 0,
+  "equipped": true,
+  "price": "40s",
+  "description": "<p>-2 Stealth, and -2 to run, climb or swim</p><p>Guns and crossbows halve armour, rounding down.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!4sSqnbvlmqPFxR3p",
+ "folder": "6LulIGCWo1q9n0LY"
+}

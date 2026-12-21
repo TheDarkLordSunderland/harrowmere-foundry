@@ -1,0 +1,24 @@
+{
+ "_id": "eiJGMgFFte1oWi2a",
+ "name": "Scar: the limp",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "scar",
+  "cost": "",
+  "description": "<p>You can&#x27;t win a race. You also can&#x27;t be knocked Prone, and you never break while your band holds.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 20,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!eiJGMgFFte1oWi2a",
+ "folder": "J7v75WbralnkJpM8"
+}

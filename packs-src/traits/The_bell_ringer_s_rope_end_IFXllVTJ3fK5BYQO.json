@@ -1,0 +1,24 @@
+{
+ "_id": "IFXllVTJ3fK5BYQO",
+ "name": "The bell-ringer's rope-end",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>13.</b> Once, ring any bell with it: every Hornkin in earshot resists or flees.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 120,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!IFXllVTJ3fK5BYQO",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

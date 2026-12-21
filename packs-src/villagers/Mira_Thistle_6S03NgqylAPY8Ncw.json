@@ -1,0 +1,265 @@
+{
+ "_id": "6S03NgqylAPY8Ncw",
+ "name": "Mira Thistle",
+ "type": "villager",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "origin": "Outsider, cunning-woman",
+  "profession": "Hedge-witch",
+  "abilities": {
+   "str": {
+    "value": 4
+   },
+   "dex": {
+    "value": 7
+   },
+   "con": {
+    "value": 5
+   },
+   "int": {
+    "value": 7
+   },
+   "wis": {
+    "value": 10
+   },
+   "cha": {
+    "value": 7
+   }
+  },
+  "power": {
+   "value": 14,
+   "max": 14
+  },
+  "standing": 4,
+  "suspicion": 2,
+  "marks": 0,
+  "grit": 15,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "armourBase": 0,
+  "protectionBase": 0,
+  "rank": "",
+  "nights": 0,
+  "deeds": 0,
+  "path": "",
+  "devotion": 0,
+  "silver": "",
+  "boon": "Lucky Charm (the cat)",
+  "burden": "Hothead",
+  "quirk": "Talks to her cat, Grimalkin, and sometimes waits for an answer",
+  "hope": "To stop hiding what you are.",
+  "kin": "Your sister Bryony, also a witch, who doesn't approve of this at all.",
+  "secret": "Your grandmother walked out of the deep forest. The Hornkin can smell that blood, and their Bray-Seer has been calling your name in your dreams.",
+  "scars": "",
+  "gear": "3 healing poultices (+2 Wisdom to heal), charms against the evil eye, a black cat.",
+  "biography": ""
+ },
+ "items": [
+  {
+   "_id": "D4NgyhrxVScycCTd",
+   "name": "Herbs and Poultices",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "wis",
+    "kind": "common",
+    "flat": 14,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!6S03NgqylAPY8Ncw.D4NgyhrxVScycCTd"
+  },
+  {
+   "_id": "okyUHfj8nhkRuSON",
+   "name": "Hiding in Plain Sight",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "dex",
+    "kind": "common",
+    "flat": 11,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 1,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!6S03NgqylAPY8Ncw.okyUHfj8nhkRuSON"
+  },
+  {
+   "_id": "mFVmH6M0i11fbgIX",
+   "name": "Charms and Curse-Lore",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "int",
+    "kind": "common",
+    "flat": 11,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 2,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!6S03NgqylAPY8Ncw.mFVmH6M0i11fbgIX"
+  },
+  {
+   "_id": "0gpoIfcqoBm0ghFO",
+   "name": "Midwifery",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "wis",
+    "kind": "narrow",
+    "flat": 16,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 3,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!6S03NgqylAPY8Ncw.0gpoIfcqoBm0ghFO"
+  },
+  {
+   "_id": "AesUwywjqsXjxSig",
+   "name": "Blades",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "str",
+    "kind": "weakness",
+    "flat": 1,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 4,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!6S03NgqylAPY8Ncw.AesUwywjqsXjxSig"
+  },
+  {
+   "_id": "dYsRqLSBSp8aLdD8",
+   "name": "Herb knife",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W4M",
+    "skill": "Blades",
+    "ability": "str",
+    "ap": false,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": "<p>Easy to hide</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 5,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!6S03NgqylAPY8Ncw.dYsRqLSBSp8aLdD8"
+  },
+  {
+   "_id": "UvtewzELdpsL7roZ",
+   "name": "Cunning-craft",
+   "type": "gift",
+   "img": "icons/svg/aura.svg",
+   "system": {
+    "kind": "cunning",
+    "tell": "",
+    "drain": 1,
+    "tiers": true,
+    "roll": "power",
+    "description": "<p>Cunning-craft. Mend: heal 1 step (strong 2, all-in all). Fog-Call: fog over a street (all-in: the town). Overhear: read one visible person&#x27;s surface thoughts. Gentle drain 1, strong 3, all-in 5. 18-20 = backlash.</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 6,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!6S03NgqylAPY8Ncw.UvtewzELdpsL7roZ"
+  }
+ ],
+ "effects": [],
+ "folder": null,
+ "sort": 40,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Mira Thistle",
+  "actorLink": true,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!6S03NgqylAPY8Ncw"
+}

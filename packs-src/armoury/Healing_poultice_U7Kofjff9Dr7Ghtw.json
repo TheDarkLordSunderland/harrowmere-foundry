@@ -1,0 +1,24 @@
+{
+ "_id": "U7Kofjff9Dr7Ghtw",
+ "name": "Healing poultice",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "3p",
+  "description": "<p>+2 to one Wisdom (healing) roll</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!U7Kofjff9Dr7Ghtw",
+ "folder": "9321i6PbJ41Tg0xE"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "FB8aUJJlupKOzsC1",
+ "name": "Witch-Scent",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your nose bleeds",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>8.</b> Smell the darkened, cultists and lies within a street&#x27;s length</p><p><i>Tell: Your nose bleeds</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!FB8aUJJlupKOzsC1",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

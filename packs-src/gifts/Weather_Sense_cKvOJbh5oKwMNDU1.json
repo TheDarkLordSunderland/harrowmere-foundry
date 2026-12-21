@@ -1,0 +1,27 @@
+{
+ "_id": "cKvOJbh5oKwMNDU1",
+ "name": "Weather Sense",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your hair stirs in still air",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>18.</b> Know tomorrow&#x27;s weather. Nudge today&#x27;s one step: clear the smoke, thicken a fog, start a drizzle</p><p><i>Tell: Your hair stirs in still air</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 170,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!cKvOJbh5oKwMNDU1",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "6QcibPhkQm9vymG3",
+ "name": "Dream-Walk",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "You talk in your sleep, in their voice",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>14.</b> Send a dream, or a message, to one sleeping person you know. Or step into their dream and see it</p><p><i>Tell: You talk in your sleep, in their voice</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 130,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!6QcibPhkQm9vymG3",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

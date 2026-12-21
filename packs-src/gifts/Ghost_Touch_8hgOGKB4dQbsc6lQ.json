@@ -1,0 +1,27 @@
+{
+ "_id": "8hgOGKB4dQbsc6lQ",
+ "name": "Ghost-Touch",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your hands go cold and blue",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>17.</b> For a scene, touch, grab and hurt the dead and things from the Other Side as if they were solid, and hear the newly dead</p><p><i>Tell: Your hands go cold and blue</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 160,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!8hgOGKB4dQbsc6lQ",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

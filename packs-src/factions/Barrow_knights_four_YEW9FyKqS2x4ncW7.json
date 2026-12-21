@@ -1,0 +1,66 @@
+{
+ "_id": "YEW9FyKqS2x4ncW7",
+ "name": "Barrow knights, four",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "Countess Ysolde Varn",
+  "attack": 13,
+  "damage": "W2K",
+  "ap": false,
+  "armour": 4,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": true,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Rusted swords W2K</p><p>Long-dead knights from the churchyard's oldest graves. Only rise if the churchyard is fouled or she reaches it</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "aXiuwKkmsA8snbBm",
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Barrow knights, four",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!YEW9FyKqS2x4ncW7"
+}

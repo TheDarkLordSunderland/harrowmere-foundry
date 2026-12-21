@@ -1,0 +1,27 @@
+{
+ "_id": "tA6BGYTEKxX2mBeb",
+ "name": "Mend",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Heal 1 step</p><p><b>Strongly</b> (drain 3): Heal 2 steps</p><p><b>All-in</b> (drain 5): Heal one person fully, or 1 step on everyone nearby</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!tA6BGYTEKxX2mBeb",
+ "folder": "qzldfHKMB3MSD34r"
+}

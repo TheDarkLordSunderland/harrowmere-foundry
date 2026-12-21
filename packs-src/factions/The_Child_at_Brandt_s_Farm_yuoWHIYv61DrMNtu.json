@@ -1,0 +1,17 @@
+{
+ "_id": "yuoWHIYv61DrMNtu",
+ "name": "The Child at Brandt's Farm",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 13000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!yuoWHIYv61DrMNtu",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

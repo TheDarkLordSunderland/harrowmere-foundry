@@ -1,0 +1,24 @@
+{
+ "_id": "Wa6rtfB7vofhUS2i",
+ "name": "Thorn of the Other Side",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "Liber Chaotica step 2",
+  "description": "<p>Black thorns grow over the barricade overnight. Anything climbing takes W3K. Every night it stands, Courage -1 and someone in town gains a Mark.</p><p><b>Needs:</b> Liber Chaotica step 2, and a band for a phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 530,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Wa6rtfB7vofhUS2i",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "wyzlRejGuGF9zXB7",
+ "name": "Iron-Whisper",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "You mutter prayers nobody taught you. The Holy Office burns this one on sight: +2 Suspicion if it's known",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>20.</b> Guns, locks, clocks and cannon listen to you: a gun fires itself, a lock opens, a cannon won&#x27;t fire</p><p><i>Tell: You mutter prayers nobody taught you. The Holy Office burns this one on sight: +2 Suspicion if it&#x27;s known</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 190,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!wyzlRejGuGF9zXB7",
+ "folder": "TmlebOsXKodYMCZ3"
+}

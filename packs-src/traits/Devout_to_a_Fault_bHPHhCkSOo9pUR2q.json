@@ -1,0 +1,24 @@
+{
+ "_id": "bHPHhCkSOo9pUR2q",
+ "name": "Devout to a Fault",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "burden",
+  "cost": "",
+  "description": "<p>You won&#x27;t lie to a priest or a witchfinder</p><p><i>Play it well: +3 Grit a session.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 60,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!bHPHhCkSOo9pUR2q",
+ "folder": "EyU1lPtpVjxZ1YEa"
+}

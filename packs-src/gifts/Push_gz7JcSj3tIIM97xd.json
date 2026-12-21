@@ -1,0 +1,27 @@
+{
+ "_id": "gz7JcSj3tIIM97xd",
+ "name": "Push",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Shove one person (S4W)</p><p><b>Strongly</b> (drain 3): Throw one person or burst a door (W4M)</p><p><b>All-in</b> (drain 5): Flatten a whole mob (W3K)</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!gz7JcSj3tIIM97xd",
+ "folder": "qzldfHKMB3MSD34r"
+}

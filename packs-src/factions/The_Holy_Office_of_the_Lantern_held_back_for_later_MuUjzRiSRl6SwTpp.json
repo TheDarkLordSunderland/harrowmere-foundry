@@ -1,0 +1,17 @@
+{
+ "_id": "MuUjzRiSRl6SwTpp",
+ "name": "The Holy Office of the Lantern: held back for later nights",
+ "type": "Actor",
+ "folder": "DiHxUorkX0437ilC",
+ "sorting": "m",
+ "sort": 900,
+ "color": "#7a1015",
+ "flags": {},
+ "description": "",
+ "_key": "!folders!MuUjzRiSRl6SwTpp",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

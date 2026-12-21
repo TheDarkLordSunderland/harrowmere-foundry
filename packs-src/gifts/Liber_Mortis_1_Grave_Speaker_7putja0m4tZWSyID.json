@@ -1,0 +1,27 @@
+{
+ "_id": "7putja0m4tZWSyID",
+ "name": "Liber Mortis 1: Grave-Speaker",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "wis",
+  "description": "<p><b>Power.</b> Ask a corpse three questions, once per scene. It must answer.</p><p><b>Rite.</b> Foul the Ground (Major): one area becomes fouled ground. Needed before you can raise the dead outside the churchyard.</p><p><i>Led on Wisdom or Power. A book of the grave, from the marsh castle&#x27;s library.</i></p><p><b>Price:</b> +1 Mark at each step. Dogs and horses won't go near you. Something old in the marsh hears every rite you work.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 201,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!7putja0m4tZWSyID",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

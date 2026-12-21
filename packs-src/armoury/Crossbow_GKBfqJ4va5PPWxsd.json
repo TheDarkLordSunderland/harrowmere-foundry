@@ -1,0 +1,30 @@
+{
+ "_id": "GKBfqJ4va5PPWxsd",
+ "name": "Crossbow",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3K",
+  "skill": "Bows",
+  "ability": "dex",
+  "ap": true,
+  "powder": "none",
+  "attack": 0,
+  "reload": "1 round to reload",
+  "price": "4s",
+  "description": "<p>Specialty: Bows.</p><p>Armour-piercing; 1 round to reload</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 150,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!GKBfqJ4va5PPWxsd",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

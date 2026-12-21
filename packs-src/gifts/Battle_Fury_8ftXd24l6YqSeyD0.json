@@ -1,0 +1,27 @@
+{
+ "_id": "8ftXd24l6YqSeyD0",
+ "name": "Battle-Fury",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "You froth, and laugh at things that aren't funny",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>1.</b> For a scene, Strength and Dexterity +4 and you shrug off Snafued. When it ends you are Wounded from the strain</p><p><i>Tell: You froth, and laugh at things that aren&#x27;t funny</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!8ftXd24l6YqSeyD0",
+ "folder": "TmlebOsXKodYMCZ3"
+}

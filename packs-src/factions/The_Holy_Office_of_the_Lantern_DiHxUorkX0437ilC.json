@@ -1,0 +1,17 @@
+{
+ "_id": "DiHxUorkX0437ilC",
+ "name": "The Holy Office of the Lantern",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 6000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!DiHxUorkX0437ilC",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

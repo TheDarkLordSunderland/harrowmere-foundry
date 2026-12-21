@@ -1,0 +1,27 @@
+{
+ "_id": "8aWEriLikwwM8aSL",
+ "name": "Rust-Hand",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Your sweat runs orange",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>3.</b> Your touch rusts iron to flakes: a lock, a blade, a gun barrel, or one point off a foe&#x27;s armour for good</p><p><i>Tell: Your sweat runs orange</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 20,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!8aWEriLikwwM8aSL",
+ "folder": "TmlebOsXKodYMCZ3"
+}

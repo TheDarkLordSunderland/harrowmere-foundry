@@ -1,0 +1,27 @@
+{
+ "_id": "fPMJ9HhNnxAzamQe",
+ "name": "Glamour",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): One person finds you charming: Charisma +4 with them for a scene</p><p><b>Strongly</b> (drain 3): A whole room hangs on your words. Nobody will attack you unless they resist</p><p><b>All-in</b> (drain 5): A crowd will follow you anywhere, until dawn</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!fPMJ9HhNnxAzamQe",
+ "folder": "qzldfHKMB3MSD34r"
+}

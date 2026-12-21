@@ -1,0 +1,27 @@
+{
+ "_id": "SHJi1mOUZ1mrIvio",
+ "name": "Liber Chaotica 2: Changed",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>Power.</b> A second gift: roll on the Stranger gifts table, and gain a Mark.</p><p><b>Rite.</b> Desecrate (Major): one area becomes fouled ground, and blessed things don&#x27;t work there: no medals, no holy water, no Lantern rites.</p><p><i>Led on Power. The book of the Other Side, passed hand to hand by those who wear ordinary faces.</i></p><p><b>Price:</b> +1 Mark at each step. At step 3, the GM gets one free complication against you each session. The ones who wear ordinary faces will think you're one of them.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 302,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!SHJi1mOUZ1mrIvio",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

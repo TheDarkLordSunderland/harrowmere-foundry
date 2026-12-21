@@ -1,0 +1,240 @@
+{
+  "id": "harrowmere",
+  "title": "Hold the Line at Harrowmere",
+  "description": "A cooperative siege game on Paranoia-style roll-under rules: villagers hold a backwater town for four nights until the king's army comes. Sheets with click-to-roll, the damage ladder, Grit and Dread, a shared siege board with the faction clocks, and the whole adventure's stat blocks.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "John's table"
+    }
+  ],
+  "esmodules": [
+    "harrowmere.mjs"
+  ],
+  "styles": [
+    "styles/harrowmere.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "villager": {
+        "htmlFields": [
+          "biography",
+          "gear"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "notes"
+        ]
+      }
+    },
+    "Item": {
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armour": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "specialty": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gift": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gear": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "villagers",
+      "label": "Pregenerated villagers",
+      "type": "Actor",
+      "path": "packs/villagers",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "bestiary",
+      "label": "GM roster: mobs, bands and beasts",
+      "type": "Actor",
+      "path": "packs/bestiary",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "factions",
+      "label": "Factions (GM, secret)",
+      "type": "Actor",
+      "path": "packs/factions",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "warband",
+      "label": "Gutrakk's warband (guest warboss)",
+      "type": "Actor",
+      "path": "packs/warband",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "armoury",
+      "label": "Armoury and market",
+      "type": "Item",
+      "path": "packs/armoury",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "gifts",
+      "label": "Gifts, cunning-craft and path powers",
+      "type": "Item",
+      "path": "packs/gifts",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "traits",
+      "label": "Boons, burdens, knacks, rites and works",
+      "type": "Item",
+      "path": "packs/traits",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "rules",
+      "label": "Rules for players",
+      "type": "JournalEntry",
+      "path": "packs/rules",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "gm-guide",
+      "label": "GM guide (secret)",
+      "type": "JournalEntry",
+      "path": "packs/gm-guide",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "macros",
+      "label": "Harrowmere macros",
+      "type": "Macro",
+      "path": "packs/macros",
+      "system": "harrowmere",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Harrowmere: for everyone",
+      "sorting": "m",
+      "color": "#3f5f3a",
+      "packs": [
+        "villagers",
+        "armoury",
+        "gifts",
+        "traits",
+        "rules",
+        "macros"
+      ]
+    },
+    {
+      "name": "Harrowmere: GM only",
+      "sorting": "m",
+      "color": "#7a1015",
+      "packs": [
+        "gm-guide",
+        "factions",
+        "bestiary",
+        "warband"
+      ]
+    }
+  ],
+  "grid": {
+    "type": 0,
+    "distance": 1,
+    "units": "yd"
+  },
+  "primaryTokenAttribute": "wounds",
+  "secondaryTokenAttribute": "power",
+  "initiative": "@init",
+  "socket": true,
+  "background": "systems/harrowmere/assets/harrowmere-map.webp",
+  "url": "https://github.com/TheDarkLordSunderland/harrowmere-foundry",
+  "manifest": "https://raw.githubusercontent.com/TheDarkLordSunderland/harrowmere-foundry/main/system.json",
+  "download": "https://github.com/TheDarkLordSunderland/harrowmere-foundry/raw/main/dist/harrowmere.zip"
+}

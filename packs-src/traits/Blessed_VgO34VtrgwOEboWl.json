@@ -1,0 +1,24 @@
+{
+ "_id": "VgO34VtrgwOEboWl",
+ "name": "Blessed",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "boon",
+  "cost": "",
+  "description": "<p>Holy medals and relics in your hands protect at 3 instead of 2</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 60,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!VgO34VtrgwOEboWl",
+ "folder": "Qe0Au4KGJkXKJnz7"
+}

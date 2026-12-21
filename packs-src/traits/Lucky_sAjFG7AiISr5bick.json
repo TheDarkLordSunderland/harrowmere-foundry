@@ -1,0 +1,24 @@
+{
+ "_id": "sAjFG7AiISr5bick",
+ "name": "Lucky",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "knack",
+  "cost": "",
+  "description": "<p>+1 Grit at the start of every scene.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 90,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!sAjFG7AiISr5bick",
+ "folder": "GiAS055kThVLf4w2"
+}

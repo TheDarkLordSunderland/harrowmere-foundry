@@ -1,0 +1,66 @@
+{
+ "_id": "BLGlxxvVI96W11JU",
+ "name": "The peasant host",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Freeholders' League",
+  "attack": 9,
+  "damage": "W4K",
+  "ap": false,
+  "armour": 1,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": true,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Flails and pitchforks W4K</p><p>Three hundred angry farmers. Arrives only if the clock fills. Turns a lost night into a won one, and makes Harrowmere a rebel town for good</p><p><b>Secret:</b> Mags is touched herself (Hare's Coat). If Rook finds out, the League will try to break her out, whatever it costs the town.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "0zSxh86h7EKSFIlX",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "The peasant host",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!BLGlxxvVI96W11JU"
+}

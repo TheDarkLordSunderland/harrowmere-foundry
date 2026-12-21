@@ -1,0 +1,24 @@
+{
+ "_id": "2loNem49pd9zR5ft",
+ "name": "Well Liked",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "boon",
+  "cost": "",
+  "description": "<p>+3 Standing</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!2loNem49pd9zR5ft",
+ "folder": "Qe0Au4KGJkXKJnz7"
+}

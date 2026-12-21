@@ -1,0 +1,17 @@
+{
+ "_id": "6LulIGCWo1q9n0LY",
+ "name": "Armour",
+ "type": "Item",
+ "folder": null,
+ "sorting": "m",
+ "sort": 100,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!6LulIGCWo1q9n0LY",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

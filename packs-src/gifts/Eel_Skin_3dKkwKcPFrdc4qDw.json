@@ -1,0 +1,27 @@
+{
+ "_id": "3dKkwKcPFrdc4qDw",
+ "name": "Eel-Skin",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Your joints bend the wrong way, and you smell of the river",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>15.</b> Slip any grip, rope or manacle. Squeeze through any gap a cat could</p><p><i>Tell: Your joints bend the wrong way, and you smell of the river</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 140,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!3dKkwKcPFrdc4qDw",
+ "folder": "TmlebOsXKodYMCZ3"
+}

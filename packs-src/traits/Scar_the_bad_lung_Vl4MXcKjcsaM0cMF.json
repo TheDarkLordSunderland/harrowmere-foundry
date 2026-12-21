@@ -1,0 +1,24 @@
+{
+ "_id": "Vl4MXcKjcsaM0cMF",
+ "name": "Scar: the bad lung",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "scar",
+  "cost": "",
+  "description": "<p>-2 Constitution in smoke. You hear the drums coming a round before anyone else.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Vl4MXcKjcsaM0cMF",
+ "folder": "J7v75WbralnkJpM8"
+}

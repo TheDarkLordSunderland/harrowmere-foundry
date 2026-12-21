@@ -1,0 +1,17 @@
+{
+ "_id": "Vqk4CQH3SysZfCFs",
+ "name": "The King's Relief Army",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 9000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!Vqk4CQH3SysZfCFs",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

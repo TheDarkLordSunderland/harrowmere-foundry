@@ -1,0 +1,24 @@
+{
+ "_id": "GS50xSzBdW5PiW0I",
+ "name": "Lucky Charm",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "boon",
+  "cost": "",
+  "description": "<p>Once per session, re-roll any one die</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!GS50xSzBdW5PiW0I",
+ "folder": "Qe0Au4KGJkXKJnz7"
+}

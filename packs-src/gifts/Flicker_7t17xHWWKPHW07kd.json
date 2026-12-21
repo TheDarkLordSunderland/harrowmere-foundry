@@ -1,0 +1,27 @@
+{
+ "_id": "7t17xHWWKPHW07kd",
+ "name": "Flicker",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "A clap like thunder and a smell of storms",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>13.</b> Vanish and reappear anywhere you can see, within a bowshot. Backfires take you somewhere else</p><p><i>Tell: A clap like thunder and a smell of storms</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 120,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!7t17xHWWKPHW07kd",
+ "folder": "TmlebOsXKodYMCZ3"
+}

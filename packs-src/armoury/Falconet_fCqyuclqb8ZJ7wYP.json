@@ -1,0 +1,30 @@
+{
+ "_id": "fCqyuclqb8ZJ7wYP",
+ "name": "Falconet",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "D2K",
+  "skill": "Gunnery",
+  "ability": "str",
+  "ap": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "4 rounds to reload",
+  "price": "the town's",
+  "description": "<p>Specialty: Gunnery.</p><p>Wall cannon. Hits a whole mob; crew of two; 4 rounds to reload</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 210,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!fCqyuclqb8ZJ7wYP",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

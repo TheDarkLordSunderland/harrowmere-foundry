@@ -1,0 +1,24 @@
+{
+ "_id": "cmVs5ggbo6WjVv6T",
+ "name": "Witchglass shard",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "priceless",
+  "description": "<p>+3 Power for one roll, then gain a Mark. The Gnawkin will kill for it</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 120,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!cmVs5ggbo6WjVv6T",
+ "folder": "9321i6PbJ41Tg0xE"
+}

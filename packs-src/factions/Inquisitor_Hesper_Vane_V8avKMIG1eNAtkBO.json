@@ -1,0 +1,66 @@
+{
+ "_id": "V8avKMIG1eNAtkBO",
+ "name": "Inquisitor Hesper Vane",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Holy Office of the Lantern",
+  "attack": 10,
+  "damage": "W4M",
+  "ap": false,
+  "armour": 0,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 17,
+   "wis": 0,
+   "cha": 18,
+   "power": 13,
+   "stealth": 0
+  },
+  "notes": "<p>Attack 10, Charisma 18, Intelligence 17, Power 13. Hidden blade W4M.</p><p>Secretly gifted, and knows the whole Unbroken Litany. Arrives late, or if the relic wakes. Wants the relic, and silence about what it is.</p><p><i>The Church&#x27;s inquisition.</i> <b>Wants:</b> Every witch in Harrowmere found, and the relic secured.</p><p><b>Clock: The Pyre</b> (6). Fills: Rook arrives early, names one accused and puts them under guard. The stake waits for the siege to end. Hinder: Hide gifts, keep Sister Agathe on side, destroy evidence.</p><p><b>Tricks</b></p><ul><li>The ledger: Rook writes down every gift seen. Players should see him writing.</li><li>Witch-Sense: his leashed witch smells any gift used in the last day within a street.</li><li>Confession works: -2 Suspicion, but the priest&#x27;s book is where Rook looks first.</li></ul><p><b>Running them:</b> Never cartoon villains. Rook is brave and right more often than not. The horror is that he's useful.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "DiHxUorkX0437ilC",
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Inquisitor Hesper Vane",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!V8avKMIG1eNAtkBO"
+}

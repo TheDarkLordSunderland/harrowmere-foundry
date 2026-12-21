@@ -1,0 +1,30 @@
+{
+ "_id": "K0UxDo2bAmQa0grS",
+ "name": "Lasso",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "",
+  "skill": "Lasso",
+  "ability": "dex",
+  "ap": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "4p",
+  "description": "<p>Specialty: Lasso.</p><p>Rope, not a weapon: see the Lasso card. Range of a cart&#x27;s length or two</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 240,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!K0UxDo2bAmQa0grS",
+ "folder": "bXlszESAE2qF7cOc"
+}

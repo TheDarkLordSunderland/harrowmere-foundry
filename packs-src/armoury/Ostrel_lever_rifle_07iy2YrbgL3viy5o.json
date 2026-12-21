@@ -1,0 +1,30 @@
+{
+ "_id": "07iy2YrbgL3viy5o",
+ "name": "Ostrel lever rifle",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "M3K",
+  "skill": "Firearms",
+  "ability": "dex",
+  "ap": true,
+  "powder": "cartridge",
+  "attack": 0,
+  "reload": "3 rounds to reload",
+  "price": "70s",
+  "description": "<p>Specialty: Firearms.</p><p>Ostrel-made. Armour-piercing; ten shots, then 3 rounds to reload. Misfires only on a 20, works in rain. Long range: no -2 beyond a bowshot</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 230,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!07iy2YrbgL3viy5o",
+ "folder": "bXlszESAE2qF7cOc"
+}

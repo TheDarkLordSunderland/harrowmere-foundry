@@ -1,0 +1,27 @@
+{
+ "_id": "yxoZCjZ4z821XrMr",
+ "name": "Liber Ferrum 2: Iron-Warden",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "wis",
+  "description": "<p><b>Power.</b> Oath-Iron: iron you wear also protects against witchery, as a blessed medal.</p><p><b>Rite.</b> Bind the Gate (Major): one gate&#x27;s iron will not break for a night. The first Walls loss at that gate is ignored.</p><p><i>Led on Intelligence or Wisdom. The iron book of the old rite, hidden for centuries.</i></p><p><b>Price:</b> +1 Suspicion at each step, because the Iron Rite is heresy. Lantern priests know its words when they hear them.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 102,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!yxoZCjZ4z821XrMr",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

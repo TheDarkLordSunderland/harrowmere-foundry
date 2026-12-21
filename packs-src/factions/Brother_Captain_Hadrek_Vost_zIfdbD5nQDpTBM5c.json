@@ -1,0 +1,66 @@
+{
+ "_id": "zIfdbD5nQDpTBM5c",
+ "name": "Brother-Captain Hadrek Vost",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Sleepers in Iron",
+  "attack": 20,
+  "damage": "D1K",
+  "ap": false,
+  "armour": 6,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": true,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Thunder-hammer D1K</p><p>The one in the middle, a master of walls and breaches. He asks how long he slept and where the king is. Awake in the day, he can direct one defence work: it costs no Stores and adds Walls +2</p><p><b>Secret:</b> Three warriors of the lost Hearth, siege-makers of an iron brotherhood, left to sleep until the king's call. They don't know that, long after they slept, their own brotherhood and its lord turned against the king. They keep a faith that their brothers broke. They are on nobody's side in the siege but their own. A table that wakes them has changed Vesk forever: this is the hook for a second adventure, and for the day Vost learns the truth. The new light in the Beyond is a crusade of black-armoured zealots, heirs of his Legion's oldest rivals. They will judge the Lantern, the crown and Vost alike.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "LWd5msXDLWWPYuAb",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Brother-Captain Hadrek Vost",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!zIfdbD5nQDpTBM5c"
+}

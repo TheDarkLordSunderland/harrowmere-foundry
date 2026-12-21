@@ -1,0 +1,27 @@
+{
+ "_id": "k5JrEWolnSbrenu4",
+ "name": "Dread-Shout",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): One person flees for a round</p><p><b>Strongly</b> (drain 3): A mob breaks one step</p><p><b>All-in</b> (drain 5): Every enemy in sight flees. So do your friends, unless they resist at +4</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!k5JrEWolnSbrenu4",
+ "folder": "qzldfHKMB3MSD34r"
+}

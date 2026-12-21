@@ -1,0 +1,24 @@
+{
+ "_id": "dPKvatYQCcICPSFO",
+ "name": "Bone fence",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "Liber Mortis step 1",
+  "description": "<p>Stakes crowned with skulls. Hornkin and beasts must resist to come near it. Townsfolk hate it: -1 Courage while it stands.</p><p><b>Needs:</b> Liber Mortis step 1, and a band for a phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 520,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!dPKvatYQCcICPSFO",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

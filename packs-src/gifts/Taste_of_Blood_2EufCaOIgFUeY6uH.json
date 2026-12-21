@@ -1,0 +1,27 @@
+{
+ "_id": "2EufCaOIgFUeY6uH",
+ "name": "Taste of Blood",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "You lick your lips without meaning to",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>11.</b> From one drop, know a person&#x27;s health, their age, their kin, and whether they&#x27;re touched</p><p><i>Tell: You lick your lips without meaning to</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!2EufCaOIgFUeY6uH",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

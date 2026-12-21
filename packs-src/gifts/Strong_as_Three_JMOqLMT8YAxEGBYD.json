@@ -1,0 +1,27 @@
+{
+ "_id": "JMOqLMT8YAxEGBYD",
+ "name": "Strong as Three",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your veins stand out black",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>9.</b> Lift or break what three men could. In a fight, +1 damage step for a round</p><p><i>Tell: Your veins stand out black</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 80,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!JMOqLMT8YAxEGBYD",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

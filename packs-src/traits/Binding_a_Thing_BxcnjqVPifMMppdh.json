@@ -1,0 +1,24 @@
+{
+ "_id": "BxcnjqVPifMMppdh",
+ "name": "Binding a Thing",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Night rite · Great",
+  "description": "<p><i>Night rite · Great</i></p><p><b>Needs:</b> A sacrifice: blood, a memory, or a year of your life</p><p>A lesser thing from the Other Side fights for you for one scene. Afterwards it wants paying.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 120,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!BxcnjqVPifMMppdh",
+ "folder": "avnJJwexehcrhacd"
+}

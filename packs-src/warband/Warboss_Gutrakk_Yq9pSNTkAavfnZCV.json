@@ -1,0 +1,66 @@
+{
+ "_id": "Yq9pSNTkAavfnZCV",
+ "name": "Warboss Gutrakk",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Grenn",
+  "attack": 15,
+  "damage": "D2K",
+  "ap": false,
+  "armour": 4,
+  "protection": 0,
+  "breaksAt": 6,
+  "ignore": 2,
+  "lives": 2,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 12,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p>The biggest, loudest Grenn in the Bowl. You want the church bell. You respect anyone who stands and fights you, and despise anyone who runs.</p><p><b>Each round of a Grenn fight</b>, pick one order and read it out in your best war-voice:</p><ul><li><b>Charge!</b> All Grenn at one gate attack at +2 this round, but take +1 step from any hit.</li><li><b>Shoot &#x27;em!</b> Gun-mobs reroll one miss each. If they miss again, they hit the nearest Grenn.</li><li><b>Get the bell!</b> Every Grenn mob ignores villagers and pushes toward the church. The Take the Bell clock +1.</li><li><b>Bring the big lads</b> Put a fresh Grenn mob at any gate next round.</li><li><b>Boss fight</b> Gutrakk challenges one named villager. Nobody else may join. If he loses, every Grenn mob is Snafued.</li><li><b>Burn it!</b> Snivs set a fire inside the barricade: Stores -1, and one squad must spend a round putting it out.</li></ul><p><b>Roar:</b> gain one each time a villager goes Down. Spend one to rally a broken mob, or to shrug off one hit.</p><p><b>When you lose:</b> if Gutrakk dies, every Grenn mob on the table breaks and runs, and the villager who killed you gets a line in the Ballad.</p><p><b>Plunder:</b> 15 for the first Grenn night you play, 25 in the finale (plus Bonebreaker for free). A unit that broke but wasn't Killed comes back free next night.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "Im3DA61yxYD4RT1s",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Warboss Gutrakk",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!Yq9pSNTkAavfnZCV"
+}

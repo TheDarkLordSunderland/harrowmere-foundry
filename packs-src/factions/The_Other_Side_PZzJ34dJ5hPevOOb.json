@@ -1,0 +1,17 @@
+{
+ "_id": "PZzJ34dJ5hPevOOb",
+ "name": "The Other Side",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 10000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!PZzJ34dJ5hPevOOb",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

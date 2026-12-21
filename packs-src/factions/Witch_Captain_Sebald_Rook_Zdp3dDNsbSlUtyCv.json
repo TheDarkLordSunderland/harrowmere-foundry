@@ -1,0 +1,66 @@
+{
+ "_id": "Zdp3dDNsbSlUtyCv",
+ "name": "Witch-Captain Sebald Rook",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Holy Office of the Lantern",
+  "attack": 13,
+  "damage": "W3K",
+  "ap": true,
+  "armour": 2,
+  "protection": 2,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 14,
+   "wis": 10,
+   "cha": 15,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p>Attack 13, Charisma 15, Intelligence 14, Wisdom 10. Wheellock pistols W3K, blessed sword W3K. Armour 2, protection 2.</p><p>Shuttered Mind: resists the mind at +4. Fights the darkness alongside the villagers, then questions them. Can be reasoned with by someone who saved his life.</p><p><i>The Church&#x27;s inquisition.</i> <b>Wants:</b> Every witch in Harrowmere found, and the relic secured.</p><p><b>Clock: The Pyre</b> (6). Fills: Rook arrives early, names one accused and puts them under guard. The stake waits for the siege to end. Hinder: Hide gifts, keep Sister Agathe on side, destroy evidence.</p><p><b>Tricks</b></p><ul><li>The ledger: Rook writes down every gift seen. Players should see him writing.</li><li>Witch-Sense: his leashed witch smells any gift used in the last day within a street.</li><li>Confession works: -2 Suspicion, but the priest&#x27;s book is where Rook looks first.</li></ul><p><b>Running them:</b> Never cartoon villains. Rook is brave and right more often than not. The horror is that he's useful.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "DiHxUorkX0437ilC",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Witch-Captain Sebald Rook",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!Zdp3dDNsbSlUtyCv"
+}

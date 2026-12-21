@@ -1,0 +1,24 @@
+{
+ "_id": "dL10vDfEMJfvYr3m",
+ "name": "Voice of Command",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "knack",
+  "cost": "",
+  "description": "<p>Once per scene, rally a breaking band with Charisma, as a free action.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 80,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!dL10vDfEMJfvYr3m",
+ "folder": "GiAS055kThVLf4w2"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "MH2DuHYM5zYGFe4G",
+ "name": "Adder's Kiss",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Your lips go black",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>6.</b> Drink any poison unharmed. For a day your touch passes it on: a cut or a kiss is W4M and sickness</p><p><i>Tell: Your lips go black</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!MH2DuHYM5zYGFe4G",
+ "folder": "TmlebOsXKodYMCZ3"
+}

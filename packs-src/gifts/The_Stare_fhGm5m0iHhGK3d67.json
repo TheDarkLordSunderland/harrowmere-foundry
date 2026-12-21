@@ -1,0 +1,27 @@
+{
+ "_id": "fhGm5m0iHhGK3d67",
+ "name": "The Stare",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "Your teeth look longer than they are",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>7.</b> One person, or a whole mob if you go all out, resists or cowers and backs away for a round</p><p><i>Tell: Your teeth look longer than they are</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 60,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!fhGm5m0iHhGK3d67",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

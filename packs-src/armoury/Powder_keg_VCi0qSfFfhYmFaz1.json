@@ -1,0 +1,24 @@
+{
+ "_id": "VCi0qSfFfhYmFaz1",
+ "name": "Powder keg",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "5s",
+  "description": "<p>D2K over a large area. Blows a gate, a tunnel or a bridge</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!VCi0qSfFfhYmFaz1",
+ "folder": "9321i6PbJ41Tg0xE"
+}

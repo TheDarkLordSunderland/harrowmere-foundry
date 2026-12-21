@@ -1,0 +1,27 @@
+{
+ "_id": "Gu0xuuL12DQCR4U7",
+ "name": "Bloodhound",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "You can't stop swallowing",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>19.</b> Track anyone whose blood you&#x27;ve tasted, at any distance, for a day</p><p><i>Tell: You can&#x27;t stop swallowing</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 180,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Gu0xuuL12DQCR4U7",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

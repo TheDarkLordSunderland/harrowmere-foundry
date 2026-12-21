@@ -1,0 +1,24 @@
+{
+ "_id": "171Ndq35MpAn7Otc",
+ "name": "Water and sand",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "—",
+  "description": "<p>Fires in town do half the harm, and Stores are safe from the first fire.</p><p><b>Roll:</b> Wisdom. <b>Cost:</b> —. One band for a day phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 60,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!171Ndq35MpAn7Otc",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

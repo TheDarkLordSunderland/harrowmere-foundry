@@ -1,0 +1,27 @@
+{
+ "_id": "MITgOqX1FW2OUBBI",
+ "name": "Blood-Tap",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): W4M to one target, and you heal 1 step</p><p><b>Strongly</b> (drain 3): W3K, and you heal 2 steps</p><p><b>All-in</b> (drain 5): Drink a whole mob (W3K) and heal fully. +1 Suspicion every time, seen or not</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 120,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!MITgOqX1FW2OUBBI",
+ "folder": "qzldfHKMB3MSD34r"
+}

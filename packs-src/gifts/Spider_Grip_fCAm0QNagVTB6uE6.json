@@ -1,0 +1,27 @@
+{
+ "_id": "fCAm0QNagVTB6uE6",
+ "name": "Spider-Grip",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your fingertips leave frost",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>10.</b> Climb any wall, or cross a ceiling, as easily as a ladder, for a scene</p><p><i>Tell: Your fingertips leave frost</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 90,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!fCAm0QNagVTB6uE6",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

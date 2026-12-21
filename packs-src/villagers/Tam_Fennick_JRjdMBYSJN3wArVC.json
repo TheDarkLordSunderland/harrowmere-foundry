@@ -1,0 +1,295 @@
+{
+ "_id": "JRjdMBYSJN3wArVC",
+ "name": "Tam Fennick",
+ "type": "villager",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "origin": "Local",
+  "profession": "Poacher",
+  "abilities": {
+   "str": {
+    "value": 6
+   },
+   "dex": {
+    "value": 10
+   },
+   "con": {
+    "value": 7
+   },
+   "int": {
+    "value": 5
+   },
+   "wis": {
+    "value": 8
+   },
+   "cha": {
+    "value": 4
+   }
+  },
+  "power": {
+   "value": 11,
+   "max": 11
+  },
+  "standing": 7,
+  "suspicion": 0,
+  "marks": 0,
+  "grit": 15,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "armourBase": 0,
+  "protectionBase": 0,
+  "rank": "",
+  "nights": 0,
+  "deeds": 0,
+  "path": "",
+  "devotion": 0,
+  "silver": "",
+  "boon": "Fleet-Footed",
+  "burden": "Wanted",
+  "quirk": "Never sits with his back to a door",
+  "hope": "A pardon, and the right to hunt the lord's woods openly.",
+  "kin": "Brother Hob (gravedigger), mother Ada (alewife at the Croak and Dagger).",
+  "secret": "You have seen the Hornkin camp in the deep wood, and a hidden path that leads under the barricade. You also shot the lord's white stag.",
+  "scars": "",
+  "gear": "Rabbit snares, a stolen silver spoon.",
+  "biography": ""
+ },
+ "items": [
+  {
+   "_id": "NuMc2JQCfM4zE7Kh",
+   "name": "Bows",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "dex",
+    "kind": "common",
+    "flat": 14,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!JRjdMBYSJN3wArVC.NuMc2JQCfM4zE7Kh"
+  },
+  {
+   "_id": "xGH4A3MHl2L96EcV",
+   "name": "Moving Unseen",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "dex",
+    "kind": "common",
+    "flat": 14,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 1,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!JRjdMBYSJN3wArVC.xGH4A3MHl2L96EcV"
+  },
+  {
+   "_id": "QYss5hbq1pmYa0fI",
+   "name": "Snares and deadfalls",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "int",
+    "kind": "narrow",
+    "flat": 11,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 2,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!JRjdMBYSJN3wArVC.QYss5hbq1pmYa0fI"
+  },
+  {
+   "_id": "qnImaqo26d0Y9eJN",
+   "name": "Talking to anyone in authority",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "cha",
+    "kind": "weakness",
+    "flat": 1,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 3,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!JRjdMBYSJN3wArVC.qnImaqo26d0Y9eJN"
+  },
+  {
+   "_id": "hMHIfMlkLHcBFUCu",
+   "name": "Longbow",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W3K",
+    "skill": "Bows",
+    "ability": "dex",
+    "ap": false,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": "<p>Quiet; 20 arrows</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 4,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!JRjdMBYSJN3wArVC.hMHIfMlkLHcBFUCu"
+  },
+  {
+   "_id": "bNkFxK8wMMJ0P9Ur",
+   "name": "Knife",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W4M",
+    "skill": "Blades",
+    "ability": "str",
+    "ap": false,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 5,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!JRjdMBYSJN3wArVC.bNkFxK8wMMJ0P9Ur"
+  },
+  {
+   "_id": "GAOA7ErfW8co4dDz",
+   "name": "Wool and leather",
+   "type": "armour",
+   "img": "icons/svg/shield.svg",
+   "system": {
+    "rating": 1,
+    "protection": 0,
+    "equipped": true,
+    "price": "",
+    "description": "<p>Wool and leather, Impact 1</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 6,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!JRjdMBYSJN3wArVC.GAOA7ErfW8co4dDz"
+  },
+  {
+   "_id": "H7D8EdSUPzS7cOku",
+   "name": "Night-Eyes",
+   "type": "gift",
+   "img": "icons/svg/aura.svg",
+   "system": {
+    "kind": "inborn",
+    "tell": "",
+    "drain": 1,
+    "tiers": false,
+    "roll": "power",
+    "description": "<p>Night-Eyes: see in the dark like a cat. Your eyes glow green.</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 7,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!JRjdMBYSJN3wArVC.H7D8EdSUPzS7cOku"
+  }
+ ],
+ "effects": [],
+ "folder": null,
+ "sort": 50,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Tam Fennick",
+  "actorLink": true,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!JRjdMBYSJN3wArVC"
+}

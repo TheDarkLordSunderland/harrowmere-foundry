@@ -1,0 +1,24 @@
+{
+ "_id": "EdADKLIZnVI7r6pj",
+ "name": "Hired labourer",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "1s a week",
+  "description": "<p>Attack 6, by weapon. Carries, digs, runs; flees at Down</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!EdADKLIZnVI7r6pj",
+ "folder": "OMXaHRhlpO3woYoI"
+}

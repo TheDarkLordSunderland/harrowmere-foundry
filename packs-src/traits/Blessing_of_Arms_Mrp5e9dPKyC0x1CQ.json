@@ -1,0 +1,24 @@
+{
+ "_id": "Mrp5e9dPKyC0x1CQ",
+ "name": "Blessing of Arms",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Lantern rite · Minor",
+  "description": "<p><i>Lantern rite · Minor</i></p><p><b>Needs:</b> Lamp oil from the undying flame</p><p>One band&#x27;s weapons count as blessed for a night: +1 damage step against things from the Other Side, Hornkin and the dead.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Mrp5e9dPKyC0x1CQ",
+ "folder": "avnJJwexehcrhacd"
+}

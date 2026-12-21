@@ -1,0 +1,17 @@
+{
+ "_id": "S6xRSvi0p37GJC7e",
+ "name": "Countess Ysolde Varn",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 3000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!S6xRSvi0p37GJC7e",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

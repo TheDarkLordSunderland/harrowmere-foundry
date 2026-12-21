@@ -1,0 +1,66 @@
+{
+ "_id": "xB01GE4nZ4Iq9LtZ",
+ "name": "The Grey Whisperer",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Gnawkin",
+  "attack": 12,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 2,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": true,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 17,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Staff W3K</p><p>Power 17. Skull-Scream, Flicker, and a witchglass shard (+3 Power). The real master; Skritch reports to it. Turns up only if the relic wakes or the town has 3+ witchglass shards</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "KCl8fteT2faAr5kH",
+ "sort": 20,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "The Grey Whisperer",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!xB01GE4nZ4Iq9LtZ"
+}

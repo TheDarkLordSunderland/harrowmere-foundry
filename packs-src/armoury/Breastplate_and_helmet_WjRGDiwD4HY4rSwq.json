@@ -1,0 +1,26 @@
+{
+ "_id": "WjRGDiwD4HY4rSwq",
+ "name": "Breastplate and helmet",
+ "type": "armour",
+ "img": "icons/svg/shield.svg",
+ "system": {
+  "rating": 3,
+  "protection": 0,
+  "equipped": true,
+  "price": "12s",
+  "description": "<p>-2 Stealth</p><p>Guns and crossbows halve armour, rounding down.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!WjRGDiwD4HY4rSwq",
+ "folder": "6LulIGCWo1q9n0LY"
+}

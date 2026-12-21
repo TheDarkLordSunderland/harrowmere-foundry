@@ -1,0 +1,27 @@
+{
+ "_id": "aam8S9nF8YAZj4WN",
+ "name": "Shadow-Arms",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "The lamps near you burn blue",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>9.</b> Shadows grab one person in sight: held fast and Snafued each round until they win a Strength roll</p><p><i>Tell: The lamps near you burn blue</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 80,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!aam8S9nF8YAZj4WN",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

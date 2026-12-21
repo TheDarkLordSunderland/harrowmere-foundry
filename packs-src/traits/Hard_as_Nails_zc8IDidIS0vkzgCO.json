@@ -1,0 +1,24 @@
+{
+ "_id": "zc8IDidIS0vkzgCO",
+ "name": "Hard as Nails",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "knack",
+  "cost": "",
+  "description": "<p>Once per scene, shrug off Snafued.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!zc8IDidIS0vkzgCO",
+ "folder": "GiAS055kThVLf4w2"
+}

@@ -1,0 +1,66 @@
+{
+ "_id": "OR0xPM4t6P7HSx9j",
+ "name": "Maelis the Flesh-Wright",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Thorn Court",
+  "attack": 14,
+  "damage": "M3K",
+  "ap": false,
+  "armour": 3,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 18,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p>Attack 14, Intelligence 18. Hooked scalpels M3K. Armour 3.</p><p>Vhael&#x27;s surgeon and the Court&#x27;s artist. Wants one perfect specimen: the strongest or most gifted villager. Will trade a captive back for them.</p><p><i>Pale raiders who come down out of the Beyond.</i> <b>Wants:</b> Captives, and fear to drink.</p><p><b>Clock: The Harvest</b> (4). Fills: A night raid from the black ship takes captives. Hinder: Hide, bargain, or wake the relic.</p><p><b>Tricks</b></p><ul><li>Heart-Reader: each time a player fails to resist fear or mind control in their sight, the GM gains 1 Dread.</li><li>Lightless: a pool of cold dark a street wide, -4 to all but the raiders.</li><li>Flicker: they&#x27;re never where you shot.</li><li>Pain-Wine: a raider who hurts a villager heals one step.</li><li>They hate the Lantern&#x27;s light: a blessed lamp held high keeps them at spear&#x27;s length, until it gutters (Wisdom roll each round).</li></ul><p><b>Running them:</b> Optional horror for Night 3. Too strong to fight; they're a puzzle to survive. Use them once, and make it unforgettable.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "GqZek6cvBFpooEb5",
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Maelis the Flesh-Wright",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!OR0xPM4t6P7HSx9j"
+}

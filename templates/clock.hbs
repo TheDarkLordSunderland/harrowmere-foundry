@@ -1,0 +1,15 @@
+<div class="hm-clock {{#if full}}full{{/if}} {{#if hidden}}facedown{{/if}}">
+  <p class="who">{{shownFaction}} · {{filled}}/{{segments}}</p>
+  <h4>{{shownName}}</h4>
+  {{{svg}}}
+  {{#if gm}}
+  <p class="when">{{when}}</p>
+  <div class="hm-clock-ctl">
+    <a data-action="clockFlag" data-clock="{{id}}" data-flag="hidden" title="Face down: players see it but not whose it is"><i class="fa-solid {{#if hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></a>
+    <a data-action="clockFlag" data-clock="{{id}}" data-flag="active" title="{{#if active}}Bench it{{else}}Bring it into play{{/if}}"><i class="fa-solid {{#if active}}fa-pause{{else}}fa-play{{/if}}"></i></a>
+    <a data-action="clockFlag" data-clock="{{id}}" data-flag="auto" title="Ticks +1 every phase without a roll"><i class="fa-solid fa-clock {{#unless auto}}off{{/unless}}"></i></a>
+    <a data-action="clockEdit" data-clock="{{id}}" title="Edit"><i class="fa-solid fa-pen"></i></a>
+    <a data-action="clockDelete" data-clock="{{id}}" title="Remove"><i class="fa-solid fa-trash"></i></a>
+  </div>
+  {{/if}}
+</div>

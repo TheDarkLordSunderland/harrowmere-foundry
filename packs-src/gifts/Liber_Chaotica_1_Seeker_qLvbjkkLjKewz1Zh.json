@@ -1,0 +1,27 @@
+{
+ "_id": "qLvbjkkLjKewz1Zh",
+ "name": "Liber Chaotica 1: Seeker",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>Power.</b> Whispers: once per scene, ask the Other Side a question. It answers truly, then asks you one, and you must answer too.</p><p><b>Rite.</b> Open the Veil (Minor): your next gift can&#x27;t backfire and works as if you rolled a margin of 10, but you gain a Mark.</p><p><i>Led on Power. The book of the Other Side, passed hand to hand by those who wear ordinary faces.</i></p><p><b>Price:</b> +1 Mark at each step. At step 3, the GM gets one free complication against you each session. The ones who wear ordinary faces will think you're one of them.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 301,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!qLvbjkkLjKewz1Zh",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

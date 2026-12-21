@@ -1,0 +1,24 @@
+{
+ "_id": "vlcj0jD4dSun23Io",
+ "name": "Coward at Heart",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "burden",
+  "cost": "",
+  "description": "<p>Roll Wisdom to stand your ground the first time in each fight</p><p><i>Play it well: +3 Grit a session.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!vlcj0jD4dSun23Io",
+ "folder": "EyU1lPtpVjxZ1YEa"
+}

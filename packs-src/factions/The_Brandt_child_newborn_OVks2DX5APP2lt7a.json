@@ -1,0 +1,66 @@
+{
+ "_id": "OVks2DX5APP2lt7a",
+ "name": "The Brandt-child, newborn",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Child at Brandt's Farm",
+  "attack": 12,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 0,
+  "protection": 2,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Claws W3K</p><p>Grows: +1 Attack and +1 damage step each round. Fire and blessed steel only. Flees for the Wyldwood on round 3</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "yuoWHIYv61DrMNtu",
+ "sort": 100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "The Brandt-child, newborn",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!OVks2DX5APP2lt7a"
+}

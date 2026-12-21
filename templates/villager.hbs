@@ -1,0 +1,152 @@
+<div class="hm-sheet hm-villager">
+  <header class="hm-head">
+    <img class="hm-portrait" src="{{actor.img}}" alt="" data-action="hmEditImage" title="Change portrait">
+    <div class="hm-head-main">
+      <input class="hm-name" type="text" name="name" value="{{actor.name}}" placeholder="Name">
+      <div class="hm-row">
+        <label>Origin <input type="text" name="system.origin" value="{{system.origin}}" placeholder="Local or outsider"></label>
+        <label>Profession <input type="text" name="system.profession" value="{{system.profession}}"></label>
+      </div>
+      <div class="hm-pills">
+        <div class="hm-pill"><a data-action="roll" data-roll="standing" title="Roll Standing">Standing</a><input type="number" name="system.standing" value="{{system.standing}}"></div>
+        <div class="hm-pill"><span>Suspicion</span><input type="number" name="system.suspicion" value="{{system.suspicion}}"></div>
+        <div class="hm-pill"><span title="At 3 your tells show, at 5 you're darkened, at 7 you're taken">Marks</span><input type="number" name="system.marks" value="{{system.marks}}"></div>
+        <div class="hm-pill hm-grit"><span title="+1 to anyone's roll per point. 5 points: one less damage step.">Grit</span>
+          <a data-action="adjust" data-field="system.grit" data-delta="-1" title="Spend 1">−</a>
+          <input type="number" name="system.grit" value="{{system.grit}}">
+          <a data-action="adjust" data-field="system.grit" data-delta="1" title="Earn 1">+</a></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="hm-tabs">
+    <a data-action="hmTab" data-tab="main" class="{{#if (hmEq tab 'main')}}active{{/if}}">Fight</a>
+    <a data-action="hmTab" data-tab="gear" class="{{#if (hmEq tab 'gear')}}active{{/if}}">Gifts and gear</a>
+    <a data-action="hmTab" data-tab="story" class="{{#if (hmEq tab 'story')}}active{{/if}}">Story and service</a>
+  </nav>
+
+  <section class="hm-body">
+    <div class="hm-tab {{#if (hmEq tab 'main')}}active{{/if}}" data-tab="main">
+      <div class="hm-abilities">
+        {{#each abilities}}
+        <div class="hm-ability" title="{{hint}}">
+          <a class="hm-ab-label" data-action="roll" data-roll="{{key}}">{{label}}</a>
+          <input type="number" name="system.abilities.{{key}}.value" value="{{value}}">
+        </div>
+        {{/each}}
+        <div class="hm-ability hm-power" title="Fuels your gift. Drains until dawn.">
+          <a class="hm-ab-label" data-action="roll" data-roll="power">Power</a>
+          <div class="hm-pair"><input type="number" name="system.power.value" value="{{system.power.value}}"><span>/</span><input type="number" name="system.power.max" value="{{system.power.max}}"></div>
+        </div>
+        <div class="hm-ability hm-resist" title="Resist mind control with Wisdom or Power, whichever is higher">
+          <a class="hm-ab-label" data-action="roll" data-roll="resist">Resist</a>
+          <span class="hm-big">{{system.resist}}</span>
+        </div>
+      </div>
+      <p class="hm-hint">Click a name to roll a d20 equal to or under it. Margin 5+ is stylish. Miss by 5+ or roll 20 and something else goes wrong.</p>
+
+      <h3 class="hm-h">Wounds <small>armour {{system.armour}}{{#if system.protection}}, protection {{system.protection}}{{/if}}</small></h3>
+      {{> "systems/harrowmere/templates/ladder.hbs"}}
+
+      <h3 class="hm-h">Specialties <a class="hm-add" data-action="createItem" data-type="specialty" title="Add a specialty"><i class="fa-solid fa-plus"></i></a></h3>
+      <ol class="hm-list">
+        {{#each specialties}}
+        <li class="hm-item {{#if (hmEq system.kind 'weakness')}}weak{{/if}}" data-item-id="{{id}}">
+          <a class="hm-item-name" data-action="rollItem">{{name}}</a>
+          <span class="hm-item-sub">{{abilityLabel}} · {{kindLabel}}</span>
+          <span class="hm-item-num">{{system.rating}}</span>
+          <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+        </li>
+        {{else}}<li class="hm-empty">No specialties yet. Drag them in or click +.</li>{{/each}}
+      </ol>
+
+      <h3 class="hm-h">Weapons <a class="hm-add" data-action="createItem" data-type="weapon" title="Add a weapon"><i class="fa-solid fa-plus"></i></a></h3>
+      <ol class="hm-list">
+        {{#each weapons}}
+        <li class="hm-item" data-item-id="{{id}}">
+          <a class="hm-item-name" data-action="rollItem" title="Attack">{{name}}</a>
+          <span class="hm-item-sub">{{system.damage}}{{#if system.ap}} · armour-piercing{{/if}}{{#if via}} · rolls {{via}}{{/if}}</span>
+          <span class="hm-item-num">{{target}}</span>
+          <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+        </li>
+        {{else}}<li class="hm-empty">No weapons. Fists and bottles are S5W.</li>{{/each}}
+      </ol>
+
+      <h3 class="hm-h">Armour <a class="hm-add" data-action="createItem" data-type="armour" title="Add armour"><i class="fa-solid fa-plus"></i></a></h3>
+      <ol class="hm-list">
+        {{#each armours}}
+        <li class="hm-item" data-item-id="{{id}}">
+          <input type="checkbox" class="hm-equip" {{checked system.equipped}} title="Wearing it">
+          <a class="hm-item-name" data-action="editItem">{{name}}</a>
+          <span class="hm-item-sub">Armour {{system.rating}}{{#if system.protection}}, protection {{system.protection}}{{/if}}</span>
+          <span class="hm-ctl"><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+        </li>
+        {{else}}<li class="hm-empty">No armour.</li>{{/each}}
+      </ol>
+    </div>
+
+    <div class="hm-tab {{#if (hmEq tab 'gear')}}active{{/if}}" data-tab="gear">
+      <h3 class="hm-h">Your gift <a class="hm-add" data-action="createItem" data-type="gift" title="Add a gift"><i class="fa-solid fa-plus"></i></a></h3>
+      <ol class="hm-list">
+        {{#each gifts}}
+        <li class="hm-item" data-item-id="{{id}}">
+          <a class="hm-item-name" data-action="rollItem" title="Use it">{{name}}</a>
+          <span class="hm-item-sub">{{kindLabel}}{{#if system.tell}} · tell: {{system.tell}}{{/if}}</span>
+          <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+        </li>
+        {{else}}<li class="hm-empty">Drag a gift from the Gifts compendium.</li>{{/each}}
+      </ol>
+
+      <h3 class="hm-h">Boons, burdens, knacks and scars <a class="hm-add" data-action="createItem" data-type="trait" title="Add"><i class="fa-solid fa-plus"></i></a></h3>
+      <ol class="hm-list">
+        {{#each traits}}
+        <li class="hm-item" data-item-id="{{id}}">
+          <a class="hm-item-name" data-action="editItem">{{name}}</a>
+          <span class="hm-item-sub">{{kindLabel}}</span>
+          <span class="hm-ctl"><a data-action="showItem" title="Show in chat"><i class="fa-solid fa-comment"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+        </li>
+        {{else}}<li class="hm-empty">None yet.</li>{{/each}}
+      </ol>
+
+      <h3 class="hm-h">Gear <a class="hm-add" data-action="createItem" data-type="gear" title="Add gear"><i class="fa-solid fa-plus"></i></a></h3>
+      <ol class="hm-list">
+        {{#each gear}}
+        <li class="hm-item" data-item-id="{{id}}">
+          <a class="hm-item-name" data-action="editItem">{{name}}</a>
+          <span class="hm-item-sub">{{#if system.quantity}}× {{system.quantity}}{{/if}}</span>
+          <span class="hm-ctl"><a data-action="showItem" title="Show in chat"><i class="fa-solid fa-comment"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+        </li>
+        {{/each}}
+      </ol>
+      <label class="hm-block">Silver <input type="text" name="system.silver" value="{{system.silver}}" placeholder="e.g. 4 marks, 6 pennies"></label>
+      <label class="hm-block">Other gear and notes<textarea name="system.gear" rows="4">{{system.gear}}</textarea></label>
+    </div>
+
+    <div class="hm-tab {{#if (hmEq tab 'story')}}active{{/if}}" data-tab="story">
+      <div class="hm-grid2">
+        <label class="hm-block">Boon <input type="text" name="system.boon" value="{{system.boon}}"></label>
+        <label class="hm-block">Burden <small>(+3 Grit a session if played well)</small><input type="text" name="system.burden" value="{{system.burden}}"></label>
+        <label class="hm-block">Quirk <input type="text" name="system.quirk" value="{{system.quirk}}"></label>
+        <label class="hm-block">Hope <input type="text" name="system.hope" value="{{system.hope}}"></label>
+      </div>
+      <label class="hm-block">Kin or a seeker <input type="text" name="system.kin" value="{{system.kin}}"></label>
+      <label class="hm-block">Secret <small>(for the GM's eyes)</small><textarea name="system.secret" rows="2">{{system.secret}}</textarea></label>
+
+      <h3 class="hm-h">Service</h3>
+      <div class="hm-grid3">
+        <label class="hm-block">Rank <select name="system.rank">{{selectOptions ranks selected=system.rank}}</select></label>
+        <label class="hm-block">Nights survived <input type="number" name="system.nights" value="{{system.nights}}"></label>
+        <label class="hm-block">Deeds (3 = improvement at dawn) <input type="number" name="system.deeds" value="{{system.deeds}}" min="0" max="3"></label>
+      </div>
+      <label class="hm-block">Scars <input type="text" name="system.scars" value="{{system.scars}}"></label>
+
+      <h3 class="hm-h">Path and devotion</h3>
+      <div class="hm-grid2">
+        <label class="hm-block">Path <select name="system.path">{{selectOptions paths selected=system.path}}</select></label>
+        <label class="hm-block">Devotion 0-10 <small>(step 2 at 3, step 3 at 6, taken at 10)</small><input type="number" name="system.devotion" value="{{system.devotion}}" min="0" max="10"></label>
+      </div>
+
+      <label class="hm-block">Notes<textarea name="system.biography" rows="6">{{system.biography}}</textarea></label>
+    </div>
+  </section>
+</div>

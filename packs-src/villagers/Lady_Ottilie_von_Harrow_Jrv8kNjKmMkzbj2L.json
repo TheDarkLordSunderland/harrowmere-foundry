@@ -1,0 +1,295 @@
+{
+ "_id": "Jrv8kNjKmMkzbj2L",
+ "name": "Lady Ottilie von Harrow",
+ "type": "villager",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "origin": "Local",
+  "profession": "Noble's child",
+  "abilities": {
+   "str": {
+    "value": 5
+   },
+   "dex": {
+    "value": 7
+   },
+   "con": {
+    "value": 5
+   },
+   "int": {
+    "value": 8
+   },
+   "wis": {
+    "value": 5
+   },
+   "cha": {
+    "value": 10
+   }
+  },
+  "power": {
+   "value": 10,
+   "max": 10
+  },
+  "standing": 14,
+  "suspicion": 0,
+  "marks": 0,
+  "grit": 15,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "armourBase": 0,
+  "protectionBase": 0,
+  "rank": "",
+  "nights": 0,
+  "deeds": 0,
+  "path": "",
+  "devotion": 0,
+  "silver": "",
+  "boon": "Well Liked",
+  "burden": "Grudge (the Fennicks)",
+  "quirk": "Refers to herself as \"House Harrow\"",
+  "hope": "To prove you can rule the town better than your absent father.",
+  "kin": "Brother Konrad (14), cousin Bettina (a nun).",
+  "secret": "You have been writing to Countess Ysolde Varn, who has offered to marry you and protect Harrowmere forever. You haven't said no.",
+  "scars": "",
+  "gear": "The manor keys, a sealed letter from the Countess.",
+  "biography": ""
+ },
+ "items": [
+  {
+   "_id": "l43OqR4QI52N40OW",
+   "name": "Rallying",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "cha",
+    "kind": "common",
+    "flat": 14,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Jrv8kNjKmMkzbj2L.l43OqR4QI52N40OW"
+  },
+  {
+   "_id": "M2ICow0W6WDcD5JS",
+   "name": "Law and Rights",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "int",
+    "kind": "common",
+    "flat": 12,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 1,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Jrv8kNjKmMkzbj2L.M2ICow0W6WDcD5JS"
+  },
+  {
+   "_id": "YpXImVioE9lAxsoM",
+   "name": "Fencing",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "dex",
+    "kind": "common",
+    "flat": 11,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 2,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Jrv8kNjKmMkzbj2L.YpXImVioE9lAxsoM"
+  },
+  {
+   "_id": "ZTn6zePf97tRDyEF",
+   "name": "Hard Labour",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "con",
+    "kind": "weakness",
+    "flat": 1,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 3,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Jrv8kNjKmMkzbj2L.ZTn6zePf97tRDyEF"
+  },
+  {
+   "_id": "MpvX59Q4rwxG5Mfx",
+   "name": "Rapier",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W3K",
+    "skill": "Fencing",
+    "ability": "dex",
+    "ap": false,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": "<p>+2 in a duel</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 4,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Jrv8kNjKmMkzbj2L.MpvX59Q4rwxG5Mfx"
+  },
+  {
+   "_id": "bRiA45s2iuwJYfzi",
+   "name": "Wheellock pistol",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W3K",
+    "skill": "Firearms",
+    "ability": "dex",
+    "ap": true,
+    "powder": "wheellock",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": "<p>AP; works in rain</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 5,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Jrv8kNjKmMkzbj2L.bRiA45s2iuwJYfzi"
+  },
+  {
+   "_id": "rL0SZsaL1j5w0umb",
+   "name": "Breastplate and helmet",
+   "type": "armour",
+   "img": "icons/svg/shield.svg",
+   "system": {
+    "rating": 3,
+    "protection": 0,
+    "equipped": true,
+    "price": "",
+    "description": "<p>Breastplate and helmet, Impact 3 (-2 sneaking)</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 6,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Jrv8kNjKmMkzbj2L.rL0SZsaL1j5w0umb"
+  },
+  {
+   "_id": "ZcH46fZvkSK1GbiK",
+   "name": "True Gaze",
+   "type": "gift",
+   "img": "icons/svg/aura.svg",
+   "system": {
+    "kind": "inborn",
+    "tell": "",
+    "drain": 1,
+    "tiers": false,
+    "roll": "power",
+    "description": "<p>True Gaze: Charisma +4 for one roll; your pupils go silver for an hour.</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 7,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Jrv8kNjKmMkzbj2L.ZcH46fZvkSK1GbiK"
+  }
+ ],
+ "effects": [],
+ "folder": null,
+ "sort": 60,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Lady Ottilie von Harrow",
+  "actorLink": true,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!Jrv8kNjKmMkzbj2L"
+}

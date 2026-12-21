@@ -1,0 +1,24 @@
+{
+ "_id": "RzsXliHv4YIOF27B",
+ "name": "Salt-and-Iron Circle",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Hedge-craft · Minor",
+  "description": "<p><i>Hedge-craft · Minor</i></p><p><b>Needs:</b> A sack of salt, a horseshoe</p><p>Protection 3 against witchery for everyone inside it, for a night.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!RzsXliHv4YIOF27B",
+ "folder": "avnJJwexehcrhacd"
+}

@@ -1,0 +1,24 @@
+{
+ "_id": "JfqZqGTG45Upypg2",
+ "name": "Steady Hands",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "boon",
+  "cost": "",
+  "description": "<p>No accidents when you load or reload, whatever you roll</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!JfqZqGTG45Upypg2",
+ "folder": "Qe0Au4KGJkXKJnz7"
+}

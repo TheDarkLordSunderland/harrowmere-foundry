@@ -1,0 +1,66 @@
+{
+ "_id": "4yPd8LEmJUG6x9ob",
+ "name": "Brother Adalbert, Mouth of the Nine",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Ninefold Brotherhood",
+  "attack": 11,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 1,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 15,
+   "power": 12,
+   "stealth": 0
+  },
+  "notes": "<p>Attack 11, Charisma 15, Power 12. Rapier W3K. Armour 1.</p><p>Hides among the refugees as a kindly old preacher. His words sound true to anyone who has lost hope. Carries the Liber Chaotica. Breaks: surrenders and offers to betray everyone.</p><p><i>Bandits who wear ordinary faces.</i> <b>Wants:</b> The town to fall, so the Hornkin will reward them, and the Liber Chaotica will have new readers.</p><p><b>Clock: Open the Gate</b> (6). Fills: Cultists among the refugees kill the gate guards and open the North Gate. Hinder: Question refugees, follow the silver, set traps.</p><p><b>Tricks</b></p><ul><li>Whisper-Worm: one villager resists or gains a Mark each dawn until the adept dies.</li><li>Marionette: seize a militiaman&#x27;s limb. Borrowed Face: wear a guard&#x27;s face.</li><li>They know where the powder magazine is.</li></ul><p><b>Running them:</b> Paranoia's home ground. Let suspicion spread, but give the players real clues: silver coins with nine notches, a hymn sung wrong.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "D3OGCMBC2bHKdePI",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Brother Adalbert, Mouth of the Nine",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!4yPd8LEmJUG6x9ob"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "TRGHy0Vrt5QXKMyo",
+ "name": "Quick Healing",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Wounds close with a smell of hot iron",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>7.</b> At the end of each scene, recover one step of damage</p><p><i>Tell: Wounds close with a smell of hot iron</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 60,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!TRGHy0Vrt5QXKMyo",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

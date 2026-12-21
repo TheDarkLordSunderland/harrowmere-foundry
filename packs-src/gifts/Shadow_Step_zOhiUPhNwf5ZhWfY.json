@@ -1,0 +1,27 @@
+{
+ "_id": "zOhiUPhNwf5ZhWfY",
+ "name": "Shadow-Step",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Step from one shadow to another you can see</p><p><b>Strongly</b> (drain 3): Take one person with you</p><p><b>All-in</b> (drain 5): Take a whole band through a wall or out of a burning house</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 130,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!zOhiUPhNwf5ZhWfY",
+ "folder": "qzldfHKMB3MSD34r"
+}

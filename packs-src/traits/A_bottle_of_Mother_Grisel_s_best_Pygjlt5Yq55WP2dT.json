@@ -1,0 +1,24 @@
+{
+ "_id": "Pygjlt5Yq55WP2dT",
+ "name": "A bottle of Mother Grisel's best",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>19.</b> Once: drink it to shake off Snafued and gain 3 Grit.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 180,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Pygjlt5Yq55WP2dT",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

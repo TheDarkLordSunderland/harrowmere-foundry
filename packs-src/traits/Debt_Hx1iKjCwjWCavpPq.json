@@ -1,0 +1,24 @@
+{
+ "_id": "Hx1iKjCwjWCavpPq",
+ "name": "Debt",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "burden",
+  "cost": "",
+  "description": "<p>Someone in town owns your house, your tools or your silence</p><p><i>Play it well: +3 Grit a session.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Hx1iKjCwjWCavpPq",
+ "folder": "EyU1lPtpVjxZ1YEa"
+}

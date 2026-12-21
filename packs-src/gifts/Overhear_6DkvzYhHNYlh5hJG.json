@@ -1,0 +1,27 @@
+{
+ "_id": "6DkvzYhHNYlh5hJG",
+ "name": "Overhear",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Hear what one person you can see is thinking right now</p><p><b>Strongly</b> (drain 3): See their memory of one event</p><p><b>All-in</b> (drain 5): Hear every mind in a room. Each can tell something touched them</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 20,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!6DkvzYhHNYlh5hJG",
+ "folder": "qzldfHKMB3MSD34r"
+}

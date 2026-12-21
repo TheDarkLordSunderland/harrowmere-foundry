@@ -1,0 +1,24 @@
+{
+ "_id": "xc3yShme4vYgPKwl",
+ "name": "Ambusher",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "knack",
+  "cost": "",
+  "description": "<p>When you attack from hiding, +1 damage step.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!xc3yShme4vYgPKwl",
+ "folder": "GiAS055kThVLf4w2"
+}

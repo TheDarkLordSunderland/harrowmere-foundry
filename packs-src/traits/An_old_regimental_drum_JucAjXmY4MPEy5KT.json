@@ -1,0 +1,24 @@
+{
+ "_id": "JucAjXmY4MPEy5KT",
+ "name": "An old regimental drum",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>15.</b> A band you lead gets +2 when it's about to break.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 140,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!JucAjXmY4MPEy5KT",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

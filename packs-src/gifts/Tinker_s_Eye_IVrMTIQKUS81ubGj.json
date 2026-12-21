@@ -1,0 +1,27 @@
+{
+ "_id": "IVrMTIQKUS81ubGj",
+ "name": "Tinker's Eye",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "You hum, and clocks near you keep perfect time",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>19.</b> At a glance, know how any made thing works and how to fix or ruin it: a gun, a mine, a mill. Intelligence +6 for a roll</p><p><i>Tell: You hum, and clocks near you keep perfect time</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 180,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!IVrMTIQKUS81ubGj",
+ "folder": "TmlebOsXKodYMCZ3"
+}

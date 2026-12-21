@@ -1,0 +1,7 @@
+{
+  "TYPES": {
+    "Actor": { "villager": "Villager", "npc": "Enemy or NPC" },
+    "Item": { "weapon": "Weapon", "armour": "Armour", "specialty": "Specialty", "gift": "Gift", "gear": "Gear", "trait": "Trait or card" }
+  },
+  "HARROWMERE": { "Title": "Hold the Line at Harrowmere" }
+}

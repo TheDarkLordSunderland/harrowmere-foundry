@@ -1,0 +1,24 @@
+{
+ "_id": "AS7N3BfREQ2sRz2c",
+ "name": "Born Leader",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "boon",
+  "cost": "",
+  "description": "<p>Bands you command fight at +2</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!AS7N3BfREQ2sRz2c",
+ "folder": "Qe0Au4KGJkXKJnz7"
+}

@@ -1,0 +1,24 @@
+{
+ "_id": "gc3gyycLhLvubzM9",
+ "name": "Powder mine",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "1 Stores",
+  "description": "<p>Bury a keg in the approach. Once: D2K on a mob that crosses it.</p><p><b>Roll:</b> Intelligence (Gunnery). <b>Cost:</b> 1 Stores. One band for a day phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!gc3gyycLhLvubzM9",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

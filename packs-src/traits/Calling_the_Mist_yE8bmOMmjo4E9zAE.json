@@ -1,0 +1,24 @@
+{
+ "_id": "yE8bmOMmjo4E9zAE",
+ "name": "Calling the Mist",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Night rite · Major",
+  "description": "<p><i>Night rite · Major</i></p><p><b>Needs:</b> Water from three wells</p><p>Thick fog all night: enemy archers and guns at -4, and yours too. Nothing can fly.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!yE8bmOMmjo4E9zAE",
+ "folder": "avnJJwexehcrhacd"
+}

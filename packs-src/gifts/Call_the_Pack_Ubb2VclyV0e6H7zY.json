@@ -1,0 +1,27 @@
+{
+ "_id": "Ubb2VclyV0e6H7zY",
+ "name": "Call the Pack",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "Every animal in earshot stops and stares at you",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>1.</b> Call the rats, crows or the town&#x27;s dogs. They scout a street for you, or swarm one foe: Snafued, and -2 to everything for a round</p><p><i>Tell: Every animal in earshot stops and stares at you</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Ubb2VclyV0e6H7zY",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

@@ -1,0 +1,66 @@
+{
+ "_id": "0bEfOH7Adfz402Jk",
+ "name": "Captain Lothar Brask",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Margravate of Ostrel",
+  "attack": 14,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 3,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 14,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p>Attack 14, Charisma 14. Sabre W3K, six-gun W3K (fans the hammer). Armour 3.</p><p>Charming, professional, mercenary. Offers protection for a price, and knows Wendel. Withdraws if the deal stops paying.</p><p><i>The rival kingdom beyond the Rim, a generation ahead.</i> <b>Wants:</b> The valley for Ostrel, and the king&#x27;s army a day too late.</p><p><b>Clock: Bleed the Crown</b> (8). Fills: Ostrel agents burn the Dunmoor bridge, and the army arrives a phase late. Hinder: Catch the spy, warn the Marshal, turn Marten Vos.</p><p><b>Tricks</b></p><ul><li>Their guns take cartridges: they work in rain and misfire only on a 20.</li><li>Bribes: every Ostrel scene offers a villager silver for a small betrayal.</li><li>Powder-Spark (war-witches, if you want them): set off a powder horn or keg in sight.</li></ul><p><b>Running them:</b> The enemy who smiles and shakes your hand. They're the only faction that can slow the relief clock, which is why the players should care.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "ZVBiMbhJWL9PhTVT",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Captain Lothar Brask",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!0bEfOH7Adfz402Jk"
+}

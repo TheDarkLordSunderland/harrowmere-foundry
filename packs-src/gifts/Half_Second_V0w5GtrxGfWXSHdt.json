@@ -1,0 +1,27 @@
+{
+ "_id": "V0w5GtrxGfWXSHdt",
+ "name": "Half-Second",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "You blur, just for a moment",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>3.</b> Once per scene, act before everyone else, and one ally gets +3</p><p><i>Tell: You blur, just for a moment</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 20,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!V0w5GtrxGfWXSHdt",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "qvOv73pi5fHn399S",
+ "name": "Cold Blood",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your breath stops fogging in the cold",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>11.</b> For a scene, nothing frightens you, poison doesn&#x27;t take, and charms slide off</p><p><i>Tell: Your breath stops fogging in the cold</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!qvOv73pi5fHn399S",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

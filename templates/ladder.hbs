@@ -1,0 +1,6 @@
+<div class="hm-ladder">
+  {{#each ladder}}
+  <a class="hm-rung s{{index}} {{#if active}}active{{/if}} {{#if passed}}passed{{/if}}" data-action="setStep" data-step="{{index}}" title="{{hint}}">{{label}}</a>
+  {{/each}}
+</div>
+<p class="hm-hint hm-step-hint">{{stepHint}}</p>

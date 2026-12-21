@@ -1,0 +1,27 @@
+{
+ "_id": "oQtU1FfJ4EiDYC77",
+ "name": "Lightless",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Snuff every flame in a room</p><p><b>Strongly</b> (drain 3): A pool of cold dark a street wide: no light works in it, and -4 to everyone inside but you</p><p><b>All-in</b> (drain 5): Night falls on the town for an hour. Every match, fuse and lantern dies</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 170,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!oQtU1FfJ4EiDYC77",
+ "folder": "qzldfHKMB3MSD34r"
+}

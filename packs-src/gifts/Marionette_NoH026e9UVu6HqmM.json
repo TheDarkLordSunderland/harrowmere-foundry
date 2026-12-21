@@ -1,0 +1,27 @@
+{
+ "_id": "NoH026e9UVu6HqmM",
+ "name": "Marionette",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Take one limb of someone you can see: a hand drops its pike or pulls a trigger</p><p><b>Strongly</b> (drain 3): Walk them about for a round. They resist each round</p><p><b>All-in</b> (drain 5): Work a whole body for a scene, voice and all</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 160,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!NoH026e9UVu6HqmM",
+ "folder": "qzldfHKMB3MSD34r"
+}

@@ -1,0 +1,24 @@
+{
+ "_id": "2EfkF0Mk8B7jpyOz",
+ "name": "Sentinel",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "knack",
+  "cost": "",
+  "description": "<p>When a foe tries to slip past you at a gate or a breach, you attack first, for free.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!2EfkF0Mk8B7jpyOz",
+ "folder": "GiAS055kThVLf4w2"
+}

@@ -1,0 +1,72 @@
+<div class="hm-sheet hm-npc">
+  <header class="hm-head">
+    <img class="hm-portrait" src="{{actor.img}}" alt="" data-action="hmEditImage" title="Change portrait">
+    <div class="hm-head-main">
+      <input class="hm-name" type="text" name="name" value="{{actor.name}}" placeholder="Name">
+      <div class="hm-row">
+        <label>Faction <input type="text" name="system.faction" value="{{system.faction}}"></label>
+        <label class="hm-check"><input type="checkbox" name="system.mob" {{checked system.mob}}> Mob or band</label>
+        <label class="hm-check"><input type="checkbox" name="system.heldBack" {{checked system.heldBack}}> Held back</label>
+        {{#if system.cost}}<label>Plunder <input type="number" name="system.cost" value="{{system.cost}}"></label>{{/if}}
+      </div>
+    </div>
+  </header>
+  <section class="hm-body">
+    <div class="hm-npc-stats">
+      <div class="hm-ability hm-attack">
+        <a class="hm-ab-label" data-action="npcAttack" title="Attack with the main weapon">Attack</a>
+        <input type="number" name="system.attack" value="{{system.attack}}">
+      </div>
+      <div class="hm-ability"><span class="hm-ab-label">Damage</span><input type="text" name="system.damage" value="{{system.damage}}"></div>
+      <div class="hm-ability"><span class="hm-ab-label">Armour</span><input type="number" name="system.armour" value="{{system.armour}}"></div>
+      <div class="hm-ability"><span class="hm-ab-label" title="From the Other Side; never halved">Protection</span><input type="number" name="system.protection" value="{{system.protection}}"></div>
+    </div>
+    <div class="hm-row hm-npc-row2">
+      <label class="hm-check"><input type="checkbox" name="system.ap" {{checked system.ap}}> Armour-piercing</label>
+      <label>Breaks at <select name="system.breaksAt" data-dtype="Number">{{selectOptions breaks selected=system.breaksAt}}</select></label>
+      <label>Ignores <select name="system.ignore" data-dtype="Number">{{selectOptions ignores selected=system.ignore}}</select></label>
+      <label>Must be Killed <select name="system.lives" data-dtype="Number">{{selectOptions livesOpts selected=system.lives}}</select></label>
+    </div>
+    {{#if attackNote}}<p class="hm-hint">{{attackNote}}</p>{{/if}}
+
+    <h3 class="hm-h">Wounds {{#if system.broken}}<small class="hm-broken">broken and running</small>{{/if}}{{#if system.killsTaken}}<small class="hm-broken">Killed {{system.killsTaken}}×</small>{{/if}}</h3>
+    {{> "systems/harrowmere/templates/ladder.hbs"}}
+
+    <h3 class="hm-h">Other numbers <small>leave 0 if it has none</small></h3>
+    <div class="hm-npc-other">
+      {{#each others}}
+      <div class="hm-ability small">
+        {{#if value}}<a class="hm-ab-label" data-action="roll" data-roll="{{key}}">{{label}}</a>{{else}}<span class="hm-ab-label">{{label}}</span>{{/if}}
+        <input type="number" name="system.stats.{{key}}" value="{{value}}">
+      </div>
+      {{/each}}
+    </div>
+
+    <h3 class="hm-h">Other attacks and gifts
+      <a class="hm-add" data-action="createItem" data-type="weapon" title="Add an attack"><i class="fa-solid fa-plus"></i></a></h3>
+    <ol class="hm-list">
+      {{#each attacks}}
+      <li class="hm-item" data-item-id="{{id}}">
+        <a class="hm-item-name" data-action="rollItem">{{name}}</a>
+        <span class="hm-item-sub">{{system.damage}}{{#if system.ap}} · armour-piercing{{/if}}{{#if system.description}} · {{{plain}}}{{/if}}</span>
+        <span class="hm-item-num">{{target}}</span>
+        <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+      </li>
+      {{/each}}
+      {{#each gifts}}
+      <li class="hm-item" data-item-id="{{id}}">
+        <a class="hm-item-name" data-action="rollItem">{{name}}</a>
+        <span class="hm-item-sub">gift</span>
+        <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+      </li>
+      {{/each}}
+    </ol>
+
+    <h3 class="hm-h">Notes <a class="hm-add" data-action="toggleNotes" title="Edit the notes"><i class="fa-solid fa-pen"></i></a></h3>
+    {{#if editNotes}}
+    <textarea name="system.notes" rows="8">{{system.notes}}</textarea>
+    {{else}}
+    <div class="hm-notes">{{{notesHTML}}}</div>
+    {{/if}}
+  </section>
+</div>

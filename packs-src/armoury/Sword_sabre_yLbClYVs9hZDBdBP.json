@@ -1,0 +1,30 @@
+{
+ "_id": "yLbClYVs9hZDBdBP",
+ "name": "Sword, sabre",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3K",
+  "skill": "Blades",
+  "ability": "str",
+  "ap": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "3s",
+  "description": "<p>Specialty: Blades.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!yLbClYVs9hZDBdBP",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

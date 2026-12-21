@@ -1,0 +1,66 @@
+{
+ "_id": "FZcr8Tukcx9OyXbq",
+ "name": "Grave-bats, swarm",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Countess and the dead",
+  "attack": 9,
+  "damage": "W4M",
+  "ap": false,
+  "armour": 0,
+  "protection": 0,
+  "breaksAt": 2,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Bites W4M</p><p>Put out torches and lanterns; -2 to everything in their dark.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "iwTwiwnOmJVHv3cH",
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Grave-bats, swarm",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!FZcr8Tukcx9OyXbq"
+}

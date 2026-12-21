@@ -1,0 +1,27 @@
+{
+ "_id": "rBxj7DEKq9eI1IgR",
+ "name": "Liber Mortis 3: Lord of the Barrow",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "wis",
+  "description": "<p><b>Power.</b> Death Can Wait: once per session, an ally who would be Killed is Down instead.</p><p><b>Rite.</b> The Grey Host (Great): the churchyard rises for a night, a whole mob of the dead at your command. The marsh castle will want you, or want you dead.</p><p><i>Led on Wisdom or Power. A book of the grave, from the marsh castle&#x27;s library.</i></p><p><b>Price:</b> +1 Mark at each step. Dogs and horses won't go near you. Something old in the marsh hears every rite you work.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 203,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!rBxj7DEKq9eI1IgR",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

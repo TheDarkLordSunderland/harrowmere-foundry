@@ -1,0 +1,27 @@
+{
+ "_id": "519zLKiM5mwevDSS",
+ "name": "Featherfall",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Dust and straw rise around your feet",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>12.</b> Float up at a walk for a scene, or fall from any height unharmed</p><p><i>Tell: Dust and straw rise around your feet</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 110,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!519zLKiM5mwevDSS",
+ "folder": "TmlebOsXKodYMCZ3"
+}

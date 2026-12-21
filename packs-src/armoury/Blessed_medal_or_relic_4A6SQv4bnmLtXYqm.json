@@ -1,0 +1,26 @@
+{
+ "_id": "4A6SQv4bnmLtXYqm",
+ "name": "Blessed medal or relic",
+ "type": "armour",
+ "img": "icons/svg/shield.svg",
+ "system": {
+  "rating": 0,
+  "protection": 2,
+  "equipped": true,
+  "price": "2s",
+  "description": "<p>Protection 2 against witchery, curses and things from the Other Side. +2 to resist the mind.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 99,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!4A6SQv4bnmLtXYqm",
+ "folder": "6LulIGCWo1q9n0LY"
+}

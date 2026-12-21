@@ -1,0 +1,27 @@
+{
+ "_id": "YqyJ7xyg8dVFB4X6",
+ "name": "Fire-Drinker",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Smoke curls from your mouth for an hour",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>2.</b> Swallow one burst of fire, powder-blast or lightning that hits you: no harm. Your next blow burns (W4M)</p><p><i>Tell: Smoke curls from your mouth for an hour</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!YqyJ7xyg8dVFB4X6",
+ "folder": "TmlebOsXKodYMCZ3"
+}

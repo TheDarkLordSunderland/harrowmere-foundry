@@ -1,0 +1,27 @@
+{
+ "_id": "HCrBrDJqmd4uB5yj",
+ "name": "Beast-Tongue",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Every dog in the street turns to look at you",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>6.</b> Talk with one animal for a scene. In a fight, turn a mob of horses, hounds or boars against their riders for a round</p><p><i>Tell: Every dog in the street turns to look at you</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!HCrBrDJqmd4uB5yj",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

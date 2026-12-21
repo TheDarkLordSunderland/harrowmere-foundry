@@ -1,0 +1,30 @@
+{
+ "_id": "Xmd4SCowZD9Lc0ZM",
+ "name": "Sling",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W4M",
+  "skill": "Slings",
+  "ability": "dex",
+  "ap": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "2p",
+  "description": "<p>Specialty: Slings.</p><p>Quiet; easy to make</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 120,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Xmd4SCowZD9Lc0ZM",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

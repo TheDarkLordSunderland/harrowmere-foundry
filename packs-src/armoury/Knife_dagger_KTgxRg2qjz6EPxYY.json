@@ -1,0 +1,30 @@
+{
+ "_id": "KTgxRg2qjz6EPxYY",
+ "name": "Knife, dagger",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W4M",
+  "skill": "Blades",
+  "ability": "str",
+  "ap": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "2p",
+  "description": "<p>Specialty: Blades.</p><p>Easy to hide</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!KTgxRg2qjz6EPxYY",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

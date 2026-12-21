@@ -1,0 +1,17 @@
+{
+ "_id": "SfKfiTLs7JkU3G5C",
+ "name": "Men and worse",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 5000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!SfKfiTLs7JkU3G5C",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

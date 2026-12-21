@@ -1,0 +1,27 @@
+{
+ "_id": "1OsXNX4DkHPKq86W",
+ "name": "Whisper-Worm",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): One person hears a voice that won&#x27;t stop: -2 to everything for a scene</p><p><b>Strongly</b> (drain 3): They doubt one friend utterly until dawn</p><p><b>All-in</b> (drain 5): Each dawn they resist or gain a Mark, until you lift it or die. +1 Suspicion for you, seen or not</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 180,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!1OsXNX4DkHPKq86W",
+ "folder": "qzldfHKMB3MSD34r"
+}

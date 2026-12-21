@@ -1,0 +1,24 @@
+{
+ "_id": "yjgXXiTsvJr2pSyE",
+ "name": "A dead merchant's letter of credit",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>7.</b> Once, worth 10 marks to the right person. Or a great deal of trouble to the wrong one.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 60,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!yjgXXiTsvJr2pSyE",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

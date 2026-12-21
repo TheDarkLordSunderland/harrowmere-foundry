@@ -1,0 +1,114 @@
+{
+ "_id": "BTcB7Sv5bxRcxA9X",
+ "name": "GM: roster and fight tracker",
+ "pages": [
+  {
+   "_id": "dDV6LbMnX5QRjDjP",
+   "name": "Resolving a hit",
+   "type": "text",
+   "sort": 100,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!BTcB7Sv5bxRcxA9X.dDV6LbMnX5QRjDjP",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">GM roster and trackers</p><h1>Resolving a hit</h1><p class=\"want\">Five steps, in this order, every time. The same for villagers, players and monsters.</p></header>\n<ol class=\"steps\">\n<li><b>Roll to hit.</b> d20 equal to or under Attack (or the player's ability or specialty). The <b>margin</b> is Attack minus the roll.</li>\n<li><b>Find the damage.</b> Start at the weapon's first step (W3K starts at <b>W</b>ounded). Add one step for each full Boost of margin (the number in the middle: 3), up to the last step (<b>K</b>illed).</li>\n<li><b>Take off armour.</b> Knock off one step per point of the target's armour. Guns and crossbows halve the armour first, rounding down. Protection (things from the Other Side) is never halved. Below Snafued means no harm.</li>\n<li><b>Compare with what they already have.</b> If the new hit is worse, they're now at the new step. If it's the same or better, they slide <b>one step worse</b> than now.</li>\n<li><b>Move the token</b> on the ladder. A mob that reaches its \"breaks at\" step runs; a band at Down runs; at Killed, they're gone.</li></ol>\n<h2>The ladder</h2><div class=\"lad\"><span>Okay</span><span>Snafued</span><span>Wounded</span><span>Maimed</span><span>Down</span><span>Killed</span></div>\n<table class=\"ro\"><tr><th>Step</th><th>What it means</th><th>For a mob or band</th></tr>\n<tr><td><b>Snafued</b></td><td>No attack next round.</td><td>Stalls for a round.</td></tr>\n<tr><td><b>Wounded</b></td><td>-2 to physical actions until treated.</td><td>A few fall. Attack -2.</td></tr>\n<tr><td><b>Maimed</b></td><td>-4 to anything that limb does. Lasting.</td><td>Half are down. Attack -4.</td></tr>\n<tr><td><b>Down</b></td><td>Dying: Wisdom (healing) before the scene ends.</td><td>Breaks and runs, unless it says otherwise.</td></tr>\n<tr><td><b>Killed</b></td><td>Dead. Kin take over.</td><td>Wiped out. A band lost: Courage -2.</td></tr></table>\n<h2>Worked hits</h2>\n<p class=\"ex\"><b>Sword on a Grenn.</b> Wendel (Polearms 14) rolls 6: margin 8. Halberd W3K: Wounded, +2 steps for two full 3s = Down. Grenn armour 2: back two steps to Wounded. The mob was Okay, so it's now Wounded: a few drop, Attack 10 becomes 8.</p>\n<p class=\"ex\"><b>Musket on the same mob.</b> Greta (Firearms 11) rolls 9: margin 2. Musket M3K: Maimed, no Boost. A gun halves armour 2 to 1: Wounded. The mob is already Wounded, so the same step slides it one worse: Maimed. Half the mob is down.</p>\n<p class=\"ex\"><b>Spear on Wendel.</b> A Hornkin rolls 4 against Attack 11: margin 7. Spear W3K: Wounded +2 = Down. Wendel's buff coat (2) is not halved by a spear: Snafued. He's stunned for a round, not dying. His player can spend 5 Grit to cut it one more step: no harm at all.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "NrveOy2B7r5BR2SQ",
+   "name": "The roster",
+   "type": "text",
+   "sort": 200,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!BTcB7Sv5bxRcxA9X.NrveOy2B7r5BR2SQ",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">GM roster and trackers</p><h1>The roster</h1><p class=\"want\">Quick blocks for anything the night throws. Faction leaders and secrets are on the faction sheets.</p></header><h2>Your own people</h2><table class=\"ro\"><tr><th>Who</th><th>Attack</th><th>Damage</th><th>Armour</th><th>Breaks at</th><th>Notes</th></tr><tr><td><b>Villager</b></td><td class=\"c\">8</td><td>By tool: cleaver W4M, pitchfork or axe W3K</td><td class=\"c\">0</td><td>Wounded</td><td>All abilities 8. Fights only to protect home or kin (then breaks at Down).</td></tr><tr><td><b>Militia, town watch</b></td><td class=\"c\">10</td><td>Halberd W3K or musket M3K (2 rounds to reload)</td><td class=\"c\">2</td><td>Down</td><td>All abilities 8; Attack 10 with their drilled weapon. Buff coat.</td></tr><tr><td><b>Watch sergeant</b></td><td class=\"c\">11</td><td>Halberd W3K, pistol W3K</td><td class=\"c\">2</td><td>Down</td><td>Leads a band: while alive, the band doesn&#x27;t break at Down.</td></tr><tr><td><b>Townsfolk band, raw</b></td><td class=\"c\">6</td><td>By weapon</td><td class=\"c\">0–1</td><td>Down</td><td>4 to 8 people, one roll, act on their leader&#x27;s turn. Killed: Courage -2.</td></tr><tr><td><b>Townsfolk band, drilled</b></td><td class=\"c\">8</td><td>By weapon</td><td class=\"c\">1</td><td>Down</td><td>After a day of drill.</td></tr><tr><td><b>Townsfolk band, veteran</b></td><td class=\"c\">10</td><td>By weapon</td><td class=\"c\">1–2</td><td>Killed</td><td>After surviving a night&#x27;s fighting.</td></tr><tr><td><b>Refugee crowd</b></td><td class=\"c\">—</td><td>—</td><td class=\"c\">0</td><td>Snafued</td><td>Not fighters. Panic: blocks a street or gate for a round unless someone rolls Charisma.</td></tr></table><h2>The Grenn</h2><table class=\"ro\"><tr><th>Who</th><th>Attack</th><th>Damage</th><th>Armour</th><th>Breaks at</th><th>Notes</th></tr><tr><td><b>Snivs, mob</b></td><td class=\"c\">7</td><td>Knives, junk W4M</td><td class=\"c\">0</td><td>Wounded</td><td>Little Grenn hangers-on. Sneak in, set fires, steal powder. Stealth 12.</td></tr><tr><td><b>Snivs, sneak party</b></td><td class=\"c\">9</td><td>Firebombs W3M, hits everyone near</td><td class=\"c\">0</td><td>Wounded</td><td>3 to 5 of them. If unseen for a round: a fire starts (Stores -1).</td></tr><tr><td><b>Biter pack</b></td><td class=\"c\">10</td><td>Jaws W3K</td><td class=\"c\">1</td><td>Maimed</td><td>Snivs&#x27; hunting beasts: all teeth. Drag a target off the wall on margin 5+.</td></tr><tr><td><b>Grenn mob</b></td><td class=\"c\">10</td><td>Choppers W2K</td><td class=\"c\">2</td><td>Down</td><td>Ignore Snafued.</td></tr><tr><td><b>Grenn gun-mob</b></td><td class=\"c\">6 shoot, 10 melee</td><td>Looted muskets M3K</td><td class=\"c\">2</td><td>Down</td><td>On a miss, roll again against the nearest ally.</td></tr><tr><td><b>Boar-riders, mob</b></td><td class=\"c\">11</td><td>Tusks, spears W3K</td><td class=\"c\">2</td><td>Down</td><td>Charge: +1 step. Pikes +2 against them.</td></tr><tr><td><b>Ladder gang</b></td><td class=\"c\">9</td><td>Clubs W3K</td><td class=\"c\">2</td><td>Down</td><td>While alive, every Grenn at that stretch of wall attacks at +2. Fire or pushing the ladder off (Strength) ends it.</td></tr><tr><td><b>Ram crew</b></td><td class=\"c\">10</td><td>Ram: Walls -1 a round</td><td class=\"c\">3</td><td>Down</td><td>At a gate. Burning pitch from above: one step a round, armour doesn&#x27;t count.</td></tr><tr><td><b>Grenn nob</b></td><td class=\"c\">13</td><td>Big chopper M2K</td><td class=\"c\">3</td><td>Killed</td><td>Leads a mob; if he dies, it breaks. Ignores Snafued.</td></tr></table><h2>The Hornkin</h2><table class=\"ro\"><tr><th>Who</th><th>Attack</th><th>Damage</th><th>Armour</th><th>Breaks at</th><th>Notes</th></tr><tr><td><b>Horned hounds, pack</b></td><td class=\"c\">11</td><td>Bite W3M</td><td class=\"c\">0</td><td>Wounded</td><td>Track by scent; always find the touched.</td></tr><tr><td><b>Hornkin skirmishers</b></td><td class=\"c\">10</td><td>Javelins W3K, thrown</td><td class=\"c\">1</td><td>Wounded</td><td>Never close in. Stealth 12 at night.</td></tr><tr><td><b>Hornkin mob</b></td><td class=\"c\">11</td><td>Crude spears W3K</td><td class=\"c\">1</td><td>Down</td><td>Bells: Snafued for a round.</td></tr><tr><td><b>Bloodhorn champion</b></td><td class=\"c\">14</td><td>Great axe M2K</td><td class=\"c\">2</td><td>Killed</td><td>Mob +2 while he lives.</td></tr><tr><td><b>Wood-bull</b></td><td class=\"c\">15</td><td>Gore D3K, tramples a band</td><td class=\"c\">4</td><td>Killed</td><td>Huge horned beast. Smashes a barricade section: Walls -1. Fire makes it bolt.</td></tr></table>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "V96LDf4WjlpoPBrZ",
+   "name": "The roster, continued",
+   "type": "text",
+   "sort": 300,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!BTcB7Sv5bxRcxA9X.V96LDf4WjlpoPBrZ",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">GM roster and trackers</p><h1 class=\"sm\">The roster, continued</h1></header><h2>The Gnawkin</h2><table class=\"ro\"><tr><th>Who</th><th>Attack</th><th>Damage</th><th>Armour</th><th>Breaks at</th><th>Notes</th></tr><tr><td><b>Gnawkin swarm</b></td><td class=\"c\">8</td><td>Rusty blades W4M</td><td class=\"c\">0</td><td>Wounded</td><td>Mobs of 10+. Don&#x27;t break while a leader is near.</td></tr><tr><td><b>Diggers</b></td><td class=\"c\">6</td><td>Picks W4K</td><td class=\"c\">0</td><td>Snafued</td><td>Each unopposed scene fills 1 segment of their clock.</td></tr><tr><td><b>Glass-gunners, pair</b></td><td class=\"c\">12</td><td>Witchglass rifle M2K</td><td class=\"c\">1</td><td>Wounded</td><td>Armour-piercing. A 20 explodes: D2K on them and everyone near.</td></tr><tr><td><b>Gas-throwers</b></td><td class=\"c\">9</td><td>Choking gas W3M, a whole room</td><td class=\"c\">0</td><td>Wounded</td><td>A wet cloth gives armour 2 against it.</td></tr></table><h2>The Countess and the dead</h2><table class=\"ro\"><tr><th>Who</th><th>Attack</th><th>Damage</th><th>Armour</th><th>Breaks at</th><th>Notes</th></tr><tr><td><b>Risen dead, mob</b></td><td class=\"c\">8</td><td>Grasping W5M</td><td class=\"c\">0</td><td>Never</td><td>Mobs of 10. Stop when she leaves. Grave-salt stops them.</td></tr><tr><td><b>Grave-bats, swarm</b></td><td class=\"c\">9</td><td>Bites W4M</td><td class=\"c\">0</td><td>Wounded</td><td>Put out torches and lanterns; -2 to everything in their dark.</td></tr><tr><td><b>Charmed thrall</b></td><td class=\"c\">8</td><td>Knife W4M</td><td class=\"c\">0</td><td>Wounded</td><td>Looks like any townsperson. Witch-Scent or Overhear reveals them.</td></tr><tr><td><b>Her get</b></td><td class=\"c\">13</td><td>Claws M3K</td><td class=\"c\">1</td><td>Killed</td><td>See her gifts on the faction sheet.</td></tr></table><h2>Men and worse</h2><table class=\"ro\"><tr><th>Who</th><th>Attack</th><th>Damage</th><th>Armour</th><th>Breaks at</th><th>Notes</th></tr><tr><td><b>Ninefold cultist</b></td><td class=\"c\">9</td><td>Knife W4M, pistol W3K</td><td class=\"c\">1</td><td>Wounded</td><td>Charisma 12 to lie. Poses as a refugee.</td></tr><tr><td><b>Brotherhood bandits, mob</b></td><td class=\"c\">10</td><td>Swords, muskets W3K</td><td class=\"c\">2</td><td>Down</td><td>Former soldiers.</td></tr><tr><td><b>The Marked</b></td><td class=\"c\">12</td><td>Claws W3K, plus one enemy gift</td><td class=\"c\">1</td><td>Never</td><td>Darkened cultist. Witch-Scent smells them a street away.</td></tr><tr><td><b>Ostrel pike and shot, band</b></td><td class=\"c\">12</td><td>Pikes W3K, muskets M3K</td><td class=\"c\">3</td><td>Down</td><td>Never break while their captain lives.</td></tr><tr><td><b>Ostrel dragoons, four</b></td><td class=\"c\">13</td><td>Lever rifles M3K, two shots a round</td><td class=\"c\">2</td><td>Down</td><td>Mounted. Cartridges: never misfire.</td></tr><tr><td><b>Witchfinder&#x27;s men, four</b></td><td class=\"c\">11</td><td>Crossbows, maces W3K</td><td class=\"c\">2</td><td>Down</td><td>Blessed weapons. Carry chains and kindling.</td></tr><tr><td><b>Rebel band</b></td><td class=\"c\">9</td><td>Bows, scythes W3K</td><td class=\"c\">1</td><td>Wounded</td><td>Run from the king&#x27;s army.</td></tr><tr><td><b>Thorn raider</b></td><td class=\"c\">17</td><td>Splinter blade M2K</td><td class=\"c\">4</td><td>Down</td><td>Always acts first. Takes captives.</td></tr><tr><td><b>Lesser thing</b></td><td class=\"c\">12</td><td>Claws M3K</td><td class=\"c\">prot. 3</td><td>Never</td><td>Hurt only by fire, blessed weapons and witchery.</td></tr><tr><td><b>Wolves, pack</b></td><td class=\"c\">10</td><td>Bites W3M</td><td class=\"c\">0</td><td>Wounded</td><td>Drawn by the dead. Bolt from fire.</td></tr></table><p class=\"ex\"><b>Make your own:</b> rabble 6–8, trained men 10–12, elites 13–15, horrors 16+. Armour 0 for rags, 2 for leather and buff coats, 3–4 for plate, 6 for the Sleepers.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "XAzIqNZ72QJ3dLh5",
+   "name": "Fight tracker",
+   "type": "text",
+   "sort": 400,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!BTcB7Sv5bxRcxA9X.XAzIqNZ72QJ3dLh5",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">GM roster and trackers</p><h1 class=\"sm\">Fight tracker</h1><p class=\"want\">One row per mob, band or named enemy. Put a token in the box for its current step; pencil in the rest.</p></header>\n<table class=\"trk\"><tr><th>Who</th><th>Attack</th><th>Armour</th><th>Breaks</th><th class=\"v\">Snafued</th><th class=\"v\">Wounded</th><th class=\"v\">Maimed</th><th class=\"v\">Down</th><th class=\"v\">Killed</th><th>Notes</th></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr><tr><td class=\"nm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"sm\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"bx\"></td><td class=\"nt\"></td></tr></table>\n<p class=\"ex\"><b>Order each round:</b> the GM says what's coming, players declare clockwise (first seat moves each round), spend Grit and Dread, everyone rolls at once, then resolve every hit with the five steps. A target that falls this round still acts.</p>",
+    "format": 1
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!journal!BTcB7Sv5bxRcxA9X",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

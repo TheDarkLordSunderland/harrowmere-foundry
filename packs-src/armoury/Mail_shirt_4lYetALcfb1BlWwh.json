@@ -1,0 +1,26 @@
+{
+ "_id": "4lYetALcfb1BlWwh",
+ "name": "Mail shirt",
+ "type": "armour",
+ "img": "icons/svg/shield.svg",
+ "system": {
+  "rating": 2,
+  "protection": 0,
+  "equipped": true,
+  "price": "6s",
+  "description": "<p>Blades and claws count 1 less</p><p>Guns and crossbows halve armour, rounding down.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 20,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!4lYetALcfb1BlWwh",
+ "folder": "6LulIGCWo1q9n0LY"
+}

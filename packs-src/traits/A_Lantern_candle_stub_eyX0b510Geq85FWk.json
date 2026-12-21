@@ -1,0 +1,24 @@
+{
+ "_id": "eyX0b510Geq85FWk",
+ "name": "A Lantern candle stub",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>5.</b> Once: lit, nothing from the Other Side comes within a room's length of it for a scene.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!eyX0b510Geq85FWk",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

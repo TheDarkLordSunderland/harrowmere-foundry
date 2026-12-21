@@ -1,0 +1,27 @@
+{
+ "_id": "xbaG0FsdwrZMNP6J",
+ "name": "Liber Mortis 2: Bone-Caller",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "wis",
+  "description": "<p><b>Power.</b> Cold Hands: your touch chills the living (W4M, and Snafued).</p><p><b>Rite.</b> Raise the Fallen (Major): up to six corpses rise as a band for one night. Attack 8, never break, feel nothing, then collapse. Courage -1 if townsfolk see; -2 and Standing -3 if they&#x27;re the town&#x27;s own dead.</p><p><i>Led on Wisdom or Power. A book of the grave, from the marsh castle&#x27;s library.</i></p><p><b>Price:</b> +1 Mark at each step. Dogs and horses won't go near you. Something old in the marsh hears every rite you work.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 202,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!xbaG0FsdwrZMNP6J",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

@@ -1,0 +1,30 @@
+{
+ "_id": "WnZaDNVHU433qrEj",
+ "name": "Blunderbuss",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3M",
+  "skill": "Firearms",
+  "ability": "dex",
+  "ap": false,
+  "powder": "matchlock",
+  "attack": 0,
+  "reload": "2 rounds to reload",
+  "price": "8s",
+  "description": "<p>Specialty: Firearms.</p><p>Hits up to 3 targets in front of you; 2 rounds to reload</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 190,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!WnZaDNVHU433qrEj",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

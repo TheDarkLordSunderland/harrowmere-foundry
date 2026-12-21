@@ -1,0 +1,27 @@
+{
+ "_id": "DzuUZa2QzOHjStPQ",
+ "name": "Unseen",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "Dogs still see you, and growl",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>6.</b> Walk through a crowded room, or past a guard, and nobody notices you, as long as you don&#x27;t attack or shout</p><p><i>Tell: Dogs still see you, and growl</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!DzuUZa2QzOHjStPQ",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

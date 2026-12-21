@@ -1,0 +1,24 @@
+{
+ "_id": "K5Ud29Ptg0zQH3KO",
+ "name": "The Vigil",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Lantern rite · Major",
+  "description": "<p><i>Lantern rite · Major</i></p><p><b>Needs:</b> A candle in each gatehouse, and tallow from the Stores</p><p>Things from the Other Side and the risen dead can&#x27;t cross the barricade while the candles burn. A candle that goes out opens that gate to them.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!K5Ud29Ptg0zQH3KO",
+ "folder": "avnJJwexehcrhacd"
+}

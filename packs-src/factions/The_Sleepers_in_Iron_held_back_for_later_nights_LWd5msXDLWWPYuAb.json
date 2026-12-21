@@ -1,0 +1,17 @@
+{
+ "_id": "LWd5msXDLWWPYuAb",
+ "name": "The Sleepers in Iron: held back for later nights",
+ "type": "Actor",
+ "folder": "EuCjkddLaEqhXMir",
+ "sorting": "m",
+ "sort": 900,
+ "color": "#7a1015",
+ "flags": {},
+ "description": "",
+ "_key": "!folders!LWd5msXDLWWPYuAb",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

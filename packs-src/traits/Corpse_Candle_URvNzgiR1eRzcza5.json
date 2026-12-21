@@ -1,0 +1,24 @@
+{
+ "_id": "URvNzgiR1eRzcza5",
+ "name": "Corpse-Candle",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Hedge-craft · Major",
+  "description": "<p><i>Hedge-craft · Major</i></p><p><b>Needs:</b> A candle made from a dead man&#x27;s fat</p><p>Ask the dead three questions. A fourth is answered by something else.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 80,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!URvNzgiR1eRzcza5",
+ "folder": "avnJJwexehcrhacd"
+}

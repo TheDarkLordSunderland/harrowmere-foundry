@@ -1,0 +1,27 @@
+{
+ "_id": "4bGiPWSnsghZ0Igk",
+ "name": "Mist-Shape",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "A cold, wet smell, like a marsh at dawn",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>10.</b> Become mist for a round: slip under doors, and nothing can hurt you except fire and wind</p><p><i>Tell: A cold, wet smell, like a marsh at dawn</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 90,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!4bGiPWSnsghZ0Igk",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

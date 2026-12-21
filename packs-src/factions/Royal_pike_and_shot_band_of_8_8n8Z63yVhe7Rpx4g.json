@@ -1,0 +1,66 @@
+{
+ "_id": "8n8Z63yVhe7Rpx4g",
+ "name": "Royal pike and shot, band of 8",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The King's Relief Army",
+  "attack": 12,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 3,
+  "protection": 0,
+  "breaksAt": 6,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Pikes W3K, muskets M3K</p><p>Never break while an officer lives</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "Vqk4CQH3SysZfCFs",
+ "sort": 100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Royal pike and shot, band of 8",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!8n8Z63yVhe7Rpx4g"
+}

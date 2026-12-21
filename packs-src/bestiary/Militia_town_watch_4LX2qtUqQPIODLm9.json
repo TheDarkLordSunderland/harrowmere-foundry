@@ -1,0 +1,125 @@
+{
+ "_id": "4LX2qtUqQPIODLm9",
+ "name": "Militia, town watch",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "Your own people",
+  "attack": 10,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 2,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 8,
+   "dex": 8,
+   "con": 8,
+   "int": 8,
+   "wis": 8,
+   "cha": 8,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Halberd W3K or musket M3K (2 rounds to reload)</p><p>All abilities 8; Attack 10 with their drilled weapon. Buff coat.</p>"
+ },
+ "items": [
+  {
+   "_id": "cDIvOEbi3PeYg2ER",
+   "name": "Halberd W3K",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W3K",
+    "skill": "",
+    "ability": "str",
+    "ap": false,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!4LX2qtUqQPIODLm9.cDIvOEbi3PeYg2ER"
+  },
+  {
+   "_id": "iqmBiAuPPZS7Ab1d",
+   "name": "Musket M3K",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "M3K",
+    "skill": "",
+    "ability": "str",
+    "ap": true,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": "(2 rounds to reload)"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 1,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!4LX2qtUqQPIODLm9.iqmBiAuPPZS7Ab1d"
+  }
+ ],
+ "effects": [],
+ "folder": "fgfmanClJ4SxtGE6",
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Militia, town watch",
+  "actorLink": false,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!4LX2qtUqQPIODLm9"
+}

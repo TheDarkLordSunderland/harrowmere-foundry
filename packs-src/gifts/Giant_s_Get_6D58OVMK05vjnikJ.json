@@ -1,0 +1,27 @@
+{
+ "_id": "6D58OVMK05vjnikJ",
+ "name": "Giant's Get",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Torn clothes, and the size of you",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>11.</b> For a round you grow twice as tall: Strength +6 and +1 damage step, but everyone gets +4 to hit you</p><p><i>Tell: Torn clothes, and the size of you</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!6D58OVMK05vjnikJ",
+ "folder": "TmlebOsXKodYMCZ3"
+}

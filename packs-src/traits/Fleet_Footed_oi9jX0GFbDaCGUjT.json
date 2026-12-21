@@ -1,0 +1,24 @@
+{
+ "_id": "oi9jX0GFbDaCGUjT",
+ "name": "Fleet-Footed",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "boon",
+  "cost": "",
+  "description": "<p>You always win races and chases, unless the GM spends Dread</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 80,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!oi9jX0GFbDaCGUjT",
+ "folder": "Qe0Au4KGJkXKJnz7"
+}

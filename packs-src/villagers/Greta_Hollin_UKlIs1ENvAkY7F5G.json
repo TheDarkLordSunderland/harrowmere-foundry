@@ -1,0 +1,295 @@
+{
+ "_id": "UKlIs1ENvAkY7F5G",
+ "name": "Greta Hollin",
+ "type": "villager",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "origin": "Local",
+  "profession": "Smith",
+  "abilities": {
+   "str": {
+    "value": 9
+   },
+   "dex": {
+    "value": 7
+   },
+   "con": {
+    "value": 7
+   },
+   "int": {
+    "value": 8
+   },
+   "wis": {
+    "value": 4
+   },
+   "cha": {
+    "value": 5
+   }
+  },
+  "power": {
+   "value": 9,
+   "max": 9
+  },
+  "standing": 10,
+  "suspicion": 0,
+  "marks": 0,
+  "grit": 15,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "armourBase": 0,
+  "protectionBase": 0,
+  "rank": "",
+  "nights": 0,
+  "deeds": 0,
+  "path": "",
+  "devotion": 0,
+  "silver": "",
+  "boon": "Steady Hands",
+  "burden": "Debt",
+  "quirk": "Taps everything with her hammer to hear if it's sound",
+  "hope": "That your son Pell will never have to fight.",
+  "kin": "Son Pell (12, apprentice), husband Joss (miller).",
+  "secret": "Last winter you forged twelve muskets for strangers who paid in silver. You now know they were Ninefold Brotherhood cultists.",
+  "scars": "",
+  "gear": "Pouch of powder and shot.",
+  "biography": ""
+ },
+ "items": [
+  {
+   "_id": "OM8dWCzaVsk58aO0",
+   "name": "Firearms",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "dex",
+    "kind": "common",
+    "flat": 11,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!UKlIs1ENvAkY7F5G.OM8dWCzaVsk58aO0"
+  },
+  {
+   "_id": "fjF4CYDpcRV8X8FO",
+   "name": "Smithing",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "int",
+    "kind": "common",
+    "flat": 12,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 1,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!UKlIs1ENvAkY7F5G.fjF4CYDpcRV8X8FO"
+  },
+  {
+   "_id": "jVT5sWqtofw8kqV9",
+   "name": "The town's three falconets",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "int",
+    "kind": "narrow",
+    "flat": 14,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 2,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!UKlIs1ENvAkY7F5G.jVT5sWqtofw8kqV9"
+  },
+  {
+   "_id": "4Qo4YgFSrt0yaYqO",
+   "name": "Good Manners",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "cha",
+    "kind": "weakness",
+    "flat": 1,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 3,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!UKlIs1ENvAkY7F5G.4Qo4YgFSrt0yaYqO"
+  },
+  {
+   "_id": "Io7UdnLV95PsPFKN",
+   "name": "Smith's hammer",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W3K",
+    "skill": "Brawling",
+    "ability": "str",
+    "ap": false,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 4,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!UKlIs1ENvAkY7F5G.Io7UdnLV95PsPFKN"
+  },
+  {
+   "_id": "nVyiiqSJdrLVITRx",
+   "name": "Matchlock musket",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "M3K",
+    "skill": "Firearms",
+    "ability": "dex",
+    "ap": true,
+    "powder": "matchlock",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": "<p>AP; 2 rounds to reload</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 5,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!UKlIs1ENvAkY7F5G.nVyiiqSJdrLVITRx"
+  },
+  {
+   "_id": "QiZoIzNtU1Nqc17U",
+   "name": "Leather apron",
+   "type": "armour",
+   "img": "icons/svg/shield.svg",
+   "system": {
+    "rating": 1,
+    "protection": 0,
+    "equipped": true,
+    "price": "",
+    "description": "<p>Leather apron, Impact 1</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 6,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!UKlIs1ENvAkY7F5G.QiZoIzNtU1Nqc17U"
+  },
+  {
+   "_id": "wBkqXfiMg0gnwwbi",
+   "name": "Iron Skin",
+   "type": "gift",
+   "img": "icons/svg/aura.svg",
+   "system": {
+    "kind": "inborn",
+    "tell": "",
+    "drain": 1,
+    "tiers": false,
+    "roll": "power",
+    "description": "<p>Iron Skin: Impact armour +2 for a scene; your skin turns dull grey.</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 7,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!UKlIs1ENvAkY7F5G.wBkqXfiMg0gnwwbi"
+  }
+ ],
+ "effects": [],
+ "folder": null,
+ "sort": 20,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Greta Hollin",
+  "actorLink": true,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!UKlIs1ENvAkY7F5G"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "EA37o5VWaMYPmP7I",
+ "name": "Heavy Hand",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "Your knuckles split the skin of your own hands",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>5.</b> Drain extra Power on a melee hit: +1 damage step for each extra point</p><p><i>Tell: Your knuckles split the skin of your own hands</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!EA37o5VWaMYPmP7I",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

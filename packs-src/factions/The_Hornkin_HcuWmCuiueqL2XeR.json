@@ -1,0 +1,17 @@
+{
+ "_id": "HcuWmCuiueqL2XeR",
+ "name": "The Hornkin",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 1000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!HcuWmCuiueqL2XeR",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

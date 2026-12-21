@@ -1,0 +1,27 @@
+{
+ "_id": "Et9ciJAPMsLIJsyA",
+ "name": "Heart-Reader",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "You weep their tears",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>17.</b> Feel what one person feels and know when they lie. Or push one feeling into them: Charisma +4 for a roll</p><p><i>Tell: You weep their tears</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 160,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Et9ciJAPMsLIJsyA",
+ "folder": "TmlebOsXKodYMCZ3"
+}

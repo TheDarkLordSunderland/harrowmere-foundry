@@ -1,0 +1,30 @@
+{
+ "_id": "AyezrIMfKDktO6Vy",
+ "name": "Brace of pistols",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3K",
+  "skill": "Firearms",
+  "ability": "dex",
+  "ap": true,
+  "powder": "matchlock",
+  "attack": 0,
+  "reload": "",
+  "price": "18s",
+  "description": "<p>Specialty: Firearms.</p><p>Two shots before reloading; armour-piercing</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 170,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!AyezrIMfKDktO6Vy",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

@@ -1,0 +1,17 @@
+{
+ "_id": "9321i6PbJ41Tg0xE",
+ "name": "Items",
+ "type": "Item",
+ "folder": null,
+ "sorting": "m",
+ "sort": 200,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!9321i6PbJ41Tg0xE",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

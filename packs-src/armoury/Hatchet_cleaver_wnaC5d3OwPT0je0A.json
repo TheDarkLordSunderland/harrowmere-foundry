@@ -1,0 +1,30 @@
+{
+ "_id": "wnaC5d3OwPT0je0A",
+ "name": "Hatchet, cleaver",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W4K",
+  "skill": "Blades",
+  "ability": "str",
+  "ap": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "4p",
+  "description": "<p>Specialty: Blades.</p><p>Can be thrown</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!wnaC5d3OwPT0je0A",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

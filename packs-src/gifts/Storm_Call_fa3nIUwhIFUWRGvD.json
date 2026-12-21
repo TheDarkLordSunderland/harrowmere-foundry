@@ -1,0 +1,27 @@
+{
+ "_id": "fa3nIUwhIFUWRGvD",
+ "name": "Storm-Call",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): A gust clears smoke and blows out torches</p><p><b>Strongly</b> (drain 3): Lightning strikes one target (W3K)</p><p><b>All-in</b> (drain 5): Lightning on a small area (D2K), and rain all night: every matchlock fails, yours too</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 110,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!fa3nIUwhIFUWRGvD",
+ "folder": "qzldfHKMB3MSD34r"
+}

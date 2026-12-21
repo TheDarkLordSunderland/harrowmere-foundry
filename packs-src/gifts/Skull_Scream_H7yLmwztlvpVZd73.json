@@ -1,0 +1,27 @@
+{
+ "_id": "H7yLmwztlvpVZd73",
+ "name": "Skull-Scream",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Every nose nearby bleeds, yours the worst",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>5.</b> Everyone within a cart&#x27;s length, friends too, resists with Wisdom or Power or is stunned (Snafued). Not you</p><p><i>Tell: Every nose nearby bleeds, yours the worst</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!H7yLmwztlvpVZd73",
+ "folder": "TmlebOsXKodYMCZ3"
+}

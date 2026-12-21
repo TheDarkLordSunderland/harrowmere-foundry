@@ -1,0 +1,24 @@
+{
+ "_id": "j9MLIR4L194lbse8",
+ "name": "An iron ring with a two-headed bird",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>3.</b> +2 to resist the mind. If a priest sees it, +1 Suspicion.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 20,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!j9MLIR4L194lbse8",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

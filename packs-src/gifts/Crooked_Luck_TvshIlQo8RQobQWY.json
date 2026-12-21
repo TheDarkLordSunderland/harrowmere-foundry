@@ -1,0 +1,27 @@
+{
+ "_id": "TvshIlQo8RQobQWY",
+ "name": "Crooked Luck",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Milk sours and dice go missing around you",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>7.</b> Once per scene, after any d20 is rolled in sight, nudge it up to 3 either way</p><p><i>Tell: Milk sours and dice go missing around you</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 60,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!TvshIlQo8RQobQWY",
+ "folder": "TmlebOsXKodYMCZ3"
+}

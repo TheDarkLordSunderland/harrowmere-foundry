@@ -1,0 +1,24 @@
+{
+ "_id": "BSUfzHPxRXbRguPq",
+ "name": "A frog in a jar, from Old Puddock",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>11.</b> Once a session it croaks before an ambush: you aren't surprised.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!BSUfzHPxRXbRguPq",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

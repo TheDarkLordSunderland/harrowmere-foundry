@@ -1,0 +1,24 @@
+{
+ "_id": "m3ydzIAC0hpUQZzu",
+ "name": "Ostrel cartridges",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "1s for six",
+  "description": "<p>Brass cartridges for a six-gun or lever rifle. Only Ostrel smugglers or Ostrel dead have them. Track every shot.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!m3ydzIAC0hpUQZzu",
+ "folder": "bXlszESAE2qF7cOc"
+}

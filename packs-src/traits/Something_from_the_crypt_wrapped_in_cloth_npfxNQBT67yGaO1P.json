@@ -1,0 +1,24 @@
+{
+ "_id": "npfxNQBT67yGaO1P",
+ "name": "Something from the crypt, wrapped in cloth",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>20.</b> Don't unwrap it. The GM knows what it is.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 190,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!npfxNQBT67yGaO1P",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

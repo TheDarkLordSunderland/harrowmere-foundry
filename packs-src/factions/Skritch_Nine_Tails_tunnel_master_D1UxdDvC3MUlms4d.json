@@ -1,0 +1,66 @@
+{
+ "_id": "D1UxdDvC3MUlms4d",
+ "name": "Skritch Nine-Tails, tunnel-master",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Gnawkin",
+  "attack": 11,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 2,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 16,
+   "wis": 0,
+   "cha": 13,
+   "power": 0,
+   "stealth": 15
+  },
+  "notes": "<p>Attack 11, Stealth 15, Intelligence 16, Charisma 13. Poisoned knife W3K plus Snafued. Armour 2.</p><p>Always has an escape tunnel. Betrays anyone, including other Gnawkin. Bargains for witchglass. Breaks at the first wound.</p><p><i>Ratmen from the tunnels under the old hills.</i> <b>Wants:</b> Witchglass, and the relic that has been leaking it into the ground.</p><p><b>Clock: Undermine the Walls</b> (6). Fills: A wall section collapses (Walls -4) and they swarm up through the cellars. Hinder: Find the tunnels, flood them from the mill race, smoke them out.</p><p><b>Tricks</b></p><ul><li>Rust-Hand (engineers): rust a gate&#x27;s hinges, a cannon&#x27;s breech or a cuirass.</li><li>Hungry Mouth (tunnellers): eat through a cellar wall or a barricade cart in a round.</li><li>Flicker (warlocks): vanish and reappear; on a 20, somewhere awful.</li></ul><p><b>Running them:</b> Make them skittering, clever and cowardly. They're the enemy you can bargain with, which makes them the most dangerous.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "ylOKmj2Mz33WzDcF",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Skritch Nine-Tails, tunnel-master",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!D1UxdDvC3MUlms4d"
+}

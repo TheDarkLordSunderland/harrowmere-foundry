@@ -1,0 +1,66 @@
+{
+ "_id": "2LJyqK4DM77c3L4f",
+ "name": "Boom-crew and the Big Boomer",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Grenn",
+  "attack": 9,
+  "damage": "D1K",
+  "ap": true,
+  "armour": 2,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": true,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Crude bombard D1K</p><p>Night 2 or later. Fires every third round; on a 20 it bursts and kills its crew. Smashes a gate: Walls -2</p><p><b>Secret:</b> If the Grenn take the bell, they hang it on Bonebreaker's harness and ring it all the way back to the Breach.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "YNDH0Ju3rbhWgFoL",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Boom-crew and the Big Boomer",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!2LJyqK4DM77c3L4f"
+}

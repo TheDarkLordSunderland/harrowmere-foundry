@@ -1,0 +1,17 @@
+{
+ "_id": "cSW52ES30o2PUXPq",
+ "name": "The Margravate of Ostrel: held back for later nights",
+ "type": "Actor",
+ "folder": "ZVBiMbhJWL9PhTVT",
+ "sorting": "m",
+ "sort": 900,
+ "color": "#7a1015",
+ "flags": {},
+ "description": "",
+ "_key": "!folders!cSW52ES30o2PUXPq",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "GgRmxLvJzVWPdrD1",
+ "name": "The Lantern Psalter 2: Warden",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "wis",
+  "description": "<p><b>Power.</b> Rebuke: one dead or darkened thing resists on its Power or takes W3K.</p><p><b>Rite.</b> Call the Watchers (Major): the spirits of Harrowmere&#x27;s old defenders guard one gate for a night. A band, Attack 10, hurt only by witchery and blessed steel. Courage +1 while they stand.</p><p><i>Led on Wisdom. The Church&#x27;s own book, kept by the priest.</i></p><p><b>Price:</b> to take step 1, confess everything to a priest, gift and all (the priest writes it down). Lie to a priest or use witchery, and your path powers go dark until you confess again. The witchfinder approves: -1 Suspicion at each step while your vows hold.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 2,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!GgRmxLvJzVWPdrD1",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "ehhsrvV8OtCrvOLC",
+ "name": "Liber Chaotica 3: Chosen",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>Power.</b> Unmaking: once per session, burst a gate, a wall or a champion (D2K, they resist on Power).</p><p><b>Rite.</b> Summon the Hungry Host (Great): things from the Other Side fall on every foe in sight for a scene. Then roll d6. 1-3: they go back. 4-6: they turn on the town.</p><p><i>Led on Power. The book of the Other Side, passed hand to hand by those who wear ordinary faces.</i></p><p><b>Price:</b> +1 Mark at each step. At step 3, the GM gets one free complication against you each session. The ones who wear ordinary faces will think you're one of them.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 303,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!ehhsrvV8OtCrvOLC",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

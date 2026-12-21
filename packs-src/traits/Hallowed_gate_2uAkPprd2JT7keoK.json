@@ -1,0 +1,24 @@
+{
+ "_id": "2uAkPprd2JT7keoK",
+ "name": "Hallowed gate",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "Lantern Psalter step 1",
+  "description": "<p>The gate is holy ground. The dead and darkened things can&#x27;t pass it without fighting the Watchers first.</p><p><b>Needs:</b> Lantern Psalter step 1, and a band for a phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!2uAkPprd2JT7keoK",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

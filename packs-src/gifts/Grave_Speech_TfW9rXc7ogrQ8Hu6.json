@@ -1,0 +1,27 @@
+{
+ "_id": "TfW9rXc7ogrQ8Hu6",
+ "name": "Grave-Speech",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Hear a corpse&#x27;s last thought</p><p><b>Strongly</b> (drain 3): Ask a corpse three questions. It must answer</p><p><b>All-in</b> (drain 5): Call a ghost to walk and speak for a scene. The Holy Office calls this the worst sin</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 230,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!TfW9rXc7ogrQ8Hu6",
+ "folder": "qzldfHKMB3MSD34r"
+}

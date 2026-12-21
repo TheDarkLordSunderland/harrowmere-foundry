@@ -1,0 +1,24 @@
+{
+ "_id": "w6CPn6FEaiF3i5p0",
+ "name": "Blood-Binding",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Night rite · Major",
+  "description": "<p><i>Night rite · Major</i></p><p><b>Needs:</b> A cup of everyone&#x27;s blood</p><p>For the rest of the siege, all who drank can spend Grit on each other at any distance, and feel when one is hurt. Something old can taste it.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 90,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!w6CPn6FEaiF3i5p0",
+ "folder": "avnJJwexehcrhacd"
+}

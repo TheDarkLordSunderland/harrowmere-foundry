@@ -1,0 +1,66 @@
+{
+ "_id": "RA7oyWlL0pmOy86C",
+ "name": "Diggers",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Gnawkin",
+  "attack": 6,
+  "damage": "W4K",
+  "ap": false,
+  "armour": 0,
+  "protection": 0,
+  "breaksAt": 1,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Picks W4K</p><p>Each unopposed scene fills 1 segment of their clock.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "ZPbJT2jdMPPuLF8W",
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Diggers",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!RA7oyWlL0pmOy86C"
+}

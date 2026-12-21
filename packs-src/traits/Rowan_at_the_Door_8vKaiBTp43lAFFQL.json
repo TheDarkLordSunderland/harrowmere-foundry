@@ -1,0 +1,24 @@
+{
+ "_id": "8vKaiBTp43lAFFQL",
+ "name": "Rowan at the Door",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Hedge-craft · Minor",
+  "description": "<p><i>Hedge-craft · Minor</i></p><p><b>Needs:</b> Rowan twigs and red thread</p><p>Nothing that walks by night can enter that house without being asked in.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 60,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!8vKaiBTp43lAFFQL",
+ "folder": "avnJJwexehcrhacd"
+}

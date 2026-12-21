@@ -1,0 +1,26 @@
+{
+ "_id": "cELGA7gJ2iRHUzw0",
+ "name": "Shield or buckler",
+ "type": "armour",
+ "img": "icons/svg/shield.svg",
+ "system": {
+  "rating": 1,
+  "protection": 0,
+  "equipped": true,
+  "price": "1s",
+  "description": "<p>Not with two-handed weapons or guns</p><p>Guns and crossbows halve armour, rounding down.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!cELGA7gJ2iRHUzw0",
+ "folder": "6LulIGCWo1q9n0LY"
+}

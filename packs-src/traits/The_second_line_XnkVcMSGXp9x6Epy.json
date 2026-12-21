@@ -1,0 +1,24 @@
+{
+ "_id": "XnkVcMSGXp9x6Epy",
+ "name": "The second line",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "2 Stores",
+  "description": "<p>An inner barricade round the church. When Walls hit 0, fight on at the second line with Walls 4.</p><p><b>Roll:</b> Strength (Hard Labour). <b>Cost:</b> 2 Stores. One band for a day phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 90,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!XnkVcMSGXp9x6Epy",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

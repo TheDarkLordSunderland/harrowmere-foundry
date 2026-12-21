@@ -1,0 +1,17 @@
+{
+ "_id": "vrHDjXjPLq5RcdRu",
+ "name": "Heirlooms and keepsakes",
+ "type": "Item",
+ "folder": null,
+ "sorting": "m",
+ "sort": 400,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!vrHDjXjPLq5RcdRu",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

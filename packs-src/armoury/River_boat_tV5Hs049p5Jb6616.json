@@ -1,0 +1,24 @@
+{
+ "_id": "tV5Hs049p5Jb6616",
+ "name": "River boat",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "10s",
+  "description": "<p>Carries 6 people on the Dunmoor</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!tV5Hs049p5Jb6616",
+ "folder": "OMXaHRhlpO3woYoI"
+}

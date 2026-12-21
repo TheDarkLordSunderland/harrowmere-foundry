@@ -1,0 +1,30 @@
+{
+ "_id": "locAkJlEoFGpmXhv",
+ "name": "Ostrel six-gun",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3K",
+  "skill": "Firearms",
+  "ability": "dex",
+  "ap": true,
+  "powder": "cartridge",
+  "attack": 0,
+  "reload": "2 rounds to reload",
+  "price": "40s",
+  "description": "<p>Specialty: Firearms.</p><p>Ostrel-made. Armour-piercing; six shots, then 2 rounds to reload. Misfires only on a 20, works in rain. Can fan the hammer</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 220,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!locAkJlEoFGpmXhv",
+ "folder": "bXlszESAE2qF7cOc"
+}

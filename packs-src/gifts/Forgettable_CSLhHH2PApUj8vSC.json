@@ -1,0 +1,27 @@
+{
+ "_id": "CSLhHH2PApUj8vSC",
+ "name": "Forgettable",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Every list you're on has your name spelt wrong",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>18.</b> Nobody remembers you a minute after you leave. Walk past guards twice. Friends forget your name too</p><p><i>Tell: Every list you&#x27;re on has your name spelt wrong</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 170,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!CSLhHH2PApUj8vSC",
+ "folder": "TmlebOsXKodYMCZ3"
+}

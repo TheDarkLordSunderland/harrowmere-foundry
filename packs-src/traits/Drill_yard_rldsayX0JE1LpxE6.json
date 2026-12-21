@@ -1,0 +1,24 @@
+{
+ "_id": "rldsayX0JE1LpxE6",
+ "name": "Drill yard",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "—",
+  "description": "<p>Each phase, one raw band trains up to drilled without a roll.</p><p><b>Roll:</b> Charisma (Rallying). <b>Cost:</b> —. One band for a day phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 120,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!rldsayX0JE1LpxE6",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

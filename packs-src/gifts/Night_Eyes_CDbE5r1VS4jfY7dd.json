@@ -1,0 +1,27 @@
+{
+ "_id": "CDbE5r1VS4jfY7dd",
+ "name": "Night-Eyes",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your eyes glow green",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>4.</b> See in the dark like a cat, with no darkness penalties, for a scene</p><p><i>Tell: Your eyes glow green</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!CDbE5r1VS4jfY7dd",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

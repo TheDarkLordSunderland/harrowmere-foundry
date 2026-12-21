@@ -1,0 +1,30 @@
+{
+ "_id": "Xm6UA1hnXV5EeI8s",
+ "name": "Morning star, mace",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3K",
+  "skill": "Brawling",
+  "ability": "str",
+  "ap": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "2s",
+  "description": "<p>Specialty: Brawling.</p><p>Armour counts 1 less</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Xm6UA1hnXV5EeI8s",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

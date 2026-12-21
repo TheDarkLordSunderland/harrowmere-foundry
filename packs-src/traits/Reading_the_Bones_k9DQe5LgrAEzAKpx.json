@@ -1,0 +1,24 @@
+{
+ "_id": "k9DQe5LgrAEzAKpx",
+ "name": "Reading the Bones",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "rite",
+  "cost": "Hedge-craft · Major",
+  "description": "<p><i>Hedge-craft · Major</i></p><p><b>Needs:</b> Knucklebones and a fire</p><p>Turn over one hidden enemy clock, or learn how many segments it has left.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!k9DQe5LgrAEzAKpx",
+ "folder": "avnJJwexehcrhacd"
+}

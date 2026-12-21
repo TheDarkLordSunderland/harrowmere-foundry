@@ -1,0 +1,24 @@
+{
+ "_id": "UhaYkyQhal2X8slg",
+ "name": "Scar: the missing eye",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "scar",
+  "cost": "",
+  "description": "<p>-2 to shoot at long range. +2 to spot lies and ambushes: you watch harder now.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!UhaYkyQhal2X8slg",
+ "folder": "J7v75WbralnkJpM8"
+}

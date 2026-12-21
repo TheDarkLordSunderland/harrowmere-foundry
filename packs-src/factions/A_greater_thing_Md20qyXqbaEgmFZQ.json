@@ -1,0 +1,66 @@
+{
+ "_id": "Md20qyXqbaEgmFZQ",
+ "name": "A greater thing",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Other Side",
+  "attack": 16,
+  "damage": "D2K",
+  "ap": false,
+  "armour": 0,
+  "protection": 4,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 16,
+   "stealth": 0
+  },
+  "notes": "<p>Attack 16, Power 16. Claws D2K. Protection 4.</p><p>Only appears if the relic wakes. Needs a sacrifice, a cunning-folk going all-in, or the relic itself to banish.</p><p><i>What comes through when the veil is thin.</i> <b>Wants:</b> To be let in.</p><p><b>Tricks</b></p><ul><li>On the night the relic hums, every gift roll of 16+ backlashes.</li><li>Things from the Other Side can&#x27;t cross holy ground without fighting at -2.</li><li>They always offer a bargain first.</li></ul><p><b>Running them:</b> Use sparingly. Every appearance should cost the town something it can't get back.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "PZzJ34dJ5hPevOOb",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "A greater thing",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!Md20qyXqbaEgmFZQ"
+}

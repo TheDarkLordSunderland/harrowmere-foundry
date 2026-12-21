@@ -1,0 +1,27 @@
+{
+ "_id": "3Hbz1PRWdik6sfyQ",
+ "name": "Lightning Blood",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Your hair stands up and sparks crack off you",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>4.</b> For a scene, anyone you strike or who grabs you is stung (W4M) and stunned</p><p><i>Tell: Your hair stands up and sparks crack off you</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!3Hbz1PRWdik6sfyQ",
+ "folder": "TmlebOsXKodYMCZ3"
+}

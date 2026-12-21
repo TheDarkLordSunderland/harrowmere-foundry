@@ -1,0 +1,27 @@
+{
+ "_id": "kI6G5il2XfqMUiaf",
+ "name": "Iron Skin",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your skin turns dull grey",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>2.</b> Armour +2 against blows and bullets for a scene</p><p><i>Tell: Your skin turns dull grey</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!kI6G5il2XfqMUiaf",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "daICPfvGzdk4JRoo",
+ "name": "Iron Mind",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): One friend gets a new roll to resist, at +4</p><p><b>Strongly</b> (drain 3): Everyone nearby does</p><p><b>All-in</b> (drain 5): Break a vampire&#x27;s or a curse&#x27;s hold on everyone in sight</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 140,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!daICPfvGzdk4JRoo",
+ "folder": "qzldfHKMB3MSD34r"
+}

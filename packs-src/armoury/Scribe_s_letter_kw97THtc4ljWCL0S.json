@@ -1,0 +1,24 @@
+{
+ "_id": "kw97THtc4ljWCL0S",
+ "name": "Scribe's letter",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "2p",
+  "description": "<p>Written proof, a forged pass, or a plea to the Marshal</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!kw97THtc4ljWCL0S",
+ "folder": "PkNvcyoZCbp44Woq"
+}

@@ -1,0 +1,24 @@
+{
+ "_id": "4KuzH5ISg16Ewsh8",
+ "name": "Hunting falcon",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "15s",
+  "description": "<p>Attack 9, talons S4W. Scouts: you learn what lies a mile ahead</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 80,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!4KuzH5ISg16Ewsh8",
+ "folder": "OMXaHRhlpO3woYoI"
+}

@@ -1,0 +1,24 @@
+{
+ "_id": "muySGF8hBlwZZF7P",
+ "name": "Shield-Wall",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "knack",
+  "cost": "",
+  "description": "<p>A band you lead counts as +1 armour.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!muySGF8hBlwZZF7P",
+ "folder": "GiAS055kThVLf4w2"
+}

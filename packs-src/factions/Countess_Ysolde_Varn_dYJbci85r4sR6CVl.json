@@ -1,0 +1,66 @@
+{
+ "_id": "dYJbci85r4sR6CVl",
+ "name": "Countess Ysolde Varn",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "Countess Ysolde Varn",
+  "attack": 16,
+  "damage": "M2K",
+  "ap": false,
+  "armour": 2,
+  "protection": 2,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 2,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 16,
+   "power": 15,
+   "stealth": 0
+  },
+  "notes": "<p>Attack 16, Charisma 16, Power 15. Claws M2K. Armour 2, protection 2.</p><p>Heals a step each round unless hurt by fire, holy water or blessed steel. Charm: one person obeys for a scene. Can&#x27;t enter uninvited or cross grave-salt. Takes Killed twice. Must be on her barge by sunrise. Retreats when hurt by fire.</p><p><i>The undying lady of the marsh castle.</i> <b>Wants:</b> The tithe of nine, and Ottilie.</p><p><b>Clock: The Tithe</b> (6). Fills: Her nine charmed thralls open the River Gate at midnight. Hinder: Refuse her gifts, find the bitten, burn the barge.</p><p><b>Tricks</b></p><ul><li>Majesty: nobody can attack her unless they resist first, every round.</li><li>Call the Swarm: rats or crows fill a street, -2 and Snafued for a round.</li><li>Mist-Shape, Shadow-Arms, Possession of a charmed mortal (once a night).</li><li>Weaknesses: open fire (resist on 10 or flee), thresholds, the bell (-2), sunlight.</li></ul><p><b>Running them:</b> She is polite, generous and patient. Every gift she gives is a hook. Let the players like her a little.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "S6xRSvi0p37GJC7e",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Countess Ysolde Varn",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!dYJbci85r4sR6CVl"
+}

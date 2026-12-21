@@ -1,0 +1,17 @@
+{
+ "_id": "FDlOD3njjPPgO6yd",
+ "name": "Mogrub's contraptions",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 500,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!FDlOD3njjPPgO6yd",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

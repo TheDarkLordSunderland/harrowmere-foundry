@@ -1,0 +1,27 @@
+{
+ "_id": "1dbSeRdNGNs9ZBQN",
+ "name": "Ghostwalk",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "You go grey and see-through",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>9.</b> For a round, walk through walls and nothing can touch you. You can&#x27;t touch anything either, or breathe</p><p><i>Tell: You go grey and see-through</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 80,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!1dbSeRdNGNs9ZBQN",
+ "folder": "TmlebOsXKodYMCZ3"
+}

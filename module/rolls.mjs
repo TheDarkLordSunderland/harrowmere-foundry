@@ -1,0 +1,348 @@
+import { HM, damageStep, parseDamage, resolveHit } from "./config.mjs";
+
+const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+const DialogV2 = () => foundry.applications.api.DialogV2;
+
+/**
+ * Ask for modifiers, roll a d20 under the target, and post the result.
+ * @param {object} o
+ * @param {Actor} [o.actor]
+ * @param {string} o.label           What is being rolled
+ * @param {number} o.target          The number to roll under
+ * @param {boolean} [o.physical]     Apply the wound penalty
+ * @param {string} [o.damage]        Damage code for attacks
+ * @param {boolean} [o.ap]           Armour-piercing
+ * @param {number} [o.misfireOn]     Natural roll at or above which a gun misfires
+ * @param {object} [o.gift]          {drainOptions:number[], drain:number, backlashOn:number, item}
+ * @param {boolean} [o.fast]         Skip the dialog
+ */
+export async function rollCheck(o) {
+  const actor = o.actor ?? null;
+  const isVillager = actor?.type === "villager";
+  const step = actor?.system.wounds?.value ?? 0;
+  const woundMod = o.physical ? (HM.stepPenalty[step] ?? 0) : 0;
+  const grit = isVillager ? actor.system.grit : 0;
+  const maxOwnGrit = Math.min(5, grit);
+
+  let mods = { mod: woundMod, ownGrit: 0, friendGrit: 0, friends: 0, dread: 0, extra: 0, drain: o.gift?.drain ?? 0 };
+  if (!o.fast) {
+    const res = await rollDialog(o, { woundMod, maxOwnGrit, step, isVillager });
+    if (!res) return null;
+    mods = res;
+  }
+
+  // Pull together: every helper on a roll that already has Dread on it adds +1 free.
+  const helpers = (mods.ownGrit > 0 ? 1 : 0) + Math.max(0, mods.friends);
+  const together = mods.dread > 0 ? helpers : 0;
+  const total = o.target + mods.mod + mods.ownGrit + mods.friendGrit + together - mods.dread;
+
+  const roll = await new Roll("1d20").evaluate();
+  const n = roll.total;
+  const margin = total - n;
+  const success = n !== 20 && n <= total;
+  const stylish = success && margin >= 5;
+  const complication = n === 20 || margin <= -5;
+
+  const lines = [];
+  const parts = [`${o.target} base`];
+  if (mods.mod) parts.push(`${mods.mod > 0 ? "+" : ""}${mods.mod} situation`);
+  if (mods.ownGrit) parts.push(`+${mods.ownGrit} own Grit`);
+  if (mods.friendGrit) parts.push(`+${mods.friendGrit} friends' Grit`);
+  if (together) parts.push(`+${together} pulling together`);
+  if (mods.dread) parts.push(`-${mods.dread} Dread`);
+
+  let verdict = success ? (stylish ? "Stylish success" : "Success") : "Failure";
+  if (complication) lines.push(`<p class="hm-warn"><i class="fa-solid fa-triangle-exclamation"></i> Something else goes wrong. The GM gains 1 Dread.</p>`);
+
+  // Guns
+  let misfire = null;
+  if (o.misfireOn && n >= o.misfireOn) {
+    const d6 = await new Roll("1d6").evaluate();
+    const r = d6.total;
+    misfire = r <= 3 ? "flash in the pan: reload" : r <= 5 ? "hang-fire: it goes off next round, wherever it's pointing" : "the barrel bursts: W4M to the shooter";
+    lines.push(`<p class="hm-warn"><b>Misfire!</b> d6 = ${r}: ${misfire}.</p>`);
+  }
+
+  // Gifts
+  if (o.gift) {
+    if (o.gift.backlashOn && n >= o.gift.backlashOn) lines.push(`<p class="hm-warn"><b>Backlash!</b> The gift turns on its user (${o.gift.backlashOn}-20).</p>`);
+    if (mods.drain > 0) lines.push(`<p>Power drained: <b>${mods.drain}</b>. It comes back at dawn.</p>`);
+  }
+
+  // Damage
+  let hit = null;
+  if (o.damage && success && !misfire) {
+    const s = damageStep(o.damage, margin, mods.extra);
+    if (s) {
+      hit = { step: s, ap: !!o.ap, label: o.label };
+      const d = parseDamage(o.damage);
+      lines.push(`<div class="hm-damage"><span class="hm-dmg-step s${s}">${HM.steps[s]}</span>
+        <span class="hm-dmg-math">${esc(o.damage.toUpperCase())}: ${HM.steps[d.min]} +${Math.floor(Math.max(0, margin) / d.boost)} for margin${mods.extra ? ` +${mods.extra} extra` : ""}${o.ap ? " · armour-piercing" : ""}</span></div>`);
+    }
+  }
+
+  const targets = Array.from(game.user.targets ?? []).map(t => ({ uuid: t.document.uuid, name: t.name }));
+  let buttons = "";
+  if (hit) {
+    const tnames = targets.length ? ` to ${targets.map(t => esc(t.name)).join(", ")}` : " to selected tokens";
+    buttons = `<div class="hm-buttons">
+      <button type="button" data-hm-action="apply">Apply${tnames}</button>
+      <button type="button" data-hm-action="apply-options" title="Flesh wound, extra cover or armour">Apply with options…</button></div>`;
+  }
+
+  const content = `<div class="hm-roll ${success ? "ok" : "fail"}">
+    <header><h3>${esc(o.label)}</h3><span class="hm-target">needs ${total} or under</span></header>
+    <div class="hm-result"><span class="hm-die ${n === 20 ? "nat20" : n === 1 ? "nat1" : ""}">${n}</span>
+      <span class="hm-verdict">${verdict}<small>margin ${margin}</small></span></div>
+    <p class="hm-parts">${parts.join(" · ")}</p>
+    ${lines.join("")}${buttons}</div>`;
+
+  const msgData = {
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content,
+    rolls: [roll],
+    sound: CONFIG.sounds.dice,
+    flags: { harrowmere: { hit, targets, complication: complication && isVillager } }
+  };
+  ChatMessage.applyRollMode(msgData, game.settings.get("core", "rollMode"));
+  await ChatMessage.create(msgData);
+
+  // Spend Grit and Power
+  if (actor?.isOwner) {
+    const upd = {};
+    if (mods.ownGrit) upd["system.grit"] = Math.max(0, grit - mods.ownGrit);
+    if (o.gift && mods.drain) upd["system.power.value"] = Math.max(0, (actor.system.power?.value ?? 0) - mods.drain);
+    if (!foundry.utils.isEmpty(upd)) await actor.update(upd);
+  }
+  return { roll, total, margin, success, stylish, complication, hit };
+}
+
+async function rollDialog(o, { woundMod, maxOwnGrit, step, isVillager }) {
+  const num = (name, label, value, attrs = "", hint = "") => `<div class="form-group"><label>${label}</label>
+    <div class="form-fields"><input type="number" name="${name}" value="${value}" ${attrs}></div>${hint ? `<p class="hint">${hint}</p>` : ""}</div>`;
+  let content = `<div class="hm-dialog"><p class="hm-dialog-target">${esc(o.label)}: <b>${o.target}</b></p>`;
+  content += num("mod", "Situation modifier", woundMod, "step=1",
+    woundMod ? `Includes ${woundMod} for being ${HM.steps[step]}. Cover: -2 behind carts, -4 behind stone.` : "Cover: -2 behind carts or hedges, -4 behind stone. Point-blank: +2.");
+  if (isVillager) content += num("ownGrit", "Your Grit to spend", 0, `min=0 max=${maxOwnGrit}`, `+1 each, up to 5. You have ${o.actor.system.grit}.`);
+  content += num("friendGrit", "Grit from friends", 0, "min=0", "Friends take it off their own sheets.");
+  content += num("friends", "How many friends helped", 0, "min=0");
+  content += num("dread", "Dread the GM spends", 0, "min=0 max=5", "-1 each. Every helper gets +1 free when Dread is on the roll.");
+  if (o.damage) content += num("extra", "Extra damage steps", 0, "min=0", "Volley +1, hold your fire +1, charge +1.");
+  if (o.gift?.drainOptions?.length) {
+    const opts = o.gift.drainOptions.map(d => `<option value="${d}" ${d === o.gift.drain ? "selected" : ""}>${d === 0 ? "No drain" : `Drain ${d}`}${o.gift.tierLabels?.[d] ? ` (${o.gift.tierLabels[d]})` : ""}</option>`).join("");
+    content += `<div class="form-group"><label>Push it</label><div class="form-fields"><select name="drain">${opts}</select></div>
+      <p class="hint">You can't push harder than your remaining Power (${o.actor?.system.power?.value ?? 0}).</p></div>`;
+  }
+  content += `</div>`;
+  return DialogV2().wait({
+    window: { title: `Roll: ${o.label}` },
+    position: { width: 420 },
+    content,
+    rejectClose: false,
+    buttons: [{
+      action: "roll", label: "Roll d20", icon: "fa-solid fa-dice-d20", default: true,
+      callback: (event, button) => {
+        const f = button.form.elements;
+        const v = k => Number(f[k]?.value || 0);
+        return {
+          mod: v("mod"), ownGrit: Math.min(Math.max(0, v("ownGrit")), maxOwnGrit), friendGrit: Math.max(0, v("friendGrit")),
+          friends: Math.max(0, v("friends")), dread: Math.min(5, Math.max(0, v("dread"))), extra: Math.max(0, v("extra")),
+          drain: f.drain ? Number(f.drain.value) : (o.gift?.drain ?? 0)
+        };
+      }
+    }, { action: "cancel", label: "Cancel" }]
+  });
+}
+
+/* -------------------------------------------- */
+/*  Actor helpers                               */
+/* -------------------------------------------- */
+
+export function rollAbility(actor, key) {
+  const a = HM.abilities[key];
+  if (actor.type === "npc") {
+    const target = key === "attack" ? actor.system.attack : actor.system.stats[key];
+    const label = key === "attack" ? `${actor.name}: Attack` : `${actor.name}: ${HM.abilities[key]?.label ?? (key === "power" ? "Power" : "Stealth")}`;
+    return rollCheck({ actor, label, target, physical: key === "attack" || !!a?.physical });
+  }
+  if (key === "power") return rollCheck({ actor, label: "Power", target: actor.system.power.value });
+  if (key === "standing") return rollCheck({ actor, label: "Standing", target: actor.system.standing });
+  if (key === "resist") return rollCheck({ actor, label: "Resist the mind (Wisdom or Power)", target: actor.system.resist });
+  return rollCheck({ actor, label: a.label, target: actor.system.abilities[key].value, physical: a.physical });
+}
+
+export function rollSpecialty(actor, item) {
+  return rollCheck({ actor, label: item.name, target: item.system.rating, physical: item.system.physical });
+}
+
+/** Find the best target number for a weapon on a villager. */
+export function weaponTarget(actor, item) {
+  const s = item.system;
+  if (actor.type === "npc") return { target: s.attack || actor.system.attack, via: s.attack ? item.name : "Attack" };
+  const ab = HM.abilities[s.ability] ? s.ability : "str";
+  let best = { target: actor.system.abilities[ab].value, via: HM.abilities[ab].label };
+  const skill = s.skill.trim().toLowerCase();
+  if (skill) {
+    for (const sp of actor.items.filter(i => i.type === "specialty" && i.system.kind !== "weakness")) {
+      if (sp.name.toLowerCase().startsWith(skill) && sp.system.rating > best.target) best = { target: sp.system.rating, via: sp.name };
+    }
+  }
+  return best;
+}
+
+export function rollWeapon(actor, item) {
+  const s = item.system;
+  const { target, via } = weaponTarget(actor, item);
+  return rollCheck({
+    actor, label: `${item.name} (${via})`, target, physical: true,
+    damage: s.damage, ap: s.ap, misfireOn: HM.misfireOn[s.powder] ?? null
+  });
+}
+
+export function rollNpcAttack(actor) {
+  const s = actor.system;
+  return rollCheck({ actor, label: `${actor.name}: Attack`, target: s.attack, physical: true, damage: s.damage, ap: s.ap });
+}
+
+export function rollGift(actor, item) {
+  const s = item.system;
+  const power = actor.system.power?.value ?? actor.system.stats?.power ?? 0;
+  let target = power, label = item.name;
+  if (s.roll && s.roll !== "power" && actor.system.abilities?.[s.roll]) {
+    target = actor.system.abilities[s.roll].value;
+    label = `${item.name} (${HM.abilities[s.roll].label})`;
+  }
+  let drainOptions = s.tiers ? [1, 3, 5] : [0, s.drain];
+  drainOptions = [...new Set(drainOptions)].filter(d => actor.type !== "villager" || d <= power);
+  if (!drainOptions.length) drainOptions = [0];
+  return rollCheck({
+    actor, label, target,
+    gift: {
+      drain: drainOptions.includes(s.drain) ? s.drain : drainOptions[0],
+      drainOptions,
+      tierLabels: s.tiers ? { 1: "gently", 3: "strongly", 5: "all-in" } : null,
+      backlashOn: s.kind === "cunning" ? 18 : null
+    }
+  });
+}
+
+/* -------------------------------------------- */
+/*  Damage                                      */
+/* -------------------------------------------- */
+
+export async function setStep(actor, value) {
+  value = Math.max(0, Math.min(5, value));
+  const upd = { "system.wounds.value": value };
+  if (actor.type === "npc" && value === 0) upd["system.killsTaken"] = 0;
+  return actor.update(upd);
+}
+
+/** Apply one hit to a list of actors (must be owner or GM). Posts a summary. */
+export async function applyHit(hit, actors, opts = {}) {
+  const rows = [];
+  for (const actor of actors) {
+    const s = actor.system;
+    const r = resolveHit({
+      step: hit.step, ap: hit.ap, armour: s.armour ?? 0, protection: s.protection ?? 0,
+      current: s.wounds.value, ignore: s.ignore ?? 0, lives: s.lives ?? 1, killsTaken: s.killsTaken ?? 0,
+      extraArmour: opts.extraArmour ?? 0, flesh: opts.flesh ?? 0
+    });
+    const upd = { "system.wounds.value": r.after };
+    if (actor.type === "npc" && r.killsTaken !== s.killsTaken) upd["system.killsTaken"] = r.killsTaken;
+    if (r.after !== r.before || upd["system.killsTaken"] !== undefined) await actor.update(upd);
+    let tail = "";
+    if (actor.type === "npc" && s.breaksAt < 6 && r.after >= s.breaksAt && r.after < 5 && r.before < s.breaksAt) tail = " <b>It breaks and runs!</b>";
+    if (r.after === 5) tail = actor.type === "villager" ? " <b>Killed.</b> Their kin take over." : " <b>Killed.</b>";
+    rows.push(`<li><b>${esc(actor.name)}</b>: ${HM.steps[hit.step]} − ${r.reduced} armour → ${r.landed >= 1 ? HM.steps[r.landed] : "nothing"}.
+      ${HM.steps[r.before]} → <b>${HM.steps[r.after]}</b>. ${esc(r.note)}${tail}</li>`);
+  }
+  if (opts.flesh && opts.payer) {
+    const payer = game.actors.get(opts.payer);
+    if (payer?.isOwner) await payer.update({ "system.grit": Math.max(0, payer.system.grit - 5 * opts.flesh) });
+    rows.push(`<li>${esc(payer?.name ?? "A friend")} spent ${5 * opts.flesh} Grit for a flesh wound.</li>`);
+  }
+  await ChatMessage.create({
+    speaker: { alias: "Harrowmere" },
+    content: `<div class="hm-roll hm-applied"><header><h3>${esc(hit.label)}: hit applied</h3></header><ul>${rows.join("")}</ul></div>`,
+    whisper: opts.whisper ? ChatMessage.getWhisperRecipients("GM") : undefined
+  });
+}
+
+async function actorsFromMessage(message) {
+  const f = message.flags.harrowmere ?? {};
+  let docs = [];
+  if (f.targets?.length) {
+    for (const t of f.targets) {
+      const tok = await fromUuid(t.uuid);
+      if (tok?.actor) docs.push(tok.actor);
+    }
+  }
+  if (!docs.length) docs = canvas.tokens?.controlled.map(t => t.actor).filter(Boolean) ?? [];
+  return docs;
+}
+
+async function onApplyClick(message, withOptions) {
+  const hit = message.flags.harrowmere?.hit;
+  if (!hit) return;
+  const actors = await actorsFromMessage(message);
+  if (!actors.length) return ui.notifications.warn("Target or select the tokens that were hit first.");
+  let opts = {};
+  if (withOptions) {
+    const villagers = game.actors.filter(a => a.type === "villager" && a.isOwner);
+    const payerOpts = [`<option value="">Nobody</option>`, ...villagers.map(a => `<option value="${a.id}">${esc(a.name)} (Grit ${a.system.grit})</option>`)].join("");
+    opts = await DialogV2().wait({
+      window: { title: "Apply the hit" },
+      content: `<div class="hm-dialog"><p>${esc(hit.label)}: <b>${HM.steps[hit.step]}</b>${hit.ap ? " (armour-piercing)" : ""}</p>
+        <div class="form-group"><label>Flesh wound (steps)</label><div class="form-fields"><input type="number" name="flesh" value="0" min="0" max="5"></div><p class="hint">5 Grit each: one less step.</p></div>
+        <div class="form-group"><label>Who pays the Grit</label><div class="form-fields"><select name="payer">${payerOpts}</select></div></div>
+        <div class="form-group"><label>Extra armour or cover</label><div class="form-fields"><input type="number" name="extraArmour" value="0"></div><p class="hint">Shield wall +1, a wet cloth against gas +2.</p></div>
+        <div class="form-group"><label>Armour-piercing</label><div class="form-fields"><input type="checkbox" name="ap" ${hit.ap ? "checked" : ""}></div></div></div>`,
+      rejectClose: false,
+      buttons: [{ action: "ok", label: "Apply", default: true, callback: (e, b) => {
+        const f = b.form.elements;
+        return { flesh: Number(f.flesh.value) || 0, payer: f.payer.value, extraArmour: Number(f.extraArmour.value) || 0, ap: f.ap.checked };
+      } }, { action: "cancel", label: "Cancel" }]
+    });
+    if (!opts) return;
+  }
+  const h = { ...hit, ap: opts.ap ?? hit.ap };
+  const mine = actors.filter(a => a.isOwner);
+  const others = actors.filter(a => !a.isOwner);
+  if (mine.length) await applyHit(h, mine, opts);
+  if (others.length) {
+    if (!game.users.activeGM) return ui.notifications.warn("The GM needs to be online to apply hits to tokens you don't own.");
+    game.socket.emit(`system.${HM.id}`, { type: "applyHit", hit: h, uuids: others.map(a => a.uuid), opts });
+    ui.notifications.info("Sent to the GM to apply.");
+  }
+}
+
+export function registerChatListeners() {
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    html.querySelectorAll("[data-hm-action]").forEach(btn => {
+      btn.addEventListener("click", ev => {
+        ev.preventDefault();
+        onApplyClick(message, btn.dataset.hmAction === "apply-options");
+      });
+    });
+  });
+
+  // The GM gains Dread when a villager's roll goes badly wrong.
+  Hooks.on("createChatMessage", message => {
+    if (!message.flags?.harrowmere?.complication) return;
+    if (game.users.activeGM?.id !== game.user.id) return;
+    game.harrowmere.siege.adjust("dread", 1);
+  });
+
+}
+
+/** Call once the game is ready: listen for hits the players send to the GM. */
+export function registerSocket() {
+  game.socket.on(`system.${HM.id}`, async data => {
+    if (game.users.activeGM?.id !== game.user.id) return;
+    if (data.type === "applyHit") {
+      const actors = [];
+      for (const u of data.uuids) { const a = await fromUuid(u); if (a) actors.push(a); }
+      await applyHit(data.hit, actors, data.opts ?? {});
+    }
+  });
+}

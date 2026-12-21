@@ -1,0 +1,27 @@
+{
+ "_id": "5epCwLYQIS2fAcHG",
+ "name": "Bone-Sight",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Your eyes go milky white",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>16.</b> See through a wall, a chest or a body: find the hidden door, the bullet, the purse</p><p><i>Tell: Your eyes go milky white</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 150,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!5epCwLYQIS2fAcHG",
+ "folder": "TmlebOsXKodYMCZ3"
+}

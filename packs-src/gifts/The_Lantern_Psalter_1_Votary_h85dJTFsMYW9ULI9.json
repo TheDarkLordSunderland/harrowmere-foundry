@@ -1,0 +1,27 @@
+{
+ "_id": "h85dJTFsMYW9ULI9",
+ "name": "The Lantern Psalter 1: Votary",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "wis",
+  "description": "<p><b>Power.</b> Lantern-Light: once per scene, raise a flame and every dead or darkened thing in sight must resist or recoil a step.</p><p><b>Rite.</b> Hallow Ground (Major): one area becomes holy ground for the rest of the siege. Needs grave-salt and a full mass.</p><p><i>Led on Wisdom. The Church&#x27;s own book, kept by the priest.</i></p><p><b>Price:</b> to take step 1, confess everything to a priest, gift and all (the priest writes it down). Lie to a priest or use witchery, and your path powers go dark until you confess again. The witchfinder approves: -1 Suspicion at each step while your vows hold.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 1,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!h85dJTFsMYW9ULI9",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

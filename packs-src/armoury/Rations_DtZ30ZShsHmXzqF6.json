@@ -1,0 +1,24 @@
+{
+ "_id": "DtZ30ZShsHmXzqF6",
+ "name": "Rations",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "1p a day",
+  "description": "<p>Go a day without, and you&#x27;re Snafued until fed</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 130,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!DtZ30ZShsHmXzqF6",
+ "folder": "9321i6PbJ41Tg0xE"
+}

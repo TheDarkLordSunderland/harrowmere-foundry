@@ -1,0 +1,24 @@
+{
+ "_id": "pRStBe2EXOKXxSyd",
+ "name": "Hothead",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "burden",
+  "cost": "",
+  "description": "<p>Insults must be answered</p><p><i>Play it well: +3 Grit a session.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!pRStBe2EXOKXxSyd",
+ "folder": "EyU1lPtpVjxZ1YEa"
+}

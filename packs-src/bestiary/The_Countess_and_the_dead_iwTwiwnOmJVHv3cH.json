@@ -1,0 +1,17 @@
+{
+ "_id": "iwTwiwnOmJVHv3cH",
+ "name": "The Countess and the dead",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 4000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!iwTwiwnOmJVHv3cH",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

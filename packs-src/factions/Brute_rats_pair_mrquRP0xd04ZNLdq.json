@@ -1,0 +1,66 @@
+{
+ "_id": "mrquRP0xd04ZNLdq",
+ "name": "Brute-rats, pair",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Gnawkin",
+  "attack": 14,
+  "damage": "M2K",
+  "ap": false,
+  "armour": 2,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": true,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Claws and fists M2K</p><p>Stitched-together giants driven by a handler. Kill the handler (Attack 8) and they turn on the nearest Gnawkin</p><p><b>Secret:</b> The Gnawkin don't care about the town at all. Give them the relic, or enough witchglass, and they will leave through the floor and never come back. The Holy Office will want to know where it went.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "KCl8fteT2faAr5kH",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Brute-rats, pair",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!mrquRP0xd04ZNLdq"
+}

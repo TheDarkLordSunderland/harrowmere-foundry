@@ -1,0 +1,17 @@
+{
+ "_id": "J7v75WbralnkJpM8",
+ "name": "Scars",
+ "type": "Item",
+ "folder": null,
+ "sorting": "m",
+ "sort": 300,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!J7v75WbralnkJpM8",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

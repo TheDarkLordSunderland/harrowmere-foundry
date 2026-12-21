@@ -1,0 +1,24 @@
+{
+ "_id": "FFYpg5OXwuBE7bE9",
+ "name": "Scar: the burnt face",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "scar",
+  "cost": "",
+  "description": "<p>-2 Charisma with strangers. +2 to frighten anyone, and fire no longer makes you Frightened.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!FFYpg5OXwuBE7bE9",
+ "folder": "J7v75WbralnkJpM8"
+}

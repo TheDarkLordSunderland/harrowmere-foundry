@@ -1,0 +1,24 @@
+{
+ "_id": "6qdHK7hMm7FN2FLG",
+ "name": "A dented breastplate",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>10.</b> Armour 3, -2 Stealth. Once, a shot that would kill you hits the old dent: you're Down instead.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 90,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!6qdHK7hMm7FN2FLG",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

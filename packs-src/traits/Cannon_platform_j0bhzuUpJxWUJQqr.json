@@ -1,0 +1,24 @@
+{
+ "_id": "j0bhzuUpJxWUJQqr",
+ "name": "Cannon platform",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "—",
+  "description": "<p>A falconet there gets +1 damage step and can turn to cover two gates.</p><p><b>Roll:</b> Intelligence (Gunnery). <b>Cost:</b> —. One band for a day phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 80,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!j0bhzuUpJxWUJQqr",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

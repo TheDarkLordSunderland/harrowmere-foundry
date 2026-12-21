@@ -1,0 +1,27 @@
+{
+ "_id": "dxWmVmVbFA0gsM72",
+ "name": "Quick Blood",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "You move in jerks, like a puppet",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>3.</b> For one round, take two actions instead of one</p><p><i>Tell: You move in jerks, like a puppet</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 20,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!dxWmVmVbFA0gsM72",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

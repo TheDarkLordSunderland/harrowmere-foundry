@@ -1,0 +1,17 @@
+{
+ "_id": "KCl8fteT2faAr5kH",
+ "name": "The Gnawkin: held back for later nights",
+ "type": "Actor",
+ "folder": "ylOKmj2Mz33WzDcF",
+ "sorting": "m",
+ "sort": 900,
+ "color": "#7a1015",
+ "flags": {},
+ "description": "",
+ "_key": "!folders!KCl8fteT2faAr5kH",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

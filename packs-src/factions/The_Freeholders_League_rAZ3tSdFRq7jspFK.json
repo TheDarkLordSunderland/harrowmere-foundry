@@ -1,0 +1,17 @@
+{
+ "_id": "rAZ3tSdFRq7jspFK",
+ "name": "The Freeholders' League",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 7000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!rAZ3tSdFRq7jspFK",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

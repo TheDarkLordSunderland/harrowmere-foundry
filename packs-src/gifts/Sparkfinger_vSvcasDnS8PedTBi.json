@@ -1,0 +1,27 @@
+{
+ "_id": "vSvcasDnS8PedTBi",
+ "name": "Sparkfinger",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "A smell of singed hair",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>12.</b> Light a fire or a fuse with a touch, even in rain. In a fight, a touch burns (W4M)</p><p><i>Tell: A smell of singed hair</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 110,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!vSvcasDnS8PedTBi",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

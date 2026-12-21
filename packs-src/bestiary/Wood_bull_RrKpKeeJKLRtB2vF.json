@@ -1,0 +1,66 @@
+{
+ "_id": "RrKpKeeJKLRtB2vF",
+ "name": "Wood-bull",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Hornkin",
+  "attack": 15,
+  "damage": "D3K",
+  "ap": false,
+  "armour": 4,
+  "protection": 0,
+  "breaksAt": 5,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Gore D3K, tramples a band</p><p>Huge horned beast. Smashes a barricade section: Walls -1. Fire makes it bolt.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "wjYk7MgrzHAJKXVs",
+ "sort": 40,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Wood-bull",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!RrKpKeeJKLRtB2vF"
+}

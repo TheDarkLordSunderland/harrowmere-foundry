@@ -1,0 +1,24 @@
+{
+ "_id": "C6tXtshFggO0aLP8",
+ "name": "Shore up the barricade",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "1 Stores",
+  "description": "<p>Walls +2, up to 10.</p><p><b>Roll:</b> Intelligence (Fortifications). <b>Cost:</b> 1 Stores. One band for a day phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!C6tXtshFggO0aLP8",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

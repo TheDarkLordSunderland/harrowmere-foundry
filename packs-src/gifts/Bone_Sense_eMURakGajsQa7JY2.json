@@ -1,0 +1,27 @@
+{
+ "_id": "eMURakGajsQa7JY2",
+ "name": "Bone-Sense",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "You flinch at every death nearby",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>15.</b> Know where every living thing is within a stone&#x27;s throw, even hidden ones, for a scene</p><p><i>Tell: You flinch at every death nearby</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 140,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!eMURakGajsQa7JY2",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

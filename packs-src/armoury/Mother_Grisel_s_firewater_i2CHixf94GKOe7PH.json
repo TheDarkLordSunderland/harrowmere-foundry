@@ -1,0 +1,24 @@
+{
+ "_id": "i2CHixf94GKOe7PH",
+ "name": "Mother Grisel's firewater",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "3p",
+  "description": "<p>Drink: +2 Charisma for courage, -2 to everything else. Throw it lit: W3K fire on a small area</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!i2CHixf94GKOe7PH",
+ "folder": "9321i6PbJ41Tg0xE"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "amRt2nzY5uch5nmQ",
+ "name": "Hare's Coat",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Brick and leaf patterns linger on your skin",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>10.</b> Your skin and clothes take the colour of what&#x27;s behind you: Dexterity +6 to hide while you keep still</p><p><i>Tell: Brick and leaf patterns linger on your skin</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 90,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!amRt2nzY5uch5nmQ",
+ "folder": "TmlebOsXKodYMCZ3"
+}

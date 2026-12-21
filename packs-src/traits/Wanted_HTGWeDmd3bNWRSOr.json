@@ -1,0 +1,24 @@
+{
+ "_id": "HTGWeDmd3bNWRSOr",
+ "name": "Wanted",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "burden",
+  "cost": "",
+  "description": "<p>The army has a warrant for you: -3 Standing</p><p><i>Play it well: +3 Grit a session.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!HTGWeDmd3bNWRSOr",
+ "folder": "EyU1lPtpVjxZ1YEa"
+}

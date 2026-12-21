@@ -1,0 +1,30 @@
+{
+ "_id": "D859Rq3FkImzrpIP",
+ "name": "Fists, kicks, bottles",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "S5W",
+  "skill": "Brawling",
+  "ability": "str",
+  "ap": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "free",
+  "description": "<p>Specialty: Brawling.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!D859Rq3FkImzrpIP",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

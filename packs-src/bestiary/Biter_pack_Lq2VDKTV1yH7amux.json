@@ -1,0 +1,66 @@
+{
+ "_id": "Lq2VDKTV1yH7amux",
+ "name": "Biter pack",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Grenn",
+  "attack": 10,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 1,
+  "protection": 0,
+  "breaksAt": 3,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Jaws W3K</p><p>Snivs&#x27; hunting beasts: all teeth. Drag a target off the wall on margin 5+.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "kT4vCEtJrmxjwxga",
+ "sort": 20,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Biter pack",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!Lq2VDKTV1yH7amux"
+}

@@ -1,0 +1,21 @@
+{
+ "_id": "CL9C07bwu7HfRZuN",
+ "name": "Roll d20 under a number",
+ "type": "script",
+ "command": "const n = await foundry.applications.api.DialogV2.prompt({window:{title:\"Roll under\"}, content:'<input type=\"number\" name=\"n\" value=\"10\" autofocus>', ok:{callback:(e,b)=>Number(b.form.elements.n.value)}, rejectClose:false});\nif (n) game.harrowmere.rollCheck({ actor: canvas.tokens.controlled[0]?.actor ?? game.user.character, label: `Roll under ${n}`, target: n });",
+ "img": "icons/svg/d20-grey.svg",
+ "scope": "global",
+ "folder": null,
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "author": null,
+ "_key": "!macros!CL9C07bwu7HfRZuN",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

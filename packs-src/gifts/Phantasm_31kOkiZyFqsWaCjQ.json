@@ -1,0 +1,27 @@
+{
+ "_id": "31kOkiZyFqsWaCjQ",
+ "name": "Phantasm",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): A small illusion: a sound, a smell, a light</p><p><b>Strongly</b> (drain 3): A full illusion, a person or a fire, for a scene. Touch breaks it</p><p><b>All-in</b> (drain 5): A false army on the barricade, or a false barricade on the field, until dawn</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 220,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!31kOkiZyFqsWaCjQ",
+ "folder": "qzldfHKMB3MSD34r"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "6g549m6cmmOCuCgf",
+ "name": "True Gaze",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your pupils go silver for an hour",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>5.</b> Anyone who meets your eyes believes you: Charisma +4 for one roll</p><p><i>Tell: Your pupils go silver for an hour</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!6g549m6cmmOCuCgf",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

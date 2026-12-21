@@ -1,0 +1,186 @@
+{
+ "_id": "8zLGgirQ9igMJv3H",
+ "name": "GM: running it for nine, and the warboss",
+ "pages": [
+  {
+   "_id": "lAPMzdmu1kQ7sQyL",
+   "name": "Nine at the table",
+   "type": "text",
+   "sort": 100,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!8zLGgirQ9igMJv3H.lAPMzdmu1kQ7sQyL",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Running it for nine</p><h1 class=sm>Nine at the table</h1><p class=want>Nine villagers is a crowd. These rules keep every player busy and every round quick, on paper.</p></header>\n<h2>Three squads, three gates</h2>\n<p>At the end of Session 0, split the players into <b>three squads of three</b>: North Gate, South Gate and River Gate. Each squad picks a <b>squad captain</b> (it can change each night). In a fight:</p>\n<ol class=\"steps\"><li>Resolve one gate at a time, North, then South, then River. The other two squads plan while they wait.</li>\n<li>Within a squad, the three players declare clockwise as usual, then everyone at that gate (enemies too) rolls at once.</li>\n<li><b>Three rounds per wave</b>, then the GM says how it ends. Unfinished mobs pull back and come again in the next wave.</li>\n<li>Squads can send one villager to another gate between rounds. Runners take a round to arrive.</li></ol>\n<h2>Caps for a big table</h2>\n<table class=\"ro\"><tr><th>Rule</th><th>With 4 to 6 players</th><th>With 7 to 9</th></tr>\n<tr><td><b>Grit on one roll</b></td><td>Up to 5 from each player</td><td>Up to <b>6 in total</b>, from any mix of players at that gate</td></tr>\n<tr><td><b>Dread</b></td><td>One per player, each phase</td><td><b>Six</b> each phase, and the GM spends at most 2 on one roll</td></tr>\n<tr><td><b>Bands in a fight</b></td><td>Every recruiter's band</td><td><b>One band per gate</b>. Other bands hold the line: they keep Walls from dropping but don't roll</td></tr>\n<tr><td><b>Toast of the Tavern</b></td><td>One a scene</td><td>One per squad, voted by the squad</td></tr>\n<tr><td><b>Ballad line</b></td><td>One per night</td><td>Still one per night: the whole table chooses</td></tr></table>\n<h2>Sizing a wave</h2>\n<p>For nine players: <b>one mob per gate, plus one leader somewhere</b>, is a normal wave. Two mobs at a gate is a hard wave. A named enemy (nob, champion, her get) counts as a mob. If a squad is cruising, the GM spends Dread or sends the next mob early; if a squad is losing badly, the mob at the quiet gate moves there next round, and the players can see it coming.</p>\n<div class=\"note2\"><b>Spotlight on quiet players:</b> each night give every squad one non-fight scene (a rescue, a door to hold, a strange sound in the crypt). The captain decides who goes.</div>\n<h2>Time</h2>\n<p>Aim for about 45 minutes per night and 30 per day. If a night runs long, end the current wave and cut to \"dawn breaks over the barricade\".</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "mb5BLaflci7PSBBx",
+   "name": "The four nights",
+   "type": "text",
+   "sort": 200,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!8zLGgirQ9igMJv3H.mb5BLaflci7PSBBx",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Running it for nine</p><h1 class=sm>The four nights</h1><p class=want>Your running order. Each wave is sized for nine players in three squads.</p></header>\n<h2>Before the siege</h2><table class=\"wv\"><tr><th>When</th><th>Who comes</th><th>Where</th><th>What it teaches or tests</th></tr><tr><td><b>Session 0</b></td><td>Characters, squads, the call for blades</td><td>The square</td><td>Make villagers, form the three squads, meet the town.</td></tr><tr><td><b>Day 1</b></td><td>Recruiting and drilling. Bodies wash up on the river bank all afternoon</td><td>River Gate</td><td>Countess's clock starts at 2. Clues: river mud on their boots, no blood in them.</td></tr></table>\n<h2>Night 1: the dead, the horned and the small</h2><table class=\"wv\"><tr><th>When</th><th>Who comes</th><th>Where</th><th>What it teaches or tests</th></tr><tr><td><b>Dusk</b></td><td>Risen dead: three mobs of 10 (one per gate), the River mob first. Grave-bats over the church</td><td>All three</td><td>Never break, grave-salt and fire, teamwork. Courage if townsfolk see their own dead</td></tr><tr><td><b>Midnight</b></td><td>Hornkin: two mobs, a horned hound pack, one Bloodhorn champion at the North Gate</td><td>North, South</td><td>Stealth at night, bells make them falter, champion's +2</td></tr><tr><td><b>Before dawn</b></td><td>Snivs: two mobs and a sneak party with firebombs, led by a Grenn nob and one Grenn mob (his boys)</td><td>South, River</td><td>Fires behind the line (Stores), killing the nob breaks the rest</td></tr></table>\n<h2>Day 2</h2><table class=\"wv\"><tr><th>When</th><th>Who comes</th><th>Where</th><th>What it teaches or tests</th></tr><tr><td><b>Day 2</b></td><td>Recovery, healing, shopping, rituals, defence works</td><td>Town</td><td>Rest heals a step; one defence work per squad</td></tr><tr><td><b>Day 2</b></td><td>Brandt's farm: the birth, if the clock is full (it ticks +1 every phase: start it at 6 on Day 1 so it fills here)</td><td>Brandt farm</td><td>The choice in the smoke; Garrow or Rook gives the order</td></tr></table>\n<h2>Night 2: the Wyldwood and the tunnels</h2><table class=\"wv\"><tr><th>When</th><th>Who comes</th><th>Where</th><th>What it teaches or tests</th></tr><tr><td><b>Dusk</b></td><td>Hornkin: two mobs and a skirmisher group</td><td>North</td><td>A softer opening wave</td></tr><tr><td><b>Midnight</b></td><td>Grenn: two mobs, a gun-mob, boar-riders and a ladder gang. The warboss arrives here if your guest has joined</td><td>North, South</td><td>Heavy armour: bring guns. The warboss's orders</td></tr><tr><td><b>Small hours</b></td><td>Gnawkin: a swarm and diggers come up under the cellars; glass-gunners on the mill roof</td><td>River, inside the town</td><td>A fight behind the line; diggers fill their clock unless stopped</td></tr></table>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "IixTfU7UHPvF0GvQ",
+   "name": "The four nights, continued",
+   "type": "text",
+   "sort": 300,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!8zLGgirQ9igMJv3H.IixTfU7UHPvF0GvQ",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Running it for nine</p><h1>The four nights, continued</h1></header>\n<h2>Day 3</h2><table class=\"wv\"><tr><th>When</th><th>Who comes</th><th>Where</th><th>What it teaches or tests</th></tr><tr><td><b>Day 3</b></td><td>A cultist strike: refugees open a door, poison the well or fire the granary. Or the Rook and Garrow argument</td><td>Town</td><td>Who to trust. Suspicion and Standing</td></tr></table>\n<h2>Night 3: the night of horrors</h2><table class=\"wv\"><tr><th>When</th><th>Who comes</th><th>Where</th><th>What it teaches or tests</th></tr><tr><td><b>Dusk</b></td><td>Countess Varn: her get (two), two risen mobs, charmed thralls inside the walls</td><td>River, inside</td><td>Witch-Scent, holy ground, mind resistance</td></tr><tr><td><b>Midnight</b></td><td>Thorn Court: four raiders and a hunter pair from the black skiff. The Grenn have mauled them: every raider starts Wounded</td><td>Anywhere: they land in the square</td><td>They take captives, never kill. A puzzle to survive, not to win</td></tr><tr><td><b>Before dawn</b></td><td>The Sleepers wake, if the relic clock filled or someone woke them. Use their sheet: the siege's monsters break before them</td><td>The church</td><td>Awe, and what comes next</td></tr></table>\n<h2>Day 4</h2><table class=\"wv\"><tr><th>When</th><th>Who comes</th><th>Where</th><th>What it teaches or tests</th></tr><tr><td><b>Dawn 4</b></td><td>The twist: the players expect the army. Instead a second runner, half dead: the bridge at Kessford is down and the army is a day late. Or no runner comes at all, and the drums never sound</td><td>The tower</td><td>That sinking feeling. Courage -1; keep the fire lit one more night</td></tr><tr><td><b>Day 4</b></td><td>Final preparations: last works, last rituals, last confessions. A rider from Rook: hold until dawn</td><td>Town</td><td>Spend what's left</td></tr></table>\n<h2>Night 4: the finale</h2><table class=\"wv\"><tr><th>When</th><th>Who comes</th><th>Where</th><th>What it teaches or tests</th></tr><tr><td><b>All night</b></td><td>All at once: the warboss with his warband (or three Grenn mobs, a ram crew and a ladder gang); two Hornkin mobs and a wood-bull; two Gnawkin swarms and gas-throwers, with a mine under the wall (Walls -4 unless countermined)</td><td>All three gates</td><td>The last stand. Fall back to the church at Walls 0. Run as many waves as the table has in it</td></tr><tr><td><b>Dawn</b></td><td>Rook arrives as the sun comes up, with four Lantern knights and his witchfinder's men, and breaks whatever is still fighting</td><td>The weakest gate</td><td>Relief, and the ledger opens</td></tr><tr><td><b>After dawn</b></td><td>The king's drums on the road at last. Then the scene below</td><td>The square</td><td>If the tower fire still burns. If it went out, no drums: only Rook</td></tr></table>\n<div class=\"note2\"><b>The extra step on the stairs:</b> the players' handout still promises the army at dawn of the fourth day. Let them believe it. The delay at Dawn 4 is the twist, and the paper siege board already has the extra phases.</div>\n<p class=\"ex\"><b>Clocks with this plan:</b> start Countess at 2, Brandt's farm at 6, and leave Ninefold, Holy Office and Thorn Court benched until their night. Roll the others as usual; when a clock fills early, let it happen in the next wave instead of the planned one.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "rp11ha4tokrHojcY",
+   "name": "The iron in her chest",
+   "type": "text",
+   "sort": 400,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!8zLGgirQ9igMJv3H.rp11ha4tokrHojcY",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">A scene: at dawn, once Rook is in Harrowmere</p><h1 class=sm>The iron in her chest</h1><p class=want>Rook's first act in a saved town. Use it at the final dawn, or earlier if the Holy Office clock brings him in.</p></header>\n<h2>Set-up</h2><p>Old Mother Hesk, eighty if she's a day, has kept the Iron Rite all her life: iron nails over her door, the two-headed bird stitched inside her shawl. Everyone knows. Nobody minded. During the siege she gave the defenders soup, bandages and the Unbroken Litany. Rook's ledger has her name on the first page.</p>\n<h2>How it plays</h2><table class=\"ro\"><tr><th>Beat</th><th>What happens</th></tr>\n<tr><td><b>1. The square</b></td><td>Rook's men drag her out in front of the town. She doesn't struggle. She mutters: \"The King sleeps.\" Someone in the crowd, very quietly: \"The iron wakes.\"</td></tr>\n<tr><td><b>2. The order</b></td><td>Rook hands a loaded pistol to the nearest player, or names one with a musket. \"The Lantern has carried you through four nights. Carry it now. Shoot the heretic.\"</td></tr>\n<tr><td><b>3. The pause</b></td><td>Give the players one breath to decide. If anyone hesitates, argues or looks to the others, Rook draws his own pistol and shoots her himself.</td></tr>\n<tr><td><b>4. The words</b></td><td>Over her body: \"There's your damned iron. In your chest, where it belongs.\" Then, to the one who hesitated: \"Next time my bullet is for the coward who fails the Lantern or the realm of men.\"</td></tr></table>\n<h2>What the players can do</h2><table class=\"ro\"><tr><th>Choice</th><th>Consequences</th></tr>\n<tr><td><b>Shoot her</b></td><td>-2 Suspicion and Rook's nod. The shooter's player writes a scar for their villager: something they can't forgive themselves for. Any Iron Rite sympathiser in town never speaks to them again.</td></tr>\n<tr><td><b>Hesitate</b></td><td>Rook shoots her. The one who hesitated: +2 Suspicion, and their name goes in the ledger under hers.</td></tr>\n<tr><td><b>Refuse openly</b></td><td>+3 Suspicion, Standing +2 with the townsfolk. Rook shoots her anyway and has the refuser's weapons taken until the army comes.</td></tr>\n<tr><td><b>Step in front of her</b></td><td>Rook's men raise their crossbows. Charisma at -4 (Standing 15+ makes it -2): on a success Rook lets her go to the Inquisitor's trial instead, and her heirloom passes to the player who saved her. On a failure the player is named accused, and she dies anyway.</td></tr>\n<tr><td><b>Liber Ferrum or Iron-sworn players</b></td><td>As she dies she looks straight at them. If they answer the Litany aloud, their Devotion +1, and Rook has his next name.</td></tr></table>\n<div class=\"secret\"><h2>Held back</h2><p>If Garrow lives, he watches from the church steps with his hand on his gorget, and says nothing. That night he finds the players. \"She knew my grandmother. She knew what the old kings knelt to.\" If the Sleepers woke, Brother-Captain Vost saw it from the tower. What he does about a witchfinder who shoots the king's faithful is the next adventure.</p></div>\n<p class=\"run\"><b>Running it:</b> keep it short and sudden. Don't let it turn into a debate before the shot: the horror is how quickly it happens, and that the man who saved them is the one holding the gun.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "mHn6snm2d6VHSeK2",
+   "name": "Warboss Gutrakk",
+   "type": "text",
+   "sort": 500,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!8zLGgirQ9igMJv3H.mHn6snm2d6VHSeK2",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">For a guest player</p><h1 class=sm>Warboss Gutrakk</h1><p class=want>Hand this sheet to the person who plays the Grenn warboss. Everything on it can be shown to them.</p></header>\n<div class=\"two\" style=\"display:grid;grid-template-columns:1.2fr 1fr;gap:0 8mm\"><div><h2>You are</h2><p>The biggest, loudest Grenn in the Bowl. You came through the Breach for the best fight of your life, and you want the church bell, the loudest thing in the valley, as your trophy. You respect anyone who stands and fights you. You despise anyone who runs.</p>\n<h2>Your stats</h2><table class=\"ro\"><tr><td><b>Attack</b></td><td>15</td></tr><tr><td><b>Weapon</b></td><td>Great cleaver D2K</td></tr><tr><td><b>Armour</b></td><td>4 (guns halve it to 2)</td></tr><tr><td><b>Special</b></td><td>Ignores Snafued and Wounded. Must be Killed twice.</td></tr></table>\n<h2>How to play</h2><ol class=\"steps\"><li>At the start of each round of a Grenn fight, pick <b>one order card</b> and read it out in your best war-voice.</li>\n<li>You command the Grenn mobs: choose who they attack and roll for them (roll under their Attack on the GM's tracker).</li>\n<li>Gain one <b>Roar</b> each time a villager goes Down. Spend one to rally a broken mob, or to shrug off one hit.</li></ol></div>\n<div><h2>Roar</h2><div class=\"pool\"><span></span><span></span><span></span><span></span><span></span><span></span></div><p class=\"ex\">Put a token here for each Roar.</p>\n<h2>The rules in one breath</h2><p>Roll a d20 equal to or under the number. Beat it by 5+ and it's a big hit. Damage steps: Snafued, Wounded, Maimed, Down, Killed. Armour takes steps off.</p>\n<h2>When you lose</h2><p>If Gutrakk dies, roar one last time. Every Grenn mob on the table breaks and runs, and the GM gives the villager who killed you a line in the Ballad.</p></div></div>\n<h2>Order cards (cut out)</h2><div class=\"cards\"><div class=\"ord\"><h3>Charge!</h3><p>All Grenn at one gate attack at +2 this round, but take +1 step from any hit.</p></div><div class=\"ord\"><h3>Shoot &#x27;em!</h3><p>Gun-mobs reroll one miss each. If they miss again, they hit the nearest Grenn.</p></div><div class=\"ord\"><h3>Get the bell!</h3><p>Every Grenn mob ignores villagers and pushes toward the church. The Take the Bell clock +1.</p></div><div class=\"ord\"><h3>Bring the big lads</h3><p>Put a fresh Grenn mob at any gate next round.</p></div><div class=\"ord\"><h3>Boss fight</h3><p>Gutrakk challenges one named villager. Nobody else may join. If he loses, every Grenn mob is Snafued.</p></div><div class=\"ord\"><h3>Burn it!</h3><p>Snivs set a fire inside the barricade: Stores -1, and one squad must spend a round putting it out.</p></div></div>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "TvLqyzi1AkhEIqu1",
+   "name": "Gutrakk's warband",
+   "type": "text",
+   "sort": 600,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!8zLGgirQ9igMJv3H.TvLqyzi1AkhEIqu1",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">For a guest player</p><h1 class=sm>Gutrakk's warband</h1><p class=want>Spend your plunder before each Grenn night. Then plan the raid on the next page.</p></header>\n<h2>Your plunder</h2><table class=\"ro\"><tr><th>Night</th><th>Plunder to spend</th></tr><tr><td><b>The first Grenn night you play</b></td><td>15</td></tr><tr><td><b>The finale</b></td><td>25, plus Bonebreaker, your war-boar, for free: Attack 14, gore and trample D2K, armour 4. You ride it in.</td></tr></table>\n<p class=\"ex\">A unit that broke and ran but wasn't Killed comes back next night <b>free</b>. Losses hurt.</p>\n<h2>Who you can bring</h2><table class=\"ro\"><tr><th>Unit</th><th>Cost</th><th>Attack</th><th>Damage</th><th>Armour</th><th>Breaks</th><th>What it's for</th></tr><tr><td><b>Snivs, mob</b></td><td class=c>1</td><td class=c>7</td><td>Knives W4M</td><td class=c>0</td><td>Wounded</td><td>Cheap and sneaky. Set fires, steal powder.</td></tr><tr><td><b>Snivs sneak party</b></td><td class=c>2</td><td class=c>9</td><td>Firebombs W3M, all near</td><td class=c>0</td><td>Wounded</td><td>Unseen for a round: a fire starts inside (Stores -1).</td></tr><tr><td><b>Biter pack</b></td><td class=c>2</td><td class=c>10</td><td>Jaws W3K</td><td class=c>1</td><td>Maimed</td><td>Drags a defender off the wall on margin 5+.</td></tr><tr><td><b>Grenn mob</b></td><td class=c>3</td><td class=c>10</td><td>Choppers W2K</td><td class=c>2</td><td>Down</td><td>Your backbone. Ignore Snafued.</td></tr><tr><td><b>Gun-mob</b></td><td class=c>3</td><td class=c>6 / 10</td><td>Looted muskets M3K</td><td class=c>2</td><td>Down</td><td>On a miss, roll again at the nearest Grenn.</td></tr><tr><td><b>Boar-riders</b></td><td class=c>4</td><td class=c>11</td><td>Tusks, spears W3K</td><td class=c>2</td><td>Down</td><td>Charge: +1 step. Pikes +2 against them.</td></tr><tr><td><b>Ladder gang</b></td><td class=c>2</td><td class=c>9</td><td>Clubs W3K</td><td class=c>2</td><td>Down</td><td>Every Grenn at that gate +2 while it lives.</td></tr><tr><td><b>Ram crew</b></td><td class=c>3</td><td class=c>10</td><td>Ram: Walls -1 a round</td><td class=c>3</td><td>Down</td><td>Goes to a gate. Hates burning pitch.</td></tr><tr><td><b>Nob</b></td><td class=c>3</td><td class=c>13</td><td>Big chopper M2K</td><td class=c>3</td><td>Killed</td><td>Leads one mob. If he dies, that mob breaks.</td></tr><tr><td><b>Ironjaw nob (up to 2)</b></td><td class=c>4</td><td class=c>15</td><td>Iron claws M2K</td><td class=c>4</td><td>Never</td><td>Keeps the nobs in line: no mob at its gate breaks while it lives.</td></tr><tr><td><b>Mogrub, hedge-shaman</b></td><td class=c>3</td><td class=c>9</td><td>Staff W4M; Head-Bang</td><td class=c>0</td><td>Wounded</td><td>Only one. Head-Bang: everyone near resists or is Snafued, Grenn too. Builds contraptions by day.</td></tr></table>\n<h2>Mogrub's contraptions</h2><p>If you bought Mogrub, he builds <b>one contraption each Day phase</b> before your night, paid from that night's plunder. The villagers may raid your camp in the day to wreck it: if they do, the GM tells you, and you get half its cost back.</p>\n<table class=\"ro\"><tr><th>Contraption</th><th>Cost</th><th>What it does</th></tr><tr><td><b>Rock-flinger</b></td><td class=c>4</td><td>Every other round, smash Walls -1 or hit one band at a gate (Maimed).</td></tr><tr><td><b>The Big Boomer</b></td><td class=c>6</td><td>A cannon: D1K, fires every third round. Smashes a gate: Walls -2. On a 20 it bursts and kills its crew.</td></tr><tr><td><b>Scrap tower</b></td><td class=c>5</td><td>Rolls up to one gate. Ladders there can&#x27;t be pushed off, and every Grenn at that gate gets +2.</td></tr><tr><td><b>Stink-pots</b></td><td class=c>2</td><td>Fill one gate with smoke for two rounds: -2 to shoot through it, both sides.</td></tr></table>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "W95n3gdNAZ1ObeX7",
+   "name": "Planning the raid",
+   "type": "text",
+   "sort": 700,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!8zLGgirQ9igMJv3H.W95n3gdNAZ1ObeX7",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">For a guest player</p><h1>Planning the raid</h1></header>\n<h2>How to plan</h2><ol class=\"steps\"><li>Buy your warband from the last page and write each unit on a plan slip below, at a gate or held back.</li>\n<li>Fold the slip and give it to the GM. The villagers don't see it.</li>\n<li>When the Grenn wave comes, the GM reveals each gate as your units arrive. You pick an order each round and roll for your mobs.</li>\n<li>Gutrakk himself goes wherever you write him. Put him where the fighting is loudest: he wants the bell and a worthy fight.</li></ol>\n<h2>Ways to play it</h2><table class=\"ro\"><tr><th>Plan</th><th>How</th></tr>\n<tr><td><b>The hammer</b></td><td>Everything at one gate, a ram crew and the Big Boomer in front. Break through fast, before the bands gather.</td></tr>\n<tr><td><b>The pincer</b></td><td>Boar-riders and the ladder gang at two gates at once, so the squads can't help each other.</td></tr>\n<tr><td><b>Fire from within</b></td><td>Snivs sneak parties first to burn the stores and distract, then the real attack where the smoke is.</td></tr>\n<tr><td><b>Grind them</b></td><td>Rock-flinger and gun-mobs wear the walls down for three rounds before anyone climbs.</td></tr></table>\n<h2>Plan slips (cut out)</h2><div class=\"slips\"><div class=\"slip\"><h3>Night: ________</h3><div class=\"g\"><b>North Gate</b></div><div class=\"g\"><b>South Gate</b></div><div class=\"g\"><b>River Gate</b></div><div class=\"g\"><b>Held back (comes with \"Bring the big lads\")</b></div></div><div class=\"slip\"><h3>Night: ________</h3><div class=\"g\"><b>North Gate</b></div><div class=\"g\"><b>South Gate</b></div><div class=\"g\"><b>River Gate</b></div><div class=\"g\"><b>Held back (comes with \"Bring the big lads\")</b></div></div></div>",
+    "format": 1
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 30,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!journal!8zLGgirQ9igMJv3H",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

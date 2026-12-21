@@ -1,0 +1,24 @@
+{
+ "_id": "PcsUDzZG5oHECgeK",
+ "name": "Brawler",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "knack",
+  "cost": "",
+  "description": "<p>Fists and clubs deal W4M, and you get +2 to grapple.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!PcsUDzZG5oHECgeK",
+ "folder": "GiAS055kThVLf4w2"
+}

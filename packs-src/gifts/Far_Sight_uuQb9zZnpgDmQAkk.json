@@ -1,0 +1,27 @@
+{
+ "_id": "uuQb9zZnpgDmQAkk",
+ "name": "Far-Sight",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Glimpse a place you know</p><p><b>Strongly</b> (drain 3): See and hear it for a scene</p><p><b>All-in</b> (drain 5): Find one person, anywhere in the Bowl</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!uuQb9zZnpgDmQAkk",
+ "folder": "qzldfHKMB3MSD34r"
+}

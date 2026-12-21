@@ -1,0 +1,24 @@
+{
+ "_id": "WliLuzzq1eT5XtFG",
+ "name": "Fire baskets",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "1 Stores",
+  "description": "<p>No darkness penalty at one gate, and enemies can&#x27;t sneak up to it.</p><p><b>Roll:</b> Wisdom. <b>Cost:</b> 1 Stores. One band for a day phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!WliLuzzq1eT5XtFG",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

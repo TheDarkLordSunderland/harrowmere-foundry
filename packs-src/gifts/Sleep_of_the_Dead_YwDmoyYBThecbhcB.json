@@ -1,0 +1,27 @@
+{
+ "_id": "YwDmoyYBThecbhcB",
+ "name": "Sleep of the Dead",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Crows come and sit near you",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>8.</b> Fall dead for up to a day. No pulse, no breath, cold to the touch. Wake when you choose</p><p><i>Tell: Crows come and sit near you</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!YwDmoyYBThecbhcB",
+ "folder": "TmlebOsXKodYMCZ3"
+}

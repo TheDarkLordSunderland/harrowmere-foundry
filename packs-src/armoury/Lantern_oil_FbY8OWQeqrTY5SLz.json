@@ -1,0 +1,24 @@
+{
+ "_id": "FbY8OWQeqrTY5SLz",
+ "name": "Lantern oil",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "1p",
+  "description": "<p>A flask. Fuel, or W4M fire when thrown lit</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!FbY8OWQeqrTY5SLz",
+ "folder": "9321i6PbJ41Tg0xE"
+}

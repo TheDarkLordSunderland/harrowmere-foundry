@@ -1,0 +1,27 @@
+{
+ "_id": "Fwz8PliQCHT9joGg",
+ "name": "Unbowed",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "Your wounds don't bleed",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>4.</b> For a scene, ignore the penalties for Wounded and Maimed, and blows and bullets can&#x27;t put you Down. Fire and blessed steel still can</p><p><i>Tell: Your wounds don&#x27;t bleed</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Fwz8PliQCHT9joGg",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "Vf14NBoyfLNcuwZV",
+ "name": "Second Mouth",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "It's a mouth. On your hand",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>16.</b> Once per scene, ask the small mouth on your palm a question. It answers truthfully, and rudely</p><p><i>Tell: It&#x27;s a mouth. On your hand</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 150,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!Vf14NBoyfLNcuwZV",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

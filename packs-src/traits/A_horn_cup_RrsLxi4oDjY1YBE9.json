@@ -1,0 +1,24 @@
+{
+ "_id": "RrsLxi4oDjY1YBE9",
+ "name": "A horn cup",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>6.</b> Anything poisoned that's poured into it turns black.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!RrsLxi4oDjY1YBE9",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

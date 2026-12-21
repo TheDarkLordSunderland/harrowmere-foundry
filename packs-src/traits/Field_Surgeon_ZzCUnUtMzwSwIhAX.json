@@ -1,0 +1,24 @@
+{
+ "_id": "ZzCUnUtMzwSwIhAX",
+ "name": "Field Surgeon",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "knack",
+  "cost": "",
+  "description": "<p>In a fight, a Wisdom (healing) roll as your action takes one step off a friend.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!ZzCUnUtMzwSwIhAX",
+ "folder": "GiAS055kThVLf4w2"
+}

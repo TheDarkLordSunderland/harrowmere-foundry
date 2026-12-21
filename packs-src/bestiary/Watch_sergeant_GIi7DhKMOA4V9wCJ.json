@@ -1,0 +1,66 @@
+{
+ "_id": "GIi7DhKMOA4V9wCJ",
+ "name": "Watch sergeant",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "Your own people",
+  "attack": 11,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 2,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 8,
+   "dex": 8,
+   "con": 8,
+   "int": 8,
+   "wis": 8,
+   "cha": 8,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Halberd W3K, pistol W3K</p><p>Leads a band: while alive, the band doesn&#x27;t break at Down.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "fgfmanClJ4SxtGE6",
+ "sort": 20,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Watch sergeant",
+  "actorLink": false,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!GIi7DhKMOA4V9wCJ"
+}

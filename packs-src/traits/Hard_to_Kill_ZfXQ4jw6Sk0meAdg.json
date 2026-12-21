@@ -1,0 +1,24 @@
+{
+ "_id": "ZfXQ4jw6Sk0meAdg",
+ "name": "Hard to Kill",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "boon",
+  "cost": "",
+  "description": "<p>When you&#x27;re Down, you last until the end of the next scene, not this one</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!ZfXQ4jw6Sk0meAdg",
+ "folder": "Qe0Au4KGJkXKJnz7"
+}

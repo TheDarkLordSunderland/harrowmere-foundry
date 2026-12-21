@@ -1,0 +1,66 @@
+{
+ "_id": "WWl0sTvl0pDj8gmW",
+ "name": "Captain Bastian Garrow",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Child at Brandt's Farm",
+  "attack": 13,
+  "damage": "M3K",
+  "ap": false,
+  "armour": 0,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 12,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p>Captain of the town watch. Attack 13, Wisdom 12. Halberd M3K, armour 2.</p><p>Staunch crown loyalist: “the King&#x27;s peace first, then mercy”. Brave, honest, and immovable. Use Rook instead if he&#x27;s already in town and the players have crossed him.</p><p><i>A side clock: the darkened birth.</i> <b>Wants:</b> Nothing. That&#x27;s the horror of it: Liesl only wants a healthy baby.</p><p><b>Clock: The Quickening</b> (8). Fills: The birth: a storm night, and something that is not a baby. Hinder: Lantern churching, the midwife&#x27;s turning, finding the father, or holy ground (see below).</p><p><b>Tricks</b></p><ul><li>Ticks +1 every phase (no roll), and +1 more when the Ninefold or Other Side clock fills a segment of 3.</li><li>Each player who visits the farm sees one clue (in order): milk sours; the dog won&#x27;t cross the step; Liesl craves ash and raw liver; frost inside her window in summer; Witch-Scent smells the darkened on the belly, not on her; the midwife won&#x27;t come back; Hornkin hounds circle the hedge at night; the baby kicks in time with the church bell.</li><li>Each clue a player shares with the town (not the GM) costs Liesl 1 Standing and moves Garrow 1 step closer to burning the house early.</li></ul><p><b>Running them:</b> Start it on the first day, quietly: a cheerful pregnant girl offering bread to the defenders. Show a clue whenever they pass the farm. Don't force the ending; the choice in the smoke is the point, and there is no clean answer.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "yuoWHIYv61DrMNtu",
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Captain Bastian Garrow",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!WWl0sTvl0pDj8gmW"
+}

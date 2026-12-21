@@ -1,0 +1,27 @@
+{
+ "_id": "XGomsL3A4eW3EWtr",
+ "name": "Frost-Grip",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): One target is stunned (Snafued)</p><p><b>Strongly</b> (drain 3): W4M, and stunned</p><p><b>All-in</b> (drain 5): Everyone in a small area is stunned, and the ground ices over</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 80,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!XGomsL3A4eW3EWtr",
+ "folder": "qzldfHKMB3MSD34r"
+}

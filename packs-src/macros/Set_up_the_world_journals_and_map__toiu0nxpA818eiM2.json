@@ -1,0 +1,21 @@
+{
+ "_id": "toiu0nxpA818eiM2",
+ "name": "Set up the world (journals and map)",
+ "type": "script",
+ "command": "game.harrowmere.setupWorld();",
+ "img": "icons/svg/book.svg",
+ "scope": "global",
+ "folder": null,
+ "sort": 20,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "author": null,
+ "_key": "!macros!toiu0nxpA818eiM2",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

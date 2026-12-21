@@ -1,0 +1,27 @@
+{
+ "_id": "iGpIurPpxgfRERVZ",
+ "name": "Stillness",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Candles near you gutter",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>13.</b> While you keep still and don&#x27;t attack, nobody notices you</p><p><i>Tell: Candles near you gutter</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 120,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!iGpIurPpxgfRERVZ",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

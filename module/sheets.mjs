@@ -1,0 +1,236 @@
+import { HM } from "./config.mjs";
+import { rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
+
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
+const TextEditorImpl = () => foundry.applications.ux.TextEditor.implementation;
+const sortByName = (a, b) => a.name.localeCompare(b.name);
+
+function ladderContext(actor) {
+  const cur = actor.system.wounds.value;
+  return {
+    ladder: HM.steps.map((label, index) => ({ label, index, active: index === cur, passed: index > 0 && index < cur, hint: HM.stepHints[index] })),
+    stepHint: `${HM.steps[cur]}: ${HM.stepHints[cur]}`
+  };
+}
+
+function pickImage(doc) {
+  const FP = foundry.applications.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
+  return new FP({ type: "image", current: doc.img, callback: path => doc.update({ img: path }) }).browse();
+}
+
+async function showItemInChat(actor, item) {
+  const desc = await TextEditorImpl().enrichHTML(item.system.description ?? "", { relativeTo: item });
+  return ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<div class="hm-roll hm-card"><header><h3>${foundry.utils.escapeHTML(item.name)}</h3></header>${desc}</div>`
+  });
+}
+
+/* -------------------------------------------- */
+/*  Shared actor sheet behaviour                */
+/* -------------------------------------------- */
+
+class HarrowmereActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["harrowmere", "sheet", "actor"],
+    form: { submitOnChange: true },
+    window: { resizable: true },
+    actions: {
+      roll: HarrowmereActorSheet.#onRoll,
+      rollItem: HarrowmereActorSheet.#onRollItem,
+      setStep: HarrowmereActorSheet.#onSetStep,
+      createItem: HarrowmereActorSheet.#onCreateItem,
+      editItem: HarrowmereActorSheet.#onEditItem,
+      deleteItem: HarrowmereActorSheet.#onDeleteItem,
+      showItem: HarrowmereActorSheet.#onShowItem,
+      adjust: HarrowmereActorSheet.#onAdjust,
+      hmEditImage: HarrowmereActorSheet.#onEditImage
+    }
+  };
+
+  _itemFrom(target) {
+    const id = target.closest("[data-item-id]")?.dataset.itemId;
+    return id ? this.document.items.get(id) : null;
+  }
+
+  static #onRoll(event, target) { return rollAbility(this.document, target.dataset.roll); }
+
+  static #onRollItem(event, target) {
+    const item = this._itemFrom(target);
+    if (!item) return;
+    if (item.type === "weapon") return rollWeapon(this.document, item);
+    if (item.type === "specialty") return rollSpecialty(this.document, item);
+    if (item.type === "gift") return rollGift(this.document, item);
+    return item.sheet.render(true);
+  }
+
+  static #onSetStep(event, target) {
+    if (!this.isEditable) return;
+    return setStep(this.document, Number(target.dataset.step));
+  }
+
+  static async #onCreateItem(event, target) {
+    const type = target.dataset.type;
+    const names = { weapon: "New weapon", armour: "New armour", specialty: "New specialty", gift: "New gift", gear: "New gear", trait: "New trait" };
+    const [item] = await this.document.createEmbeddedDocuments("Item", [{ name: names[type] ?? "New item", type }]);
+    item?.sheet.render(true);
+  }
+
+  static #onEditItem(event, target) { this._itemFrom(target)?.sheet.render(true); }
+
+  static async #onDeleteItem(event, target) {
+    const item = this._itemFrom(target);
+    if (!item) return;
+    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Delete" }, content: `<p>Delete <b>${foundry.utils.escapeHTML(item.name)}</b>?</p>`, rejectClose: false });
+    if (ok) await item.delete();
+  }
+
+  static #onShowItem(event, target) {
+    const item = this._itemFrom(target);
+    if (item) return showItemInChat(this.document, item);
+  }
+
+  static #onAdjust(event, target) {
+    const path = target.dataset.field;
+    const cur = Number(foundry.utils.getProperty(this.document, path)) || 0;
+    return this.document.update({ [path]: Math.max(0, cur + Number(target.dataset.delta)) });
+  }
+
+  static #onEditImage() { if (this.isEditable) return pickImage(this.document); }
+
+  _onRender(context, options) {
+    super._onRender?.(context, options);
+    this.element.querySelectorAll("input.hm-equip").forEach(box => {
+      box.addEventListener("change", ev => {
+        ev.stopPropagation();
+        const item = this._itemFrom(box);
+        item?.update({ "system.equipped": box.checked });
+      });
+    });
+  }
+}
+
+/* -------------------------------------------- */
+/*  Villager                                    */
+/* -------------------------------------------- */
+
+export class VillagerSheet extends HarrowmereActorSheet {
+  static DEFAULT_OPTIONS = {
+    classes: ["villager"],
+    position: { width: 720, height: 860 },
+    actions: { hmTab: VillagerSheet.#onTab }
+  };
+
+  static PARTS = { sheet: { template: "systems/harrowmere/templates/villager.hbs", scrollable: [".hm-body"] } };
+
+  _tab = "main";
+
+  static #onTab(event, target) {
+    this._tab = target.dataset.tab;
+    this.element.querySelectorAll(".hm-tabs a").forEach(a => a.classList.toggle("active", a.dataset.tab === this._tab));
+    this.element.querySelectorAll(".hm-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === this._tab));
+  }
+
+  async _prepareContext(options) {
+    const ctx = await super._prepareContext(options);
+    const actor = this.document;
+    const items = actor.items.contents;
+    const of = t => items.filter(i => i.type === t).sort(sortByName);
+    Object.assign(ctx, {
+      actor, system: actor.system, tab: this._tab, editable: this.isEditable,
+      abilities: Object.entries(HM.abilities).map(([key, a]) => ({ key, ...a, value: actor.system.abilities[key].value })),
+      specialties: of("specialty").sort((a, b) => (a.system.kind === "weakness") - (b.system.kind === "weakness") || a.name.localeCompare(b.name))
+        .map(i => ({ id: i.id, name: i.name, system: i.system, abilityLabel: HM.abilities[i.system.ability]?.abbr ?? "", kindLabel: (HM.specialtyKinds[i.system.kind] ?? "").split(" (")[0] })),
+      weapons: of("weapon").map(i => ({ id: i.id, name: i.name, system: i.system, ...weaponTarget(actor, i) })),
+      armours: of("armour"),
+      gifts: of("gift").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.giftKinds[i.system.kind] ?? "" })),
+      traits: of("trait").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.traitKinds[i.system.kind] ?? "" })),
+      gear: of("gear"),
+      ranks: HM.ranks, paths: HM.paths,
+      ...ladderContext(actor)
+    });
+    return ctx;
+  }
+}
+
+/* -------------------------------------------- */
+/*  NPC                                         */
+/* -------------------------------------------- */
+
+export class NpcSheet extends HarrowmereActorSheet {
+  static DEFAULT_OPTIONS = {
+    classes: ["npc"],
+    position: { width: 640, height: 760 },
+    actions: { npcAttack: NpcSheet.#onAttack, toggleNotes: NpcSheet.#onToggleNotes }
+  };
+
+  static PARTS = { sheet: { template: "systems/harrowmere/templates/npc.hbs", scrollable: [".hm-body"] } };
+
+  _editNotes = false;
+
+  static #onAttack() { return rollNpcAttack(this.document); }
+  static #onToggleNotes() { this._editNotes = !this._editNotes; this.render(); }
+
+  async _prepareContext(options) {
+    const ctx = await super._prepareContext(options);
+    const actor = this.document;
+    const s = actor.system;
+    const labels = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma", power: "Power", stealth: "Stealth" };
+    const pen = HM.stepPenalty[s.wounds.value] ?? 0;
+    Object.assign(ctx, {
+      actor, system: s, editable: this.isEditable, editNotes: this._editNotes && this.isEditable,
+      breaks: HM.breaksAt, ignores: HM.ignoreOptions, livesOpts: { 1: "Once", 2: "Twice", 3: "Three times" },
+      others: Object.entries(labels).map(([key, label]) => ({ key, label, value: s.stats[key] })),
+      attacks: actor.items.filter(i => i.type === "weapon").sort(sortByName).map(i => ({
+        id: i.id, name: i.name, system: i.system, target: i.system.attack || s.attack,
+        plain: foundry.utils.escapeHTML((i.system.description ?? "").replace(/<[^>]+>/g, " ").trim())
+      })),
+      gifts: actor.items.filter(i => i.type === "gift").sort(sortByName),
+      notesHTML: await TextEditorImpl().enrichHTML(s.notes || "<p><i>No notes.</i></p>", { relativeTo: actor }),
+      attackNote: pen ? `${HM.steps[s.wounds.value]}: ${pen} to attack (taken off in the roll box).` : "",
+      ...ladderContext(actor)
+    });
+    return ctx;
+  }
+}
+
+/* -------------------------------------------- */
+/*  Items                                       */
+/* -------------------------------------------- */
+
+export class HarrowmereItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["harrowmere", "sheet", "item"],
+    position: { width: 520, height: 560 },
+    form: { submitOnChange: true },
+    window: { resizable: true },
+    actions: {
+      toggleNotes: HarrowmereItemSheet.#onToggleNotes,
+      hmEditImage: HarrowmereItemSheet.#onEditImage
+    }
+  };
+
+  static PARTS = { sheet: { template: "systems/harrowmere/templates/item.hbs", scrollable: [".hm-body"] } };
+
+  _editNotes = false;
+
+  static #onToggleNotes() { this._editNotes = !this._editNotes; this.render(); }
+  static #onEditImage() { if (this.isEditable) return pickImage(this.document); }
+
+  async _prepareContext(options) {
+    const ctx = await super._prepareContext(options);
+    const item = this.document;
+    const types = { weapon: "Weapon", armour: "Armour", specialty: "Specialty", gift: "Gift", gear: "Gear", trait: "Trait or card" };
+    Object.assign(ctx, {
+      item, system: item.system, editable: this.isEditable,
+      editNotes: this._editNotes && this.isEditable,
+      typeLabel: types[item.type] ?? item.type,
+      abilityOpts: Object.fromEntries(Object.entries(HM.abilities).map(([k, a]) => [k, a.label])),
+      giftRolls: { power: "Power", ...Object.fromEntries(Object.entries(HM.abilities).map(([k, a]) => [k, a.label])) },
+      powderOpts: HM.powder, specKinds: HM.specialtyKinds, giftKinds: HM.giftKinds, traitKinds: HM.traitKinds,
+      descriptionHTML: await TextEditorImpl().enrichHTML(item.system.description || "<p><i>No description.</i></p>", { relativeTo: item })
+    });
+    return ctx;
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "_id": "cQ4NNfCuUqV1U15l",
+ "name": "The Sleepers, three",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Sleepers in Iron",
+  "attack": 18,
+  "damage": "D2K",
+  "ap": true,
+  "armour": 6,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 2,
+  "lives": 2,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 18,
+   "dex": 0,
+   "con": 0,
+   "int": 14,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p>Attack 18, Strength 18, Intelligence 14. Thunder-gun D2K, armour-piercing, two shots a round. Chain-blade M1K. Armour 6 (protection 4).</p><p>Twice the height of a man in plate of a make nobody living understands. Ignore Snafued and Wounded. Take Killed twice. Speak only the language of the Liber Ferrum.</p><p><i>Top secret: what lies beneath the church.</i> <b>Wants:</b> To serve the sleeping king, and to purge the darkened.</p><p><b>Tricks</b></p><ul><li>Under the crypt is a sealed vault. The villagers call the three iron figures in it &#x27;the Iron Saints&#x27; and think they&#x27;re statues.</li><li>They wake if the relic wakes (Wake the Relic clock, the Gorge-Beast, a Great rite of the Liber Ferrum, or Hesper Vane&#x27;s work).</li><li>Awake, they recognise the Iron-Sworn and anyone who answers the Litany. They see everyone with 5+ Marks, and every Mortis or Chaotica devotee, as a target.</li></ul><p><b>Running them:</b> Never show their stats to the players. If they wake, the siege ends in a few terrible rounds, and the real question becomes what happens next. Keep the words 'the Beyond' and 'the Hearth'; never say where they really came from.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "EuCjkddLaEqhXMir",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "The Sleepers, three",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!cQ4NNfCuUqV1U15l"
+}

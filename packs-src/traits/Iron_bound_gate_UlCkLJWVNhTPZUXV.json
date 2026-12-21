@@ -1,0 +1,24 @@
+{
+ "_id": "UlCkLJWVNhTPZUXV",
+ "name": "Iron-bound gate",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "Liber Ferrum step 2",
+  "description": "<p>Iron bands and old prayers. The gate can&#x27;t be broken by a ram, only by witchery or powder.</p><p><b>Needs:</b> Liber Ferrum step 2, and a band for a phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 510,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!UlCkLJWVNhTPZUXV",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

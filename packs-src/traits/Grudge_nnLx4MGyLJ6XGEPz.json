@@ -1,0 +1,24 @@
+{
+ "_id": "nnLx4MGyLJ6XGEPz",
+ "name": "Grudge",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "burden",
+  "cost": "",
+  "description": "<p>You hate one other character&#x27;s family (agree which with them)</p><p><i>Play it well: +3 Grit a session.</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!nnLx4MGyLJ6XGEPz",
+ "folder": "EyU1lPtpVjxZ1YEa"
+}

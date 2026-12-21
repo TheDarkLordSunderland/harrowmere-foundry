@@ -1,0 +1,354 @@
+{
+ "_id": "FkQq9cW33SB2ZHlI",
+ "name": "Harrowmere: rules for players",
+ "pages": [
+  {
+   "_id": "wKSyRMRnDxaF6POl",
+   "name": "Start here",
+   "type": "text",
+   "sort": 100,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.wKSyRMRnDxaF6POl",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<p><b>Hold the Line at Harrowmere.</b> Roll a d20 <b>equal to or under</b> the number. Pull together.</p><h2>Using it in Foundry</h2><ul><li><b>Your sheet:</b> click any ability, specialty, weapon or gift name to roll. A box asks for modifiers: your own Grit (taken off your sheet), friends' Grit, and any Dread the GM spends. Pulling together is added for you.</li><li><b>Damage:</b> when an attack hits, the chat card shows the damage step. <b>Target</b> the enemy (T key) before rolling, or select the token afterwards, then press <b>Apply</b>. Armour, guns halving armour, \"hits don't add up\" and breaking are all worked out for you. <b>Apply with options</b> lets a friend spend 5 Grit for a flesh wound.</li><li><b>Wounds:</b> click the ladder on your sheet to move yourself up or down. Token icons follow.</li><li><b>Gifts:</b> roll against Power. Pick how hard you push; the drain comes off your Power.</li><li><b>The siege board:</b> the rook icon in the token controls, or the Siege board button in the Actors tab, or Shift+B. Everyone can see Walls, Stores, Courage, the town, the schemes in play and the Ballad.</li><li><b>Making a villager:</b> create an Actor of type Villager, then drag gifts, boons, burdens and armoury items onto the sheet from the compendiums.</li></ul>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "6gy0UasSCiMhc2f6",
+   "name": "The map of Harrowmere",
+   "type": "image",
+   "sort": 200,
+   "title": {
+    "show": false,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.6gy0UasSCiMhc2f6",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "src": "systems/harrowmere/assets/harrowmere-map.webp",
+   "image": {
+    "caption": "The map of Harrowmere"
+   }
+  },
+  {
+   "_id": "4tqrJ4aSm27i7Bd5",
+   "name": "Rules",
+   "type": "text",
+   "sort": 300,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.4tqrJ4aSm27i7Bd5",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<h2>Rolling dice</h2><p>Roll a d20 <b>equal to or under</b> your number to succeed. The <b>margin</b> is your number minus the roll. Beat it by <b>5+</b>: stylish success. Miss by <b>5+</b>, or roll a <b>20</b>: something also goes wrong, and the GM gains 1 Dread.</p><h2>Specialties</h2><p>Use a specialty instead of its ability whenever it fits: ability + 4, or + 6 for a narrow one. A <b>weakness</b> is rated 1. Your <b>open slot</b> is a narrow specialty you name in play, at the dramatic moment.</p><h2>Grit</h2><p>Start with <b>15</b>. Spend it to give <b>anyone's</b> roll +1 per point, up to 5 from each player, before the dice. Say what your villager does to help. Earn it by being brave, clever or funny. <b>Toast of the Tavern</b> (table vote each scene): +3. Burden played well: +3 a session.</p><h2>Grit against Dread</h2><p><b>5 Grit:</b> you or a friend takes one less step of damage. Players can only help. Only the GM makes rolls worse, with Dread (-1 a point). When the GM does, everyone who spends Grit on that roll adds <b>+1 free</b>. Pull together.</p><h2>Turn order</h2><p>1. The GM says what's coming. 2. Players declare clockwise from the GM's left; the first seat moves one place each round. <b>Hesitate, and your villager hesitates.</b> 3. Spend Grit, then everyone rolls at once, enemies too. 4. It all lands at the same moment. No initiative: if order matters, higher Dexterity first, players win ties. Ambushed? Roll Wisdom or lose the first round.</p><h2>Hitting</h2><p>Roll Strength for melee, Dexterity for ranged, or a weapon specialty. A hit deals the weapon's <b>minimum</b>, plus one step for each full <b>Boost</b> of margin, up to its <b>maximum</b>. W3K with margin 6 = Wounded + 2 steps = Down.</p><h2>Damage steps</h2><p><b>Snafued:</b> stunned, no attack next round. <b>Wounded:</b> -2 physical until treated. <b>Maimed:</b> limb ruined, -4 to related actions. <b>Down:</b> dying until someone makes a Wisdom (healing) roll; a Constitution roll keeps you clinging on to the next scene. <b>Killed:</b> see Healing and death.</p><h2>Healing and death</h2><p><b>Healing:</b> after a Wisdom (healing) roll or a barber-surgeon, rest through a whole phase to heal one step. A Maimed limb needs a real healer. <b>Killed:</b> one of your kin takes your place: the same sheet less one specialty, a new name and quirk, and your Grit, Marks and Suspicion.</p><h2>Resolving a hit</h2><p><b>1.</b> Roll under Attack; margin = Attack minus roll. <b>2.</b> Damage starts at the weapon's first step, +1 step per full Boost of margin, up to its last. <b>3.</b> Armour knocks off a step per point (guns and crossbows halve it first). <b>4.</b> Worse than now? Take it. Same or better? One step worse than now. <b>5.</b> Move the token.</p><h2>The Ballad of Harrowmere</h2><p>At dawn after each night, the table agrees on the best deed of the night and writes one line of a song about it. That villager may <b>reroll one roll</b>, once, before the next dawn. A villager who has a line keeps it even if killed: their kin inherit the reroll. When the king's army comes, read the whole ballad aloud.</p><h2>Armour</h2><p>Armour knocks off as many steps as its rating: a buff coat (2) turns Maimed into Snafued. <b>Guns and crossbows</b> are armour-piercing: halve the rating, round down. Below Snafued does nothing. <b>Hits don't add up:</b> a hit no worse than what you've got pushes you one step worse.</p><h2>Using a gift</h2><p>Roll d20 equal to or under <b>Power</b>. It takes your action and drains 1 Power. Drained Power doesn't come back between scenes: it all returns at dawn. Margin <b>10+</b>: spectacular, and everyone sees. Miss by 5+ or roll a 20: <b>backfire</b>, and you gain a Mark. Every gift has a <i>tell</i>. Used where townsfolk can see: +1 Suspicion.</p><h2>Cunning-craft</h2><p>Choose how hard to push: <b>gently</b> (drain 1), <b>strongly</b> (drain 3) or <b>all-in</b> (drain 5). Roll against your Power before the drain; you can't push harder than the Power you have left. The drain lasts until dawn. A roll of <b>18, 19 or 20</b> is a backlash, even on a success. Attack powers hit like weapons. Cunning-folk start with 1 Suspicion.</p><h2>Old blood</h2><p>Instead of draining Power, you may <b>bleed for it</b>: cut yourself and use the gift. <b>+1 Suspicion</b> each time, seen or not. Holy water and blessed steel hurt you <b>one step more</b>, and churches make you uneasy. You start with 1 Suspicion.</p><h2>Resisting the mind</h2><p>When a command, charm or curse grips you, roll against the <b>higher of your Wisdom or Power</b>, +2 with a blessed medal, minus the attacker's margin. Equal or under: you shake it off. Friends can spend Grit to snap you out of it.</p><h2>Standing</h2><p>1 to 20: your name in Harrowmere. Locals start at 10, outsiders at 4. Roll under it for favours, kit and help. Recruiting: +2 at 10+, -2 at 5 or less. <b>+1</b> saving folk in plain sight, leading a band through unscathed. <b>-1</b> public cowardice; <b>-2</b> crime, blasphemy, a lost band.</p><h2>Suspicion</h2><p>+1 for each Mark, each gift used where townsfolk see, each blasphemy a priest would notice. When the army comes, the witchfinder reads his ledger. Friends can vouch, hide you or lie for you. Pardons are offered to anyone who names a witch.</p><h2>Bands and recruits</h2><p>Each recruit brings a band of 4 to 8 who fight as one, on their leader's turn. Raw bands attack at <b>6</b>, drilled at <b>8</b>, veterans at <b>10</b>. Spend your Grit on your band's rolls. If you fall, your band may run. Every townsperson lost hurts the town's Courage.</p><h2>Money and loot</h2><p>12 pennies (p) = 1 silver mark (s). Locals start with d6 s, outsiders 5 s. From the first night, prices double, and buying food, powder or arms drains the town's Stores. Rare things need a Standing roll; Charisma haggles. Search the dead after a fight, but a witchfinder notices what you carry.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "gtSTwLA0OQ9NAoyT",
+   "name": "Conditions and cover",
+   "type": "text",
+   "sort": 400,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.gtSTwLA0OQ9NAoyT",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<h2>Frightened</h2><p>You can&#x27;t move towards what scares you, and you&#x27;re at -2 to attack it. At the end of each round, resist (Wisdom or Power) to shake it off. A friend can spend Grit and shout.</p><h2>Held</h2><p>You can&#x27;t move. Only knives, fists or gifts work. Break free with a Strength contest, as your action.</p><h2>Prone</h2><p>You&#x27;re at -2 to attack. Melee attacks on you get +2, but shots at you are at -2. Getting up takes your move.</p><h2>Blinded</h2><p>Smoke, the dark, or blood in your eyes: -4 to anything that needs sight. Night-Eyes ignores the dark, but not the smoke.</p><h2>Burning</h2><p>W4M at the end of each round until it&#x27;s out. Put it out with your action (roll in the mud), or a friend douses you. Carrying powder? An extra W3K, once.</p><h2>Drunk</h2><p>+2 to resist fear, -2 to everything else. Lasts a scene, or until someone throws a bucket of water over you.</p><h2>Cover</h2><p><b>-2</b> to hit someone behind the barricade, a hedge, a cart or a corner. <b>-4</b> behind stone, at a loophole or an arrow-slit. Leaning out to shoot keeps your cover, unless you roll a complication.</p><h2>At the barricade</h2><p>Anyone climbing the barricade fights at <b>-2</b>, and defenders on top get <b>+2</b> against them. A ladder or a breach removes this. A pike can strike over a friend's shoulder.</p><h2>Range and light</h2><p>Beyond a bowshot: <b>-2</b>. At the edge of musket range: <b>-4</b>. At night, with no light: <b>-4</b> to shoot. A lit slow-match glows, so enemies get +2 to spot you.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "PXu30PTkoOaEOsB2",
+   "name": "Manoeuvres and powder",
+   "type": "text",
+   "sort": 500,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.PXu30PTkoOaEOsB2",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<h2>Disarm</h2><p>Attack at -2 (sword, rapier or halberd: no penalty). Instead of damage, their weapon flies. Margin 5+: you catch it.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Riposte</h2><p>Free, rapier or sword only. If a melee attack against you misses by 5+, deal your weapon&#x27;s minimum damage back.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Feint</h2><p>Roll Charisma or Fencing. You or one ally gets +3 on the next attack against that foe.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Half-sword</h2><p>Sword or two-handed sword, at -2. Armour-piercing this round: good against plate.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Hook and drag</h2><p>Halberd, bill or pitchfork. Pull a rider from the saddle, or a Grenn off the top of the barricade. They&#x27;re Snafued.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Called blow</h2><p>Attack at -4 and name it: drop the weapon, hamstring (can&#x27;t move), the eye (-4 to everything), the lantern or the torch.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Grapple</h2><p>Strength contest, both roll. The winner holds the loser, who is Held. Only daggers next round.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Clubbed musket</h2><p>Swing an empty gun: W4M. Every complication cracks the stock.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Shield wall</h2><p>Three or more side by side with shields: each gets +1 armour, and a charge against them is at -2.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Push of pike</h2><p>A band of pikes holding a gate or a breach is a wall. A mob must hit it with margin 3+ to get past. If not, it stops and takes the pikes&#x27; damage.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Duel of champions</h2><p>An enemy champion may call one of you out. Everyone else stops and watches. Win: the mob loses its nerve, and Courage +2. Lose: Courage -2. Interfering is the worst insult there is.</p><p><i>Manoeuvre: replaces a normal attack</i></p><h2>Misfire</h2><p>Guns misfire on a <b>19 or 20</b> (wheellock: only 20; matchlock in rain: 15+). Roll d6. <b>1-3</b> flash in the pan: reload. <b>4-5</b> hang-fire: it goes off next round wherever it's pointing. <b>6</b> burst barrel: W4M to you, and the gun is scrap.</p><h2>Volley</h2><p>Four or more guns at one target roll once, at <b>+2</b>. Against a mob, a hit removes one extra step. Someone must call it with Charisma or Rallying; a failed call is ragged, and everyone rolls alone.</p><h2>Hold your fire</h2><p>Keep a loaded gun for a charge until it's close: <b>+2</b> and one extra step of damage. Miss, and they're on you with your gun empty.</p><h2>Reloading under fire</h2><p>You can't attack while you reload. Take damage while reloading? Roll Dexterity or start again. Rain puts out a matchlock's slow-match unless you shelter it, which takes your move.</p><h2>Smoke</h2><p>After a volley or a cannon shot, ranged attacks through the smoke are at <b>-2</b> next round (-4 after three volleys in a scene). Moving through it: +2 to Stealth. A wind clears it.</p><h2>Powder burns</h2><p>Carrying powder and hit by fire? An extra W3K. Taking off your horn and flask takes your move.</p><h2>Grenados and kegs</h2><p>Throwing a grenado: roll Dexterity. Fail: it lands short. Fail by 5+: at your feet, and everyone has one round to move. A keg needs a lit fuse and an Intelligence (or Gunnery) roll; a complication means it goes off early.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "rdQUnRBIrIeAjObX",
+   "name": "Rituals",
+   "type": "text",
+   "sort": 600,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.rdQUnRBIrIeAjObX",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<h2>Doing a ritual</h2><p>One person leads; each helper adds +1 (up to +5). <b>Minor:</b> an hour, no penalty. <b>Major:</b> a whole phase, -2. <b>Great:</b> a whole night and something rare, -4. Margin 5+: it lasts to the next dawn too. Fail: ingredients spent. Fail by 5+ or a 20: it goes wrong. Break the circle and it fails: that's how you stop an enemy's.</p><h2>Blessing of Arms</h2><p><span class='dim'>Lantern rite · Minor</span><br><b>Needs:</b> Lamp oil from the undying flame<br>One band&#x27;s weapons count as blessed for a night: +1 damage step against things from the Other Side, Hornkin and the dead.</p><p><i>Led on Wisdom by the faithful. No Suspicion</i></p><h2>The Vigil</h2><p><span class='dim'>Lantern rite · Major</span><br><b>Needs:</b> A candle in each gatehouse, and tallow from the Stores<br>Things from the Other Side and the risen dead can&#x27;t cross the barricade while the candles burn. A candle that goes out opens that gate to them.</p><p><i>Led on Wisdom by the faithful. No Suspicion</i></p><h2>Hallowing the Yard</h2><p><span class='dim'>Lantern rite · Major</span><br><b>Needs:</b> Grave-salt and a full mass<br>The churchyard can&#x27;t be raised by the dead for the rest of the siege.</p><p><i>Led on Wisdom by the faithful. No Suspicion</i></p><h2>Confession</h2><p><span class='dim'>Lantern rite · Minor</span><br><b>Needs:</b> A private hour with a priest<br>Lose 2 Suspicion. The priest writes it down, and priests&#x27; books are where the witchfinder looks first.</p><p><i>Led on Wisdom by the faithful. No Suspicion</i></p><h2>Salt-and-Iron Circle</h2><p><span class='dim'>Hedge-craft · Minor</span><br><b>Needs:</b> A sack of salt, a horseshoe<br>Protection 3 against witchery for everyone inside it, for a night.</p><p><i>Led on Wisdom. +1 Suspicion if the witchfinder sees</i></p><h2>Witch-Bottle</h2><p><span class='dim'>Hedge-craft · Minor</span><br><b>Needs:</b> A bottle, pins, and the target&#x27;s hair or piss<br>The next curse, charm or command against that person bounces back on whoever cast it.</p><p><i>Led on Wisdom. +1 Suspicion if the witchfinder sees</i></p><h2>Rowan at the Door</h2><p><span class='dim'>Hedge-craft · Minor</span><br><b>Needs:</b> Rowan twigs and red thread<br>Nothing that walks by night can enter that house without being asked in.</p><p><i>Led on Wisdom. +1 Suspicion if the witchfinder sees</i></p><h2>Reading the Bones</h2><p><span class='dim'>Hedge-craft · Major</span><br><b>Needs:</b> Knucklebones and a fire<br>Turn over one hidden enemy clock, or learn how many segments it has left.</p><p><i>Led on Wisdom. +1 Suspicion if the witchfinder sees</i></p><h2>Corpse-Candle</h2><p><span class='dim'>Hedge-craft · Major</span><br><b>Needs:</b> A candle made from a dead man&#x27;s fat<br>Ask the dead three questions. A fourth is answered by something else.</p><p><i>Led on Wisdom. +1 Suspicion if the witchfinder sees</i></p><h2>Blood-Binding</h2><p><span class='dim'>Night rite · Major</span><br><b>Needs:</b> A cup of everyone&#x27;s blood<br>For the rest of the siege, all who drank can spend Grit on each other at any distance, and feel when one is hurt. Something old can taste it.</p><p><i>Led on Power by cunning-folk. Drain 1/3/5. Every helper gains a Mark</i></p><h2>Calling the Mist</h2><p><span class='dim'>Night rite · Major</span><br><b>Needs:</b> Water from three wells<br>Thick fog all night: enemy archers and guns at -4, and yours too. Nothing can fly.</p><p><i>Led on Power by cunning-folk. Drain 1/3/5. Every helper gains a Mark</i></p><h2>Sealing the Door</h2><p><span class='dim'>Night rite · Major</span><br><b>Needs:</b> A witchglass shard<br>Seal one tunnel or the crypt. Only a stronger cunning-folk can open it.</p><p><i>Led on Power by cunning-folk. Drain 1/3/5. Every helper gains a Mark</i></p><h2>Binding a Thing</h2><p><span class='dim'>Night rite · Great</span><br><b>Needs:</b> A sacrifice: blood, a memory, or a year of your life<br>A lesser thing from the Other Side fights for you for one scene. Afterwards it wants paying.</p><p><i>Led on Power by cunning-folk. Drain 1/3/5. Every helper gains a Mark</i></p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "uBydBPFIqCPIdkMm",
+   "name": "Paths",
+   "type": "text",
+   "sort": 700,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.uBydBPFIqCPIdkMm",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<h2>Walking a path</h2><p>Paths are earned, never chosen at the start. First <b>find the book or a teacher</b> in play. Then, at dawn after surviving a night, take <b>step 1</b> instead of a knack. Later dawns buy steps 2 and 3 the same way, once your Devotion is high enough (3, then 6). Each step gives a power and a rite. Rites use the ritual rules. Every path has a price.</p><h2>Holy and fouled ground</h2><p>Any area (a gate, the square, the churchyard, a field) can be <b>holy</b> or <b>fouled</b>. Mark it on the map. <b>Holy:</b> things from the Other Side and the dead fight at -2 there, and Lantern rites get +2. <b>Fouled:</b> the dead can be raised there, darkened things get +2, and townsfolk who fight there lose 1 Courage. A rite can turn one into the other.</p><h2>The Lantern Psalter</h2><p>Led on Wisdom. The Church&#x27;s own book, kept by the priest.<br><b>Price:</b> to take step 1, confess everything to a priest, gift and all (the priest writes it down). Lie to a priest or use witchery, and your path powers go dark until you confess again. The witchfinder approves: -1 Suspicion at each step while your vows hold.</p><p><i>Path · overview</i></p><h2>Votary</h2><p><b>Power.</b> Lantern-Light: once per scene, raise a flame and every dead or darkened thing in sight must resist or recoil a step.<br><b>Rite.</b> Hallow Ground (Major): one area becomes holy ground for the rest of the siege. Needs grave-salt and a full mass.</p><p><i>The Lantern Psalter · step 1</i></p><h2>Warden</h2><p><b>Power.</b> Rebuke: one dead or darkened thing resists on its Power or takes W3K.<br><b>Rite.</b> Call the Watchers (Major): the spirits of Harrowmere&#x27;s old defenders guard one gate for a night. A band, Attack 10, hurt only by witchery and blessed steel. Courage +1 while they stand.</p><p><i>The Lantern Psalter · step 2</i></p><h2>Saint-in-waiting</h2><p><b>Power.</b> The Undying Flame: once per session, everyone in sight shakes off Frightened and resists the mind at +4.<br><b>Rite.</b> The Dawn Vigil (Great): the whole town is holy ground for one night, and Courage +2. The undying will not come that night.</p><p><i>The Lantern Psalter · step 3</i></p><h2>Liber Ferrum</h2><p>Led on Intelligence or Wisdom. The iron book of the old rite, hidden for centuries.<br><b>Price:</b> +1 Suspicion at each step, because the Iron Rite is heresy. Lantern priests know its words when they hear them.</p><p><i>Path · overview</i></p><h2>Iron-Sworn</h2><p><b>Power.</b> Iron Does Not Bend: recite the Litany, and you and your band resist fear at +4 for a scene.<br><b>Rite.</b> Wake the Iron (Minor): for a night, a band&#x27;s guns misfire only on a 20, and one falconet deals +1 step.</p><p><i>Liber Ferrum · step 1</i></p><h2>Iron-Warden</h2><p><b>Power.</b> Oath-Iron: iron you wear also protects against witchery, as a blessed medal.<br><b>Rite.</b> Bind the Gate (Major): one gate&#x27;s iron will not break for a night. The first Walls loss at that gate is ignored.</p><p><i>Liber Ferrum · step 2</i></p><h2>The Waking</h2><p><b>Power.</b> Voice of the Sleeper: once per session, ask the sleeping king a question. He answers in a dream, truly but strangely.<br><b>Rite.</b> Raise the Iron Warden (Great): the old iron figure under the church fights for one scene. Attack 14, D2K, armour 5. Afterwards, +3 Suspicion for everyone present.</p><p><i>Liber Ferrum · step 3</i></p><h2>Liber Mortis</h2><p>Led on Wisdom or Power. A book of the grave, from the marsh castle&#x27;s library.<br><b>Price:</b> +1 Mark at each step. Dogs and horses won't go near you. Something old in the marsh hears every rite you work.</p><p><i>Path · overview</i></p><h2>Grave-Speaker</h2><p><b>Power.</b> Ask a corpse three questions, once per scene. It must answer.<br><b>Rite.</b> Foul the Ground (Major): one area becomes fouled ground. Needed before you can raise the dead outside the churchyard.</p><p><i>Liber Mortis · step 1</i></p><h2>Bone-Caller</h2><p><b>Power.</b> Cold Hands: your touch chills the living (W4M, and Snafued).<br><b>Rite.</b> Raise the Fallen (Major): up to six corpses rise as a band for one night. Attack 8, never break, feel nothing, then collapse. Courage -1 if townsfolk see; -2 and Standing -3 if they&#x27;re the town&#x27;s own dead.</p><p><i>Liber Mortis · step 2</i></p><h2>Lord of the Barrow</h2><p><b>Power.</b> Death Can Wait: once per session, an ally who would be Killed is Down instead.<br><b>Rite.</b> The Grey Host (Great): the churchyard rises for a night, a whole mob of the dead at your command. The marsh castle will want you, or want you dead.</p><p><i>Liber Mortis · step 3</i></p><h2>Liber Chaotica</h2><p>Led on Power. The book of the Other Side, passed hand to hand by those who wear ordinary faces.<br><b>Price:</b> +1 Mark at each step. At step 3, the GM gets one free complication against you each session. The ones who wear ordinary faces will think you're one of them.</p><p><i>Path · overview</i></p><h2>Seeker</h2><p><b>Power.</b> Whispers: once per scene, ask the Other Side a question. It answers truly, then asks you one, and you must answer too.<br><b>Rite.</b> Open the Veil (Minor): your next gift can&#x27;t backfire and works as if you rolled a margin of 10, but you gain a Mark.</p><p><i>Liber Chaotica · step 1</i></p><h2>Changed</h2><p><b>Power.</b> A second gift: roll on the Stranger gifts table, and gain a Mark.<br><b>Rite.</b> Desecrate (Major): one area becomes fouled ground, and blessed things don&#x27;t work there: no medals, no holy water, no Lantern rites.</p><p><i>Liber Chaotica · step 2</i></p><h2>Chosen</h2><p><b>Power.</b> Unmaking: once per session, burst a gate, a wall or a champion (D2K, they resist on Power).<br><b>Rite.</b> Summon the Hungry Host (Great): things from the Other Side fall on every foe in sight for a scene. Then roll d6. 1-3: they go back. 4-6: they turn on the town.</p><p><i>Liber Chaotica · step 3</i></p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "7EDXoYS2Aam32zFk",
+   "name": "Service and veterancy",
+   "type": "text",
+   "sort": 800,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.7EDXoYS2Aam32zFk",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<h2>Service</h2><p>Conscripts become soldiers. Each time you do a <b>deed</b>, tick a box on your sheet. Every <b>3 ticks</b>, take an <b>improvement</b> at the next dawn. A deed counts once per phase. The table agrees when a deed was really earned. Nights survived give you a <b>rank</b>.</p><h2>Deeds of arms</h2><p>Survive your first fight. Hold a gate or breach through an assault. Kill or drive off an enemy champion or leader. Lead a band through a fight without losing it. Save a comrade who was Down. Stand your ground when everyone else ran.</p><h2>Deeds of the town</h2><p>Build or repair a defence work. Scout and come back with the truth. Heal someone from Wounded or worse. Win over a recruit, or talk a riot down. Find food, powder or a traitor. Keep the tower fire lit through a night.</p><h2>Improvements</h2><p>Choose one: <b>+1</b> to a specialty (max 16). A <b>new specialty</b> at ability + 4, with no weakness. <b>Mend a weakness</b>: it goes up to its ability. <b>+1</b> to one ability (max 12). <b>+2 Standing</b>. Or train a band you lead up one step (raw, drilled, veteran).</p><h2>Rank: Blooded</h2><p>After your first night. Once per fight, ignore Frightened. Townsfolk stop calling you by your trade and start using your name.</p><h2>Rank: Veteran</h2><p>After your second night. A band you lead fights one step better than its training (up to 12). Recruits come to you: +2 Charisma to win them over.</p><h2>Rank: Captain of the Gate</h2><p>After your third night, if your Standing is 14 or more and the council names you. You command one gate: once per night, call a free volley or rally there, and the town's Courage can't drop below 1 while you stand.</p><h2>Scar: the ruined hand</h2><p>-2 to fine work with that hand. Grenn respect you: +2 Charisma with them.</p><p><i>Scar · when a Maimed wound heals, take one (or roll d6)</i></p><h2>Scar: the burnt face</h2><p>-2 Charisma with strangers. +2 to frighten anyone, and fire no longer makes you Frightened.</p><p><i>Scar · when a Maimed wound heals, take one (or roll d6)</i></p><h2>Scar: the limp</h2><p>You can&#x27;t win a race. You also can&#x27;t be knocked Prone, and you never break while your band holds.</p><p><i>Scar · when a Maimed wound heals, take one (or roll d6)</i></p><h2>Scar: the bad lung</h2><p>-2 Constitution in smoke. You hear the drums coming a round before anyone else.</p><p><i>Scar · when a Maimed wound heals, take one (or roll d6)</i></p><h2>Scar: the missing eye</h2><p>-2 to shoot at long range. +2 to spot lies and ambushes: you watch harder now.</p><p><i>Scar · when a Maimed wound heals, take one (or roll d6)</i></p><h2>Scar: the claw marks</h2><p>They ache before the Hornkin come: you can&#x27;t be surprised by them. Dogs growl at you.</p><p><i>Scar · when a Maimed wound heals, take one (or roll d6)</i></p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "g6GbC69DTRyHixwU",
+   "name": "Defence works",
+   "type": "text",
+   "sort": 900,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.g6GbC69DTRyHixwU",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<h2>Building the defences</h2><p>In the day phase, a player can lead a <b>work</b>. It takes a band (or a named recruit) for the whole phase, any Stores shown, and a roll on the ability or specialty shown. Success: put the card on the siege board at that gate. Margin 5+: done with time to spare, so the band also counts as drilled. Fail: Stores spent, try again tomorrow. Works can be wrecked by sappers, fire or a cult.</p><h2>Shore up the barricade</h2><p>Walls +2, up to 10.<br><span class='dim'>Roll: Intelligence (Fortifications). Cost: 1 Stores</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Ditch and stakes</h2><p>At one gate, charges are at -2, and a mob that charges takes W4M.<br><span class='dim'>Roll: Strength (Hard Labour). Cost: —</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Firing step</h2><p>At one gate, defenders count as behind stone: -4 to hit them.<br><span class='dim'>Roll: Intelligence (Fortifications). Cost: —</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Hoarding over the gate</h2><p>Drop stones and boiling water: W3K on everyone at the gate, once a fight.<br><span class='dim'>Roll: Intelligence. Cost: 1 Stores</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Fire baskets</h2><p>No darkness penalty at one gate, and enemies can&#x27;t sneak up to it.<br><span class='dim'>Roll: Wisdom. Cost: 1 Stores</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Bells and horns</h2><p>A warning post: the town can&#x27;t be ambushed at that gate.<br><span class='dim'>Roll: Charisma. Cost: —</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Water and sand</h2><p>Fires in town do half the harm, and Stores are safe from the first fire.<br><span class='dim'>Roll: Wisdom. Cost: —</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Powder mine</h2><p>Bury a keg in the approach. Once: D2K on a mob that crosses it.<br><span class='dim'>Roll: Intelligence (Gunnery). Cost: 1 Stores</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Cannon platform</h2><p>A falconet there gets +1 damage step and can turn to cover two gates.<br><span class='dim'>Roll: Intelligence (Gunnery). Cost: —</span></p><p><i>Defence work · one band for a day phase</i></p><h2>The second line</h2><p>An inner barricade round the church. When Walls hit 0, fight on at the second line with Walls 4.<br><span class='dim'>Roll: Strength (Hard Labour). Cost: 2 Stores</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Infirmary</h2><p>In the church: everyone treated there heals two steps a phase, not one.<br><span class='dim'>Roll: Wisdom (healing). Cost: 1 Stores</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Granary watch</h2><p>Rats, thieves and cultists can&#x27;t touch the Stores without a fight.<br><span class='dim'>Roll: Wisdom. Cost: —</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Drill yard</h2><p>Each phase, one raw band trains up to drilled without a roll.<br><span class='dim'>Roll: Charisma (Rallying). Cost: —</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Tunnel listening-post</h2><p>Bowls of water on the cellar floors: a Gnawkin tunnel is heard a phase before it breaks through.<br><span class='dim'>Roll: Wisdom. Cost: —</span></p><p><i>Defence work · one band for a day phase</i></p><h2>Hallowed gate</h2><p>The gate is holy ground. The dead and darkened things can&#x27;t pass it without fighting the Watchers first.</p><p><i>Path work · needs Lantern Psalter step 1, and a band for a phase</i></p><h2>Iron-bound gate</h2><p>Iron bands and old prayers. The gate can&#x27;t be broken by a ram, only by witchery or powder.</p><p><i>Path work · needs Liber Ferrum step 2, and a band for a phase</i></p><h2>Bone fence</h2><p>Stakes crowned with skulls. Hornkin and beasts must resist to come near it. Townsfolk hate it: -1 Courage while it stands.</p><p><i>Path work · needs Liber Mortis step 1, and a band for a phase</i></p><h2>Thorn of the Other Side</h2><p>Black thorns grow over the barricade overnight. Anything climbing takes W3K. Every night it stands, Courage -1 and someone in town gains a Mark.</p><p><i>Path work · needs Liber Chaotica step 2, and a band for a phase</i></p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "mPx03pfffpThlcmc",
+   "name": "Devotion and the darkening",
+   "type": "text",
+   "sort": 1000,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.mPx03pfffpThlcmc",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<h2>Devotion</h2><p>A path has a <b>Devotion</b> track from 0 to 10. Gain 1 Devotion for each act of devotion the card lists (once per phase). <b>Step 2 needs 3 Devotion, step 3 needs 6.</b> At <b>10</b>, the path takes you: see the path's last line. You can turn back: confess, burn the book, and lose all Devotion and your path powers.</p><h2>Lantern devotion</h2><p><b>Acts:</b> Keep a vigil all night. Confess. Spare an enemy who begs. Carry the flame into danger. Bury the dead properly.<br><b>At 10:</b> you work one true miracle, and the Holy Office claims you. Your villager joins the Lantern's service when the siege ends.</p><p><i>Devotion track · 0 to 10</i></p><h2>Iron devotion</h2><p><b>Acts:</b> Recite the Litany in battle. Protect the relic. Repair iron with your own hands. Answer the call and response. Hold a wall that should have fallen.<br><b>At 10:</b> the Sleeper speaks through you, and the old rite has a prophet again. Hesper Vane will find you.</p><p><i>Devotion track · 0 to 10</i></p><h2>Grave devotion</h2><p><b>Acts:</b> Speak with the dead. Take something from a grave. Raise a corpse. Let a wounded friend die when you could have saved them. Drink from the marsh.<br><b>At 10:</b> you stop needing to breathe. You belong to the marsh castle now, and the GM takes your villager at the end of the session.</p><p><i>Devotion track · 0 to 10</i></p><h2>Yielding to the Other Side</h2><p><b>Acts:</b> Accept a bargain. Use a gift where all can see. Let a Mark show and not hide it. Spill blood on a rite. Answer the Whispers&#x27; questions.<br><b>At 10:</b> you are Changed. The thing that has been talking to you takes your villager at the end of the session, unless your friends stop it.</p><p><i>Devotion track · 0 to 10</i></p><h2>The darkening</h2><p>Marks pile up. At <b>3 Marks</b>, your tells can't be hidden any more. At <b>5</b>, you're <b>darkened</b>: holy water and Lantern rites hurt you, and the ones who wear ordinary faces start whispering to you. At <b>7</b>, you're taken: the GM's villager at the end of the session. Confession takes off 1 Mark; a Lantern miracle takes off all.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "3AOdwJqMD9mzvpuG",
+   "name": "Ready in ten minutes",
+   "type": "text",
+   "sort": 1100,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.3AOdwJqMD9mzvpuG",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Harrowmere quick start</p><h1>Ready in ten minutes</h1><p class=\"want\">Grab a character sheet, a pencil and dice. Do these in order. Everything else you learn in play.</p></header>\n<ol class=\"steps\">\n<li><b>Local or outsider?</b> A <b>local</b> has Standing 10, kin who take over if they die, and d6 silver marks. An <b>outsider</b> answered the call for blades: Standing 4, 1 Suspicion, 5 silver marks.</li>\n<li><b>Profession.</b> Pick one, or roll: d12 for locals, d10 for outsiders (table below). Write its <b>free specialty</b> and <b>gear</b> on your sheet.</li>\n<li><b>Abilities.</b> Put <span class=\"big\">10 10 8 8 6 6</span> into Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma, in any order. Your free specialty is its ability <b>+4</b>.</li>\n<li><b>Boon and burden.</b> Roll d10 for a boon (10: choose) and d8 for a burden.</li>\n<li><b>Gift.</b> Roll d20 on the inborn gifts table and take that gift's card from the deck. A hedge-witch instead takes cunning-craft: pick two power cards.</li>\n<li><b>Power.</b> Roll d20. Under 8 counts as 8. Write it in the Power box.</li>\n<li><b>Name and quirk.</b> Roll d20 and d12 for a name, d10 for a quirk, or make them up.</li>\n<li><b>Grit 15.</b> Write it down. <b>You're ready.</b> Hope, kin and secret can come later.</li></ol>\n<h2>Professions</h2><div class=\"qs\"><div><p class=\"ex\"><b>Locals (d12)</b></p><table class=\"ro\"><tr><th>d12</th><th>Profession</th><th>Specialty</th><th>Gear</th></tr><tr><td><b>1</b></td><td>Smith</td><td>Smithing (Int)</td><td>Hammer, leather apron (armour 1), powder pouch</td></tr><tr><td><b>2</b></td><td>Priest or acolyte</td><td>Scripture (Int)</td><td>Cudgel, missal, lantern. Standing 12</td></tr><tr><td><b>3</b></td><td>Old soldier</td><td>Polearms (Str)</td><td>Halberd, buff coat (armour 2)</td></tr><tr><td><b>4</b></td><td>Herbwife or barber</td><td>Herbs and Poultices (Wis)</td><td>Knife, 3 healing poultices</td></tr><tr><td><b>5</b></td><td>Poacher or hunter</td><td>Bows (Dex)</td><td>Longbow, 20 arrows, snares</td></tr><tr><td><b>6</b></td><td>Noble&#x27;s child</td><td>Rallying (Cha)</td><td>Rapier, pistol, breastplate (armour 3). Standing 12</td></tr><tr><td><b>7</b></td><td>Miller or farmer</td><td>Hard Labour (Con)</td><td>Flail, a cart and a mule</td></tr><tr><td><b>8</b></td><td>Innkeeper or alewife</td><td>Reading People (Wis)</td><td>Cleaver, cellar keys, strong beer</td></tr><tr><td><b>9</b></td><td>Carpenter</td><td>Fortifications (Int)</td><td>Hand-axe, tools, a ladder</td></tr><tr><td><b>10</b></td><td>Pedlar or merchant</td><td>Haggling (Cha)</td><td>Knife, pistol, a cart of odd goods</td></tr><tr><td><b>11</b></td><td>Shepherd or herder</td><td>Animal Handling (Wis)</td><td>Sling, staff, two dogs</td></tr><tr><td><b>12</b></td><td>Gravedigger</td><td>Strong Stomach (Con)</td><td>Spade, lantern</td></tr></table></div><div><p class=\"ex\"><b>Outsiders (d10)</b></p><table class=\"ro\"><tr><th>d10</th><th>Profession</th><th>Specialty</th><th>Gear</th></tr><tr><td><b>1</b></td><td>Sellsword</td><td>Polearms (Str) or Firearms (Dex)</td><td>Pike or musket, buff coat (armour 2)</td></tr><tr><td><b>2</b></td><td>Hedge-witch</td><td>Hiding in Plain Sight (Dex)</td><td>Knife, charms, herbs. Take cunning-craft as your gift</td></tr><tr><td><b>3</b></td><td>Disgraced knight</td><td>Mounted Fighting (Str)</td><td>Sword, breastplate (armour 3), a lame horse. Standing 2</td></tr><tr><td><b>4</b></td><td>Duellist</td><td>Fencing (Dex)</td><td>Rapier, pistol, fine clothes</td></tr><tr><td><b>5</b></td><td>Wandering friar</td><td>Sermons (Cha)</td><td>Quarterstaff, begging bowl</td></tr><tr><td><b>6</b></td><td>Monster hunter</td><td>Beast Lore (Wis)</td><td>Crossbow, silver-edged knife</td></tr><tr><td><b>7</b></td><td>Travelling surgeon</td><td>Surgery (Wis)</td><td>Saw, bonesetter&#x27;s kit, laudanum</td></tr><tr><td><b>8</b></td><td>Ostrel rider</td><td>Firearms (Dex) or Lasso (Dex)</td><td>Six-gun, 12 cartridges, lasso, horse, coat (armour 1). Standing 2</td></tr><tr><td><b>9</b></td><td>Ostrel deserter</td><td>Gunnery (Int)</td><td>Wheellock pistol. Standing 2</td></tr><tr><td><b>10</b></td><td>Travelling tinker</td><td>Locks and Clockwork (Int)</td><td>Tools, a cart of curiosities</td></tr></table></div></div>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "EL71u2tQNyemYRwc",
+   "name": "Roll tables",
+   "type": "text",
+   "sort": 1200,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.EL71u2tQNyemYRwc",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Harrowmere quick start</p><h1 class=\"sm\">Roll tables</h1><p class=\"want\">Boons, burdens and gifts are explained on their cards. Stuck? Ask the GM: they would rather you play than read.</p></header>\n<div class=\"qs\"><div><h2>Boons (d10)</h2><table class=\"ro\"><tr><th>d10</th><th>Boon</th></tr><tr><td><b>1</b></td><td>Tough as Old Boots</td></tr><tr><td><b>2</b></td><td>Well Liked</td></tr><tr><td><b>3</b></td><td>Friends in Every Tavern</td></tr><tr><td><b>4</b></td><td>Steady Hands</td></tr><tr><td><b>5</b></td><td>Lucky Charm</td></tr><tr><td><b>6</b></td><td>Born Leader</td></tr><tr><td><b>7</b></td><td>Blessed</td></tr><tr><td><b>8</b></td><td>Hard to Kill</td></tr><tr><td><b>9</b></td><td>Fleet-Footed</td></tr><tr><td><b>10</b></td><td>Choose any boon</td></tr></table>\n<h2>Burdens (d8)</h2><table class=\"ro\"><tr><th>d8</th><th>Burden</th></tr><tr><td><b>1</b></td><td>Coward at Heart</td></tr><tr><td><b>2</b></td><td>Debt</td></tr><tr><td><b>3</b></td><td>Drink</td></tr><tr><td><b>4</b></td><td>Grudge</td></tr><tr><td><b>5</b></td><td>Old Wound</td></tr><tr><td><b>6</b></td><td>Wanted</td></tr><tr><td><b>7</b></td><td>Devout to a Fault</td></tr><tr><td><b>8</b></td><td>Hothead</td></tr></table>\n<h2>Quirks (d10)</h2><table class=\"ro\"><tr><th>d10</th><th>Quirk</th></tr><tr><td><b>1</b></td><td>Hums hymns off-key when scared</td></tr><tr><td><b>2</b></td><td>Collects teeth</td></tr><tr><td><b>3</b></td><td>Never takes off their hat</td></tr><tr><td><b>4</b></td><td>Talks to the town cat like an old friend</td></tr><tr><td><b>5</b></td><td>Counts everything twice</td></tr><tr><td><b>6</b></td><td>Laughs at the worst moments</td></tr><tr><td><b>7</b></td><td>Swears by a saint nobody has heard of</td></tr><tr><td><b>8</b></td><td>Can&#x27;t stand the sight of blood (their own)</td></tr><tr><td><b>9</b></td><td>Always eating</td></tr><tr><td><b>10</b></td><td>Wants to be in the Ballad more than anything</td></tr></table></div>\n<div><h2>Inborn gifts (d20)</h2><table class=\"ro\"><tr><th>d20</th><th>Gift</th></tr><tr><td><b>1</b></td><td>Carrying Voice</td></tr><tr><td><b>2</b></td><td>Iron Skin</td></tr><tr><td><b>3</b></td><td>Half-Second</td></tr><tr><td><b>4</b></td><td>Night-Eyes</td></tr><tr><td><b>5</b></td><td>True Gaze</td></tr><tr><td><b>6</b></td><td>Beast-Tongue</td></tr><tr><td><b>7</b></td><td>Quick Healing</td></tr><tr><td><b>8</b></td><td>Witch-Scent</td></tr><tr><td><b>9</b></td><td>Strong as Three</td></tr><tr><td><b>10</b></td><td>Spider-Grip</td></tr><tr><td><b>11</b></td><td>Cold Blood</td></tr><tr><td><b>12</b></td><td>Sparkfinger</td></tr><tr><td><b>13</b></td><td>Stillness</td></tr><tr><td><b>14</b></td><td>Dream-Walk</td></tr><tr><td><b>15</b></td><td>Bone-Sense</td></tr><tr><td><b>16</b></td><td>Second Mouth</td></tr><tr><td><b>17</b></td><td>Ghost-Touch</td></tr><tr><td><b>18</b></td><td>Weather Sense</td></tr><tr><td><b>19</b></td><td>Bloodhound</td></tr><tr><td><b>20</b></td><td>Twice-touched (roll twice)</td></tr></table>\n<h2>Names (d20 and d12)</h2><table class=\"ro\"><tr><th>d20</th><th>First name</th><th>d12</th><th>Family name</th></tr><tr><td><b>1</b></td><td>Anke</td><td>1</td><td>Ashdown</td></tr><tr><td><b>2</b></td><td>Bram</td><td>2</td><td>Brenner</td></tr><tr><td><b>3</b></td><td>Clara</td><td>3</td><td>Cole</td></tr><tr><td><b>4</b></td><td>Dietz</td><td>4</td><td>Dunmoor</td></tr><tr><td><b>5</b></td><td>Elsa</td><td>5</td><td>Eckhart</td></tr><tr><td><b>6</b></td><td>Fenn</td><td>6</td><td>Fennick</td></tr><tr><td><b>7</b></td><td>Grete</td><td>7</td><td>Graumann</td></tr><tr><td><b>8</b></td><td>Hob</td><td>8</td><td>Holle</td></tr><tr><td><b>9</b></td><td>Ilse</td><td>9</td><td>Kettle</td></tr><tr><td><b>10</b></td><td>Jost</td><td>10</td><td>Marsh</td></tr><tr><td><b>11</b></td><td>Kathe</td><td>11</td><td>Roth</td></tr><tr><td><b>12</b></td><td>Lenz</td><td>12</td><td>Weaver</td></tr><tr><td><b>13</b></td><td>Marte</td><td></td><td></td></tr><tr><td><b>14</b></td><td>Nils</td><td></td><td></td></tr><tr><td><b>15</b></td><td>Odila</td><td></td><td></td></tr><tr><td><b>16</b></td><td>Pell</td><td></td><td></td></tr><tr><td><b>17</b></td><td>Rike</td><td></td><td></td></tr><tr><td><b>18</b></td><td>Sepp</td><td></td><td></td></tr><tr><td><b>19</b></td><td>Trude</td><td></td><td></td></tr><tr><td><b>20</b></td><td>Ulf</td><td></td><td></td></tr></table></div></div>\n",
+    "format": 1
+   }
+  },
+  {
+   "_id": "3bwitVNZrnvaQg7C",
+   "name": "Page",
+   "type": "text",
+   "sort": 1300,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.3bwitVNZrnvaQg7C",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "\n<h3>Locals</h3>\n<table>\n<tr><th>Profession</th><th>Free specialty</th><th>Gear</th></tr>\n<tr><td><b>Smith</b></td><td>Smithing (Int)</td><td>Hammer, leather apron (armour 1), powder pouch</td></tr>\n<tr><td><b>Priest or acolyte</b></td><td>Scripture (Int)</td><td>Cudgel, Lantern missal, lantern. Standing 12</td></tr>\n<tr><td><b>Old soldier</b></td><td>Polearms (Str)</td><td>Halberd, buff coat (armour 2)</td></tr>\n<tr><td><b>Herbwife or barber</b></td><td>Herbs and Poultices (Wis)</td><td>Knife, 3 healing poultices</td></tr>\n<tr><td><b>Poacher or hunter</b></td><td>Bows (Dex)</td><td>Longbow, 20 arrows, snares</td></tr>\n<tr><td><b>Noble's child</b></td><td>Rallying (Cha)</td><td>Rapier, pistol, breastplate (armour 3). Standing 12</td></tr>\n<tr><td><b>Miller or farmer</b></td><td>Hard Labour (Con)</td><td>Flail, a cart and a mule</td></tr>\n<tr><td><b>Innkeeper or alewife</b></td><td>Reading People (Wis)</td><td>Cleaver, cellar keys, a barrel of strong beer</td></tr>\n<tr><td><b>Carpenter</b></td><td>Fortifications (Int)</td><td>Hand-axe, tools, a ladder</td></tr>\n<tr><td><b>Pedlar or merchant</b></td><td>Haggling (Cha)</td><td>Knife, pistol, a cart of odd goods</td></tr>\n<tr><td><b>Clerk or schoolmaster</b></td><td>Letters and Law (Int)</td><td>Ink, the town ledger, spectacles</td></tr>\n<tr><td><b>Shepherd or herder</b></td><td>Animal Handling (Wis)</td><td>Sling, staff, two dogs</td></tr>\n<tr><td><b>Boatman</b></td><td>Rivers and Boats (Dex)</td><td>Boat hook, a flat-bottomed boat</td></tr>\n<tr><td><b>Gravedigger</b></td><td>Strong Stomach (Con)</td><td>Spade, lantern</td></tr>\n</table>\n",
+    "format": 1
+   }
+  },
+  {
+   "_id": "t2YyBBG7bNXEUZrQ",
+   "name": "Page (2)",
+   "type": "text",
+   "sort": 1400,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.t2YyBBG7bNXEUZrQ",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "\n<h3>Outsiders</h3>\n<table>\n<tr><th>Profession</th><th>Free specialty</th><th>Gear</th></tr>\n<tr><td><b>Sellsword</b></td><td>Polearms (Str) or Firearms (Dex)</td><td>Pike or musket, buff coat (armour 2), a company tattoo</td></tr>\n<tr><td><b>Hedge-witch or wise-woman</b></td><td>Hiding in Plain Sight (Dex)</td><td>Knife, charms, herbs. You must take cunning-craft in step 5</td></tr>\n<tr><td><b>Disgraced knight</b></td><td>Mounted Fighting (Str)</td><td>Sword, breastplate (armour 3), a lame horse, a broken oath. Standing 2</td></tr>\n<tr><td><b>Duellist</b></td><td>Fencing (Dex)</td><td>Rapier, pistol, fine clothes going threadbare</td></tr>\n<tr><td><b>Wandering friar</b></td><td>Sermons (Cha)</td><td>Quarterstaff, begging bowl, forbidden questions</td></tr>\n<tr><td><b>Monster hunter</b></td><td>Beast Lore (Wis)</td><td>Crossbow, silver-edged knife, Hornkin horns</td></tr>\n<tr><td><b>Travelling surgeon</b></td><td>Surgery (Wis)</td><td>Saw, bonesetter's kit, laudanum</td></tr>\n<tr><td><b>Ostrel deserter</b></td><td>Gunnery (Int)</td><td>Wheellock pistol, Ostrel coat worn inside out. Standing 2</td></tr>\n<tr><td><b>Ostrel rider</b></td><td>Firearms (Dex) or Lasso (Dex)</td><td>Ostrel six-gun, 12 cartridges, lasso, riding horse, wide hat and oilcloth coat (armour 1). Standing 2</td></tr>\n<tr><td><b>Travelling tinker</b></td><td>Locks and Clockwork (Int)</td><td>Tools, a cart of curiosities, a fortune-telling deck</td></tr>\n</table>\n<p class=\"tip\">A Standing number in the gear column replaces the usual 10 or 4.</p>\n",
+    "format": 1
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!journal!FkQq9cW33SB2ZHlI",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

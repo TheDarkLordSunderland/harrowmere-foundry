@@ -1,0 +1,27 @@
+{
+ "_id": "nX1zhWeB0uGAVeE3",
+ "name": "Twice-touched",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Both tells",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>20.</b> Roll twice and keep both gifts. You start with 1 Mark already, and so 1 Suspicion</p><p><i>Tell: Both tells</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 190,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!nX1zhWeB0uGAVeE3",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

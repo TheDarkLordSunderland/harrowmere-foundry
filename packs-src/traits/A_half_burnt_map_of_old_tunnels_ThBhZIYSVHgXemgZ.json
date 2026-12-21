@@ -1,0 +1,24 @@
+{
+ "_id": "ThBhZIYSVHgXemgZ",
+ "name": "A half-burnt map of old tunnels",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "heirloom",
+  "cost": "",
+  "description": "<p><b>18.</b> It shows some of what lies under Harrowmere.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 170,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!ThBhZIYSVHgXemgZ",
+ "folder": "vrHDjXjPLq5RcdRu"
+}

@@ -1,0 +1,68 @@
+<div class="hm-sheet hm-item-sheet">
+  <header class="hm-head">
+    <img class="hm-portrait small" src="{{item.img}}" alt="" data-action="hmEditImage" title="Change image">
+    <div class="hm-head-main">
+      <input class="hm-name" type="text" name="name" value="{{item.name}}">
+      <span class="hm-type">{{typeLabel}}</span>
+    </div>
+  </header>
+  <section class="hm-body">
+    {{#if (hmEq item.type "weapon")}}
+    <div class="hm-grid3">
+      <label class="hm-block">Damage <input type="text" name="system.damage" value="{{system.damage}}" placeholder="W3K"></label>
+      <label class="hm-block">Specialty <input type="text" name="system.skill" value="{{system.skill}}" placeholder="Firearms"></label>
+      <label class="hm-block">Or ability <select name="system.ability">{{selectOptions abilityOpts selected=system.ability}}</select></label>
+      <label class="hm-block">Powder <select name="system.powder">{{selectOptions powderOpts selected=system.powder}}</select></label>
+      <label class="hm-block">Reload <input type="text" name="system.reload" value="{{system.reload}}"></label>
+      <label class="hm-block">Price <input type="text" name="system.price" value="{{system.price}}"></label>
+      <label class="hm-check"><input type="checkbox" name="system.ap" {{checked system.ap}}> Armour-piercing</label>
+      <label class="hm-block">Attack (enemies only) <input type="number" name="system.attack" value="{{system.attack}}"></label>
+    </div>
+    <p class="hm-hint">Damage code: first step, Boost, last step. W3K deals Wounded, +1 step per full 3 of margin, up to Killed. A villager rolls the best specialty whose name starts with the Specialty text, or else the ability.</p>
+    {{/if}}
+    {{#if (hmEq item.type "armour")}}
+    <div class="hm-grid3">
+      <label class="hm-block">Armour <input type="number" name="system.rating" value="{{system.rating}}"></label>
+      <label class="hm-block">Protection <input type="number" name="system.protection" value="{{system.protection}}"></label>
+      <label class="hm-block">Price <input type="text" name="system.price" value="{{system.price}}"></label>
+      <label class="hm-check"><input type="checkbox" name="system.equipped" {{checked system.equipped}}> Wearing it</label>
+    </div>
+    {{/if}}
+    {{#if (hmEq item.type "specialty")}}
+    <div class="hm-grid3">
+      <label class="hm-block">Ability <select name="system.ability">{{selectOptions abilityOpts selected=system.ability}}</select></label>
+      <label class="hm-block">Kind <select name="system.kind">{{selectOptions specKinds selected=system.kind}}</select></label>
+      {{#if (hmEq system.kind "flat")}}<label class="hm-block">Rating <input type="number" name="system.flat" value="{{system.flat}}"></label>{{/if}}
+    </div>
+    {{#if system.rating}}<p class="hm-hint">Rating now: <b>{{system.rating}}</b></p>{{/if}}
+    {{/if}}
+    {{#if (hmEq item.type "gift")}}
+    <div class="hm-grid3">
+      <label class="hm-block">Kind <select name="system.kind">{{selectOptions giftKinds selected=system.kind}}</select></label>
+      <label class="hm-block">Roll on <select name="system.roll">{{selectOptions giftRolls selected=system.roll}}</select></label>
+      <label class="hm-block">Power drain <input type="number" name="system.drain" value="{{system.drain}}"></label>
+      <label class="hm-check"><input type="checkbox" name="system.tiers" {{checked system.tiers}}> Gently, strongly or all-in (1/3/5)</label>
+    </div>
+    <label class="hm-block">Tell <input type="text" name="system.tell" value="{{system.tell}}"></label>
+    {{/if}}
+    {{#if (hmEq item.type "gear")}}
+    <div class="hm-grid3">
+      <label class="hm-block">Quantity <input type="number" name="system.quantity" value="{{system.quantity}}"></label>
+      <label class="hm-block">Price <input type="text" name="system.price" value="{{system.price}}"></label>
+    </div>
+    {{/if}}
+    {{#if (hmEq item.type "trait")}}
+    <div class="hm-grid3">
+      <label class="hm-block">Kind <select name="system.kind">{{selectOptions traitKinds selected=system.kind}}</select></label>
+      <label class="hm-block">Cost or need <input type="text" name="system.cost" value="{{system.cost}}"></label>
+    </div>
+    {{/if}}
+
+    <h3 class="hm-h">Description {{#if editable}}<a class="hm-add" data-action="toggleNotes" title="Edit the text"><i class="fa-solid fa-pen"></i></a>{{/if}}</h3>
+    {{#if editNotes}}
+    <textarea name="system.description" rows="10">{{system.description}}</textarea>
+    {{else}}
+    <div class="hm-notes">{{{descriptionHTML}}}</div>
+    {{/if}}
+  </section>
+</div>

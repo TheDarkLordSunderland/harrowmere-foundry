@@ -1,0 +1,27 @@
+{
+ "_id": "qMU19wqzuM9YAaMu",
+ "name": "Flesh-Craft",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "oldblood",
+  "tell": "Your skin stays soft as dough for an hour",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>12.</b> Knead your own face into someone else&#x27;s, or push a wound shut (heal 1 step). On a foe, it twists flesh (W4M)</p><p><i>Tell: Your skin stays soft as dough for an hour</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 110,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!qMU19wqzuM9YAaMu",
+ "folder": "GXkuNfnu8UvWAE1l"
+}

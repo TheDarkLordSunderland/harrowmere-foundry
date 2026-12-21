@@ -1,0 +1,27 @@
+{
+ "_id": "hl9rFsaspqlXtd5X",
+ "name": "Carrying Voice",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "inborn",
+  "tell": "Your lips don't quite match your words",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>1.</b> Be heard by anyone you choose, up to a mile away. Nobody else hears. Lasts a scene</p><p><i>Tell: Your lips don&#x27;t quite match your words</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!hl9rFsaspqlXtd5X",
+ "folder": "IcRvsg8wSsJiuHsn"
+}

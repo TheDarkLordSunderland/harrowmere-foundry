@@ -1,0 +1,82 @@
+<div class="hm-siege-body {{#if gm}}is-gm{{/if}}">
+  <div class="hm-siege-top">
+    <div class="hm-phase {{#if isNight}}night{{/if}}">
+      {{#if gm}}<a data-action="phase" data-delta="-1" title="Back a phase"><i class="fa-solid fa-chevron-left"></i></a>{{/if}}
+      <span class="hm-phase-label"><i class="fa-solid {{#if isNight}}fa-moon{{else}}fa-sun{{/if}}"></i> {{phaseLabel}}</span>
+      {{#if gm}}<a data-action="phase" data-delta="1" title="Forward a phase"><i class="fa-solid fa-chevron-right"></i></a>{{/if}}
+    </div>
+    <a class="hm-fire {{#if s.fire}}lit{{/if}}" {{#if gm}}data-action="fire"{{/if}} title="The tower fire">
+      <i class="fa-solid fa-fire"></i> Tower fire {{#if s.fire}}lit{{else}}out{{/if}}</a>
+    {{#if gm}}
+    <div class="hm-dread" title="Your Dread pool. It resets to one per player at the start of each phase.">
+      Dread <a data-action="track" data-key="dread" data-delta="-1">−</a><b>{{s.dread}}</b><a data-action="track" data-key="dread" data-delta="1">+</a>
+      <label>Players <input type="number" data-hm-field="players" value="{{s.players}}" min="1"></label>
+    </div>
+    <button type="button" class="hm-schemes-btn" data-action="schemes"><i class="fa-solid fa-dice"></i> Schemes step</button>
+    {{/if}}
+  </div>
+
+  <div class="hm-tracks">
+    {{#each tracks}}
+    <div class="hm-track" title="{{hint}}">
+      <span class="hm-track-label">{{label}}</span>
+      {{#if ../gm}}<a data-action="track" data-key="{{key}}" data-delta="-1">−</a>{{/if}}
+      <div class="hm-cells">
+        {{#each cells}}{{#if i}}<span class="hm-cell {{#if on}}on{{/if}} {{#if cur}}cur{{/if}}" {{#if ../../gm}}data-action="cell" data-key="{{../key}}" data-i="{{i}}"{{/if}}>{{i}}</span>{{/if}}{{/each}}
+      </div>
+      {{#if ../gm}}<a data-action="track" data-key="{{key}}" data-delta="1">+</a>{{/if}}
+      <b class="hm-track-num">{{value}}</b>
+    </div>
+    {{/each}}
+  </div>
+
+  <h3 class="hm-h">The town {{#if gm}}<small>click to cycle intact, damaged, wrecked · shift-click to remove</small> <a class="hm-add" data-action="placeAdd" title="Add a place"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+  <div class="hm-places">
+    {{#each places}}
+    <div class="hm-place st{{state}}">
+      {{#if ../gm}}<input type="text" data-hm-field="places.{{i}}.name" value="{{name}}">{{else}}<span>{{name}}</span>{{/if}}
+      <a {{#if ../gm}}data-action="place" data-i="{{i}}"{{/if}} class="hm-place-state">{{label}}</a>
+    </div>
+    {{/each}}
+  </div>
+
+  <h3 class="hm-h">Schemes in play {{#if gm}}<a class="hm-add" data-action="clockAdd" title="Add a clock"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+  <div class="hm-clocks">
+    {{#each active}}{{> "systems/harrowmere/templates/clock.hbs" gm=../gm}}{{else}}<p class="hm-hint">No clocks in play.</p>{{/each}}
+  </div>
+  {{#if gm}}
+  <h3 class="hm-h">Benched <small>only you can see these; bring one in when the story calls for it</small></h3>
+  <div class="hm-clocks benched">
+    {{#each benched}}{{> "systems/harrowmere/templates/clock.hbs" gm=../gm}}{{/each}}
+  </div>
+  {{/if}}
+
+  <h3 class="hm-h">The Ballad of Harrowmere {{#if gm}}<a class="hm-add" data-action="balladAdd" title="Add a line"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+  <p class="hm-hint">At dawn after each night, the table picks the best deed and writes one line of the song. That villager gets one reroll before the next dawn.</p>
+  <ol class="hm-ballad">
+    {{#each ballad}}
+    <li>
+      {{#if ../gm}}
+      <input class="n" type="text" data-hm-field="ballad.{{i}}.night" value="{{night}}" placeholder="Night">
+      <input class="v" type="text" data-hm-field="ballad.{{i}}.villager" value="{{villager}}" placeholder="Villager">
+      <input class="l" type="text" data-hm-field="ballad.{{i}}.line" value="{{line}}" placeholder="Line of the song">
+      <label title="Reroll used"><input type="checkbox" data-hm-field="ballad.{{i}}.used" {{checked used}}> reroll used</label>
+      <a data-action="balladDelete" data-i="{{i}}" title="Remove"><i class="fa-solid fa-trash"></i></a>
+      {{else}}
+      <span class="n">{{night}}</span> <b>{{villager}}</b> <i>{{line}}</i> {{#if used}}<small>(reroll used)</small>{{/if}}
+      {{/if}}
+    </li>
+    {{else}}<li class="hm-empty">No verses yet.</li>{{/each}}
+  </ol>
+
+  <h3 class="hm-h">Chronicle</h3>
+  {{#if gm}}<textarea data-hm-field="chronicle" rows="5">{{s.chronicle}}</textarea>{{else}}<div class="hm-notes">{{{chronicleHTML}}}</div>{{/if}}
+
+  {{#if gm}}
+  <footer class="hm-siege-foot">
+    <button type="button" data-action="setupWorld"><i class="fa-solid fa-map"></i> Set up the world (journals and map)</button>
+    <button type="button" data-action="reset" data-which="campaign">Load where we left off</button>
+    <button type="button" data-action="reset" data-which="fresh">New siege</button>
+  </footer>
+  {{/if}}
+</div>

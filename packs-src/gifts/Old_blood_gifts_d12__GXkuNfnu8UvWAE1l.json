@@ -1,0 +1,17 @@
+{
+ "_id": "GXkuNfnu8UvWAE1l",
+ "name": "Old blood gifts (d12)",
+ "type": "Item",
+ "folder": null,
+ "sorting": "m",
+ "sort": 200,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!GXkuNfnu8UvWAE1l",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

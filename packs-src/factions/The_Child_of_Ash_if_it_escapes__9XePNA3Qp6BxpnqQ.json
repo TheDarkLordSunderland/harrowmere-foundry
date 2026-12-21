@@ -1,0 +1,66 @@
+{
+ "_id": "9XePNA3Qp6BxpnqQ",
+ "name": "The Child of Ash (if it escapes)",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Child at Brandt's Farm",
+  "attack": 16,
+  "damage": "M2K",
+  "ap": false,
+  "armour": 0,
+  "protection": 4,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": true,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Claws M2K, wail (all roll Wisdom or Snafued)</p><p>Returns on a later night at the head of the Hornkin, who worship it. Adds 2 segments to the Hornkin clock when it's seen. Still calls Liesl “mother”</p><p><b>Secret:</b> If the clock fills with no intervention, the house goes up in black flame. Garrow (or Rook) arrives with the watch and gives the order: “Nothing leaves that house. Shoot or cut down anything that runs.” Shapes stagger out of the smoke, some small, some screaming, and nobody can tell which is Pim. <b>Obey:</b> the thing dies with the family; Courage +1, Standing +2 with the watch, and every villager who fired gains a Ballad line no one wants to sing. <b>Refuse:</b> roll Wisdom to tell child from monster for each shape; spare the right one and the family lives, miss and the Child of Ash escapes. Defying the order: Standing -3 with Garrow, +1 Suspicion. Liesl, if she lives, is touched now: 1 Mark, and a page in Rook's ledger.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "CQwSw5C5rsZdOdf9",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "The Child of Ash (if it escapes)",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!9XePNA3Qp6BxpnqQ"
+}

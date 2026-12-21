@@ -1,0 +1,24 @@
+{
+ "_id": "DJErYnPwpMCYaUan",
+ "name": "Caltrops",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "6p",
+  "description": "<p>A bag. Anything charging through takes W5M</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 90,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!DJErYnPwpMCYaUan",
+ "folder": "9321i6PbJ41Tg0xE"
+}

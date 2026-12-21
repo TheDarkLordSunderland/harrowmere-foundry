@@ -1,0 +1,17 @@
+{
+ "_id": "D3OGCMBC2bHKdePI",
+ "name": "The Ninefold Brotherhood",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 4000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!D3OGCMBC2bHKdePI",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

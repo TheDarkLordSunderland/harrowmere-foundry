@@ -1,0 +1,27 @@
+{
+ "_id": "JCcDMfTnioP9Ccg0",
+ "name": "Liber Ferrum 3: The Waking",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "wis",
+  "description": "<p><b>Power.</b> Voice of the Sleeper: once per session, ask the sleeping king a question. He answers in a dream, truly but strangely.</p><p><b>Rite.</b> Raise the Iron Warden (Great): the old iron figure under the church fights for one scene. Attack 14, D2K, armour 5. Afterwards, +3 Suspicion for everyone present.</p><p><i>Led on Intelligence or Wisdom. The iron book of the old rite, hidden for centuries.</i></p><p><b>Price:</b> +1 Suspicion at each step, because the Iron Rite is heresy. Lantern priests know its words when they hear them.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 103,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!JCcDMfTnioP9Ccg0",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

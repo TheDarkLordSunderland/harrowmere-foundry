@@ -1,0 +1,24 @@
+{
+ "_id": "jFNgT0A2pAzr0sRO",
+ "name": "Laudanum",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "1s",
+  "description": "<p>Ignore Wounded and Maimed penalties for a scene, then Snafued for the next one</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 20,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!jFNgT0A2pAzr0sRO",
+ "folder": "9321i6PbJ41Tg0xE"
+}

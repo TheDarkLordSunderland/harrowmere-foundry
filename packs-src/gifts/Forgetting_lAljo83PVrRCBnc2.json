@@ -1,0 +1,27 @@
+{
+ "_id": "lAljo83PVrRCBnc2",
+ "name": "Forgetting",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Wipe the last minute from one mind</p><p><b>Strongly</b> (drain 3): Rewrite an hour of one memory</p><p><b>All-in</b> (drain 5): A whole street forgets one thing, such as your face or what they saw</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 210,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!lAljo83PVrRCBnc2",
+ "folder": "qzldfHKMB3MSD34r"
+}

@@ -1,0 +1,27 @@
+{
+ "_id": "oJTmf3cZACohkrwD",
+ "name": "Fog-Call",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "cunning",
+  "tell": "",
+  "drain": 1,
+  "tiers": true,
+  "roll": "power",
+  "description": "<p><b>Gently</b> (drain 1): Fog fills a street: -2 to see or shoot through it</p><p><b>Strongly</b> (drain 3): A quarter of the town: -4</p><p><b>All-in</b> (drain 5): The whole town, all night</p><p>18-20: backlash.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!oJTmf3cZACohkrwD",
+ "folder": "qzldfHKMB3MSD34r"
+}

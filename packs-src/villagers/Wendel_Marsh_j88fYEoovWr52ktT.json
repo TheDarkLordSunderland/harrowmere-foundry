@@ -1,0 +1,319 @@
+{
+ "_id": "j88fYEoovWr52ktT",
+ "name": "Wendel Marsh",
+ "type": "villager",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "origin": "Outsider",
+  "profession": "Sellsword",
+  "abilities": {
+   "str": {
+    "value": 10
+   },
+   "dex": {
+    "value": 8
+   },
+   "con": {
+    "value": 7
+   },
+   "int": {
+    "value": 5
+   },
+   "wis": {
+    "value": 4
+   },
+   "cha": {
+    "value": 6
+   }
+  },
+  "power": {
+   "value": 8,
+   "max": 8
+  },
+  "standing": 4,
+  "suspicion": 1,
+  "marks": 0,
+  "grit": 15,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "armourBase": 0,
+  "protectionBase": 0,
+  "rank": "",
+  "nights": 0,
+  "deeds": 0,
+  "path": "",
+  "devotion": 0,
+  "silver": "",
+  "boon": "Born Leader",
+  "burden": "Wanted",
+  "quirk": "Calls everyone \"recruit\", including the priest",
+  "hope": "To die in your bed, or at least in a story worth telling.",
+  "kin": "Your daughter Liss, abandoned as a baby, follows the king's army as a sutler.",
+  "secret": "You deserted the king's army at Greywater. Marshal von Krell was your captain, and she hangs deserters. You also fought two seasons for Ostrel under Captain Lothar Brask.",
+  "scars": "",
+  "gear": "Flask of plum brandy, a company tattoo you keep covered.",
+  "biography": ""
+ },
+ "items": [
+  {
+   "_id": "H9Kz28mFKt01tjoE",
+   "name": "Polearms",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "str",
+    "kind": "common",
+    "flat": 14,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!j88fYEoovWr52ktT.H9Kz28mFKt01tjoE"
+  },
+  {
+   "_id": "1rTB9VbIVGyBZgA5",
+   "name": "Firearms",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "dex",
+    "kind": "common",
+    "flat": 12,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 1,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!j88fYEoovWr52ktT.1rTB9VbIVGyBZgA5"
+  },
+  {
+   "_id": "wwzG0f9bxukJrZeQ",
+   "name": "Drill and Orders",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "cha",
+    "kind": "common",
+    "flat": 10,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 2,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!j88fYEoovWr52ktT.wwzG0f9bxukJrZeQ"
+  },
+  {
+   "_id": "jto3lV9dktWTDIeW",
+   "name": "Battle of Greywater",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "int",
+    "kind": "narrow",
+    "flat": 11,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 3,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!j88fYEoovWr52ktT.jto3lV9dktWTDIeW"
+  },
+  {
+   "_id": "ez6PZwL5DbpsO6zq",
+   "name": "Running",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "str",
+    "kind": "weakness",
+    "flat": 1,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 4,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!j88fYEoovWr52ktT.ez6PZwL5DbpsO6zq"
+  },
+  {
+   "_id": "6uMPDwucUl3DQumi",
+   "name": "Halberd",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W3K",
+    "skill": "Polearms",
+    "ability": "str",
+    "ap": false,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": "<p>+2 against charges</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 5,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!j88fYEoovWr52ktT.6uMPDwucUl3DQumi"
+  },
+  {
+   "_id": "u4mIQPTOyjw7lyqt",
+   "name": "Matchlock musket",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "M3K",
+    "skill": "Firearms",
+    "ability": "dex",
+    "ap": true,
+    "powder": "matchlock",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": "<p>AP; 2 rounds to reload</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 6,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!j88fYEoovWr52ktT.u4mIQPTOyjw7lyqt"
+  },
+  {
+   "_id": "SaYAnBxUeFOxMA2V",
+   "name": "Buff coat",
+   "type": "armour",
+   "img": "icons/svg/shield.svg",
+   "system": {
+    "rating": 2,
+    "protection": 0,
+    "equipped": true,
+    "price": "",
+    "description": "<p>Buff coat, Impact 2</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 7,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!j88fYEoovWr52ktT.SaYAnBxUeFOxMA2V"
+  },
+  {
+   "_id": "VXZyvjaHjaNuLo6g",
+   "name": "The Half-Second",
+   "type": "gift",
+   "img": "icons/svg/aura.svg",
+   "system": {
+    "kind": "inborn",
+    "tell": "",
+    "drain": 1,
+    "tiers": false,
+    "roll": "power",
+    "description": "<p>The Half-Second: once per scene, act first and warn one ally (+3).</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 8,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!j88fYEoovWr52ktT.VXZyvjaHjaNuLo6g"
+  }
+ ],
+ "effects": [],
+ "folder": null,
+ "sort": 30,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Wendel Marsh",
+  "actorLink": true,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!j88fYEoovWr52ktT"
+}

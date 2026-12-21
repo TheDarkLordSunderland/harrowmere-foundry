@@ -1,0 +1,24 @@
+{
+ "_id": "zV0XbkNJv4lrjYs1",
+ "name": "Cart horse",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "12s",
+  "description": "<p>Attack 6, kick W4M. Pulls a cart or a plough; panics at gunfire on 15+</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!zV0XbkNJv4lrjYs1",
+ "folder": "OMXaHRhlpO3woYoI"
+}

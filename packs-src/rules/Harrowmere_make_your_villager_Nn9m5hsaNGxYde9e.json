@@ -1,0 +1,66 @@
+{
+ "_id": "Nn9m5hsaNGxYde9e",
+ "name": "Harrowmere: make your villager",
+ "pages": [
+  {
+   "_id": "33Wt1bokbNqIJvkL",
+   "name": "Page",
+   "type": "text",
+   "sort": 100,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!Nn9m5hsaNGxYde9e.33Wt1bokbNqIJvkL",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "\n<h2>Boons (pick one)</h2>\n<table>\n<tr><th>Boon</th><th>What it does</th></tr>\n<tr><td><b>Tough as Old Boots</b></td><td>Once per session, ignore one step of damage</td></tr>\n<tr><td><b>Well Liked</b></td><td>+3 Standing</td></tr>\n<tr><td><b>Friends in Every Tavern</b></td><td>Once per scene, find someone who owes you a favour</td></tr>\n<tr><td><b>Steady Hands</b></td><td>No accidents when you load or reload, whatever you roll</td></tr>\n<tr><td><b>Lucky Charm</b></td><td>Once per session, re-roll any one die</td></tr>\n<tr><td><b>Born Leader</b></td><td>Bands you command fight at +2</td></tr>\n<tr><td><b>Blessed</b></td><td>Holy medals and relics in your hands protect at 3 instead of 2</td></tr>\n<tr><td><b>Hard to Kill</b></td><td>When you're Down, you last until the end of the next scene, not this one</td></tr>\n<tr><td><b>Fleet-Footed</b></td><td>You always win races and chases, unless the GM spends Dread</td></tr>\n</table>\n",
+    "format": 1
+   }
+  },
+  {
+   "_id": "Fl31UKWqcjhAkTSb",
+   "name": "Page (2)",
+   "type": "text",
+   "sort": 200,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!Nn9m5hsaNGxYde9e.Fl31UKWqcjhAkTSb",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "\n<h2>Burdens (pick one)</h2>\n<p>Play your burden well and earn +3 Grit at the start of each session.</p>\n<table>\n<tr><th>Burden</th><th>What it means</th></tr>\n<tr><td><b>Coward at Heart</b></td><td>Roll Wisdom to stand your ground the first time in each fight</td></tr>\n<tr><td><b>Debt</b></td><td>Someone in town owns your house, your tools or your silence</td></tr>\n<tr><td><b>Drink</b></td><td>You'll take any drink you're offered</td></tr>\n<tr><td><b>Grudge</b></td><td>You hate one other character's family (agree which with them)</td></tr>\n<tr><td><b>Old Wound</b></td><td>-2 on one kind of physical action</td></tr>\n<tr><td><b>Wanted</b></td><td>The army has a warrant for you: -3 Standing</td></tr>\n<tr><td><b>Devout to a Fault</b></td><td>You won't lie to a priest or a witchfinder</td></tr>\n<tr><td><b>Hothead</b></td><td>Insults must be answered</td></tr>\n</table>\n",
+    "format": 1
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!journal!Nn9m5hsaNGxYde9e",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

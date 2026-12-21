@@ -1,0 +1,21 @@
+{
+ "_id": "BZ0zFL3iNlfCcGuN",
+ "name": "Siege board",
+ "type": "script",
+ "command": "game.harrowmere.openSiegeBoard();",
+ "img": "icons/svg/castle.svg",
+ "scope": "global",
+ "folder": null,
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "author": null,
+ "_key": "!macros!BZ0zFL3iNlfCcGuN",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

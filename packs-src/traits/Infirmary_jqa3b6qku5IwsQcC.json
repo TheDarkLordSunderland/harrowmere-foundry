@@ -1,0 +1,24 @@
+{
+ "_id": "jqa3b6qku5IwsQcC",
+ "name": "Infirmary",
+ "type": "trait",
+ "img": "icons/svg/upgrade.svg",
+ "system": {
+  "kind": "work",
+  "cost": "1 Stores",
+  "description": "<p>In the church: everyone treated there heals two steps a phase, not one.</p><p><b>Roll:</b> Wisdom (healing). <b>Cost:</b> 1 Stores. One band for a day phase.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!jqa3b6qku5IwsQcC",
+ "folder": "dN8MhuQI5DrVXtC3"
+}

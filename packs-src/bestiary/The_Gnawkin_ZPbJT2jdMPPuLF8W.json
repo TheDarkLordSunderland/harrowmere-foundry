@@ -1,0 +1,17 @@
+{
+ "_id": "ZPbJT2jdMPPuLF8W",
+ "name": "The Gnawkin",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 3000,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!ZPbJT2jdMPPuLF8W",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

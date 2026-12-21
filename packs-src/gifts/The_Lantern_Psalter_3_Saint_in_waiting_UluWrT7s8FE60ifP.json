@@ -1,0 +1,27 @@
+{
+ "_id": "UluWrT7s8FE60ifP",
+ "name": "The Lantern Psalter 3: Saint-in-waiting",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "path",
+  "tell": "",
+  "drain": 0,
+  "tiers": false,
+  "roll": "wis",
+  "description": "<p><b>Power.</b> The Undying Flame: once per session, everyone in sight shakes off Frightened and resists the mind at +4.</p><p><b>Rite.</b> The Dawn Vigil (Great): the whole town is holy ground for one night, and Courage +2. The undying will not come that night.</p><p><i>Led on Wisdom. The Church&#x27;s own book, kept by the priest.</i></p><p><b>Price:</b> to take step 1, confess everything to a priest, gift and all (the priest writes it down). Lie to a priest or use witchery, and your path powers go dark until you confess again. The witchfinder approves: -1 Suspicion at each step while your vows hold.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 3,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!UluWrT7s8FE60ifP",
+ "folder": "BqYB8mTaWhxeMbRF"
+}

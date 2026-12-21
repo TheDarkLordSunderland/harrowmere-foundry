@@ -1,0 +1,24 @@
+{
+ "_id": "3MV6C8TeavUts20a",
+ "name": "Warhorse",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "80s",
+  "description": "<p>Attack 10, trample W3K. Doesn&#x27;t panic; a mounted charge adds +1 damage step</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!3MV6C8TeavUts20a",
+ "folder": "OMXaHRhlpO3woYoI"
+}

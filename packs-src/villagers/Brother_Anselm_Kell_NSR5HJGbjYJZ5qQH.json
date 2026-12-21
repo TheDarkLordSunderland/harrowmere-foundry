@@ -1,0 +1,266 @@
+{
+ "_id": "NSR5HJGbjYJZ5qQH",
+ "name": "Brother Anselm Kell",
+ "type": "villager",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "origin": "Local",
+  "profession": "Priest",
+  "abilities": {
+   "str": {
+    "value": 4
+   },
+   "dex": {
+    "value": 5
+   },
+   "con": {
+    "value": 5
+   },
+   "int": {
+    "value": 10
+   },
+   "wis": {
+    "value": 8
+   },
+   "cha": {
+    "value": 8
+   }
+  },
+  "power": {
+   "value": 12,
+   "max": 12
+  },
+  "standing": 12,
+  "suspicion": 0,
+  "marks": 0,
+  "grit": 15,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "armourBase": 0,
+  "protectionBase": 0,
+  "rank": "",
+  "nights": 0,
+  "deeds": 0,
+  "path": "",
+  "devotion": 0,
+  "silver": "",
+  "boon": "Blessed",
+  "burden": "Devout to a Fault",
+  "quirk": "Quotes scripture he doesn't understand, with total confidence",
+  "hope": "To be made a true priest of the Lantern by the bishop who travels with the army.",
+  "kin": "Sister Maud (washerwoman), uncle Tobiah (sexton).",
+  "secret": "The iron relic under the altar hums at night, and last week it spoke to you in a language you almost understood.",
+  "scars": "",
+  "gear": "Lantern missal with a forbidden page of the Liber Ferrum hidden inside, lantern, bell-tower key.",
+  "biography": ""
+ },
+ "items": [
+  {
+   "_id": "fU6Or06gJvM4TqY4",
+   "name": "Sermons",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "cha",
+    "kind": "common",
+    "flat": 12,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!NSR5HJGbjYJZ5qQH.fU6Or06gJvM4TqY4"
+  },
+  {
+   "_id": "hfAEN4wZmAWI9R95",
+   "name": "Scripture",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "int",
+    "kind": "common",
+    "flat": 14,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 1,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!NSR5HJGbjYJZ5qQH.hfAEN4wZmAWI9R95"
+  },
+  {
+   "_id": "Z3IzsFKqAhqCoX3u",
+   "name": "The church and its crypt",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "int",
+    "kind": "narrow",
+    "flat": 16,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 2,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!NSR5HJGbjYJZ5qQH.Z3IzsFKqAhqCoX3u"
+  },
+  {
+   "_id": "kZU9iPBcx9PuJzpw",
+   "name": "Lying",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "cha",
+    "kind": "weakness",
+    "flat": 1,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 3,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!NSR5HJGbjYJZ5qQH.kZU9iPBcx9PuJzpw"
+  },
+  {
+   "_id": "DQsmzK74SUjdPNp9",
+   "name": "Cudgel",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W4M",
+    "skill": "Brawling",
+    "ability": "str",
+    "ap": false,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": "<p>Stuns on margin 3+</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 4,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!NSR5HJGbjYJZ5qQH.DQsmzK74SUjdPNp9"
+  },
+  {
+   "_id": "7rbv21ejX6tA3SCR",
+   "name": "Wool and leather",
+   "type": "armour",
+   "img": "icons/svg/shield.svg",
+   "system": {
+    "rating": 1,
+    "protection": 0,
+    "equipped": true,
+    "price": "",
+    "description": "<p>Wool and leather, Impact 1</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 5,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!NSR5HJGbjYJZ5qQH.7rbv21ejX6tA3SCR"
+  },
+  {
+   "_id": "eERlFNRO7GkI0XpP",
+   "name": "The Carrying Voice",
+   "type": "gift",
+   "img": "icons/svg/aura.svg",
+   "system": {
+    "kind": "inborn",
+    "tell": "",
+    "drain": 1,
+    "tiers": false,
+    "roll": "power",
+    "description": "<p>The Carrying Voice: be heard by anyone you choose up to a mile away, and no one else hears it.</p>"
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 6,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!NSR5HJGbjYJZ5qQH.eERlFNRO7GkI0XpP"
+  }
+ ],
+ "effects": [],
+ "folder": null,
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Brother Anselm Kell",
+  "actorLink": true,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!NSR5HJGbjYJZ5qQH"
+}

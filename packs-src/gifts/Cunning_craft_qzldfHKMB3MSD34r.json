@@ -1,0 +1,17 @@
+{
+ "_id": "qzldfHKMB3MSD34r",
+ "name": "Cunning-craft",
+ "type": "Item",
+ "folder": null,
+ "sorting": "m",
+ "sort": 300,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!qzldfHKMB3MSD34r",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

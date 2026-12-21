@@ -1,0 +1,66 @@
+{
+ "_id": "zzIvBRiqxLb48ay8",
+ "name": "The Silver Tongue",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The Ninefold Brotherhood",
+  "attack": 10,
+  "damage": "W4M",
+  "ap": false,
+  "armour": 0,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": true,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 14,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Dagger W4M</p><p>Power 14. A second leader nobody suspects: pick a friendly named recruit. Glamour and Forgetting</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "2698Ee50ul9WwDAT",
+ "sort": 10,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "The Silver Tongue",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!zzIvBRiqxLb48ay8"
+}

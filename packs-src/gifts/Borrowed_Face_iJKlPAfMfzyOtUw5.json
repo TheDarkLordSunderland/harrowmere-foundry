@@ -1,0 +1,27 @@
+{
+ "_id": "iJKlPAfMfzyOtUw5",
+ "name": "Borrowed Face",
+ "type": "gift",
+ "img": "icons/svg/aura.svg",
+ "system": {
+  "kind": "stranger",
+  "tell": "Your own face still shows in water and mirrors",
+  "drain": 1,
+  "tiers": false,
+  "roll": "power",
+  "description": "<p><b>14.</b> Take the face and voice of someone you&#x27;ve touched, for a scene. Not their memories</p><p><i>Tell: Your own face still shows in water and mirrors</i></p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 130,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!iJKlPAfMfzyOtUw5",
+ "folder": "TmlebOsXKodYMCZ3"
+}

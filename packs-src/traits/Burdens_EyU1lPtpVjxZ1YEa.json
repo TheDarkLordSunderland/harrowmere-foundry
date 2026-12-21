@@ -1,0 +1,17 @@
+{
+ "_id": "EyU1lPtpVjxZ1YEa",
+ "name": "Burdens",
+ "type": "Item",
+ "folder": null,
+ "sorting": "m",
+ "sort": 100,
+ "color": null,
+ "flags": {},
+ "description": "",
+ "_key": "!folders!EyU1lPtpVjxZ1YEa",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

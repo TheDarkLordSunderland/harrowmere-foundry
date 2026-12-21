@@ -1,0 +1,24 @@
+{
+ "_id": "QaNMjbZFpdUFCfzS",
+ "name": "Ox and cart",
+ "type": "gear",
+ "img": "icons/svg/item-bag.svg",
+ "system": {
+  "quantity": 1,
+  "price": "15s",
+  "description": "<p>Attack 5, gore W4K. Slow and strong; a barricade in a pinch</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!QaNMjbZFpdUFCfzS",
+ "folder": "OMXaHRhlpO3woYoI"
+}

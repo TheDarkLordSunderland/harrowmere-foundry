@@ -1,0 +1,30 @@
+{
+ "_id": "RRVoynggSYSu1zWt",
+ "name": "Rapier",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3K",
+  "skill": "Fencing",
+  "ability": "dex",
+  "ap": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "5s",
+  "description": "<p>Specialty: Fencing.</p><p>+2 against a single opponent in a duel</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!RRVoynggSYSu1zWt",
+ "folder": "2aWBVVqfKgEXF0bi"
+}

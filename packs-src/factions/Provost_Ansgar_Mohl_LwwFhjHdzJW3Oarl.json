@@ -1,0 +1,66 @@
+{
+ "_id": "LwwFhjHdzJW3Oarl",
+ "name": "Provost Ansgar Mohl",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The King's Relief Army",
+  "attack": 13,
+  "damage": "W3K",
+  "ap": true,
+  "armour": 2,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": true,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Pistol W3K</p><p>Hangs cowards, looters and deserters. Has a list of names from the levy. One of the players' kin is on it</p><p><b>Secret:</b> The Marshal carries a sealed letter from the king for Hesper Vane. She doesn't know what it says, only that it mentions the church at Harrowmere.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "gkDUcAY0Wa0UjwRu",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Provost Ansgar Mohl",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!LwwFhjHdzJW3Oarl"
+}

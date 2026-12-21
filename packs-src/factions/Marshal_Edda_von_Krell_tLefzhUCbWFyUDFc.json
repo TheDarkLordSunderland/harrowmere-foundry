@@ -1,0 +1,66 @@
+{
+ "_id": "tLefzhUCbWFyUDFc",
+ "name": "Marshal Edda von Krell",
+ "type": "npc",
+ "img": "icons/svg/mystery-man.svg",
+ "system": {
+  "faction": "The King's Relief Army",
+  "attack": 14,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 4,
+  "protection": 0,
+  "breaksAt": 4,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 12,
+   "wis": 0,
+   "cha": 17,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p>Attack 14, Charisma 17, Intelligence 12. Sword W3K, brace of pistols. Armour 4.</p><p>Fair, tired, merciless to deserters. Recognises Wendel at once.</p><p><i>Marshal Edda von Krell&#x27;s column.</i> <b>Wants:</b> The valley held and the king&#x27;s honour kept.</p><p><b>Clock: The relief clock</b> (6). Fills: Fills one segment per phase. At dawn on day four, the army arrives. Hinder: Only Ostrel&#x27;s scheme can slow it. Warning the Marshal keeps it on time.</p><p><b>Tricks</b></p><ul><li>The army&#x27;s arrival ends the siege, and begins the ledger.</li><li>A town that held earns the Marshal&#x27;s favour: +2 Standing for every survivor.</li></ul><p><b>Running them:</b> The cavalry, and the reckoning. Play their arrival big: drums, pikes on Crow Hill, a man with a ledger.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "Vqk4CQH3SysZfCFs",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Marshal Edda von Krell",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "icons/svg/mystery-man.svg"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!tLefzhUCbWFyUDFc"
+}
