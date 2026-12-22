@@ -2,7 +2,7 @@
  "_id": "D1UxdDvC3MUlms4d",
  "name": "Skritch Nine-Tails, tunnel-master",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/skritch-nine-tails-tunnel-master.webp",
  "system": {
   "faction": "The Gnawkin",
   "attack": 11,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/skritch-nine-tails-tunnel-master.webp"
   }
  },
  "_stats": {

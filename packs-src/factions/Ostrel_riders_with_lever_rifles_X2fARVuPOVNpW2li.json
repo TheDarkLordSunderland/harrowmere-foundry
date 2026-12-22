@@ -2,7 +2,7 @@
  "_id": "X2fARVuPOVNpW2li",
  "name": "Ostrel riders with lever rifles",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/ostrel-riders-with-lever-rifles.webp",
  "system": {
   "faction": "The Margravate of Ostrel",
   "attack": 13,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/ostrel-riders-with-lever-rifles.webp"
   }
  },
  "_stats": {

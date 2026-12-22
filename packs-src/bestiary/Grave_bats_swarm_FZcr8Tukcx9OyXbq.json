@@ -2,7 +2,7 @@
  "_id": "FZcr8Tukcx9OyXbq",
  "name": "Grave-bats, swarm",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/grave-bats-swarm.webp",
  "system": {
   "faction": "The Countess and the dead",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/grave-bats-swarm.webp"
   }
  },
  "_stats": {

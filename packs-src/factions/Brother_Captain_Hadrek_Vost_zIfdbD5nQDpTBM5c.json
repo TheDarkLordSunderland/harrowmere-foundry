@@ -2,7 +2,7 @@
  "_id": "zIfdbD5nQDpTBM5c",
  "name": "Brother-Captain Hadrek Vost",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/brother-captain-hadrek-vost.webp",
  "system": {
   "faction": "The Sleepers in Iron",
   "attack": 20,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/brother-captain-hadrek-vost.webp"
   }
  },
  "_stats": {

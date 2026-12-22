@@ -2,7 +2,7 @@
  "_id": "fPHdMF0VTfBWT4KW",
  "name": "Cultist",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/cultist.webp",
  "system": {
   "faction": "The Ninefold Brotherhood",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/cultist.webp"
   }
  },
  "_stats": {

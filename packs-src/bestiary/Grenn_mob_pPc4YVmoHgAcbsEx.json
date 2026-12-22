@@ -2,7 +2,7 @@
  "_id": "pPc4YVmoHgAcbsEx",
  "name": "Grenn mob",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/grenn-mob.webp",
  "system": {
   "faction": "The Grenn",
   "attack": 10,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/grenn-mob.webp"
   }
  },
  "_stats": {

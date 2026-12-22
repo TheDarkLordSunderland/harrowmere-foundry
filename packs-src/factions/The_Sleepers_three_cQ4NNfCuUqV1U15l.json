@@ -2,7 +2,7 @@
  "_id": "cQ4NNfCuUqV1U15l",
  "name": "The Sleepers, three",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-sleepers-three.webp",
  "system": {
   "faction": "The Sleepers in Iron",
   "attack": 18,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-sleepers-three.webp"
   }
  },
  "_stats": {

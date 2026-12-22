@@ -337,6 +337,30 @@
     "content": "\n<h3>Outsiders</h3>\n<table>\n<tr><th>Profession</th><th>Free specialty</th><th>Gear</th></tr>\n<tr><td><b>Sellsword</b></td><td>Polearms (Str) or Firearms (Dex)</td><td>Pike or musket, buff coat (armour 2), a company tattoo</td></tr>\n<tr><td><b>Hedge-witch or wise-woman</b></td><td>Hiding in Plain Sight (Dex)</td><td>Knife, charms, herbs. You must take cunning-craft in step 5</td></tr>\n<tr><td><b>Disgraced knight</b></td><td>Mounted Fighting (Str)</td><td>Sword, breastplate (armour 3), a lame horse, a broken oath. Standing 2</td></tr>\n<tr><td><b>Duellist</b></td><td>Fencing (Dex)</td><td>Rapier, pistol, fine clothes going threadbare</td></tr>\n<tr><td><b>Wandering friar</b></td><td>Sermons (Cha)</td><td>Quarterstaff, begging bowl, forbidden questions</td></tr>\n<tr><td><b>Monster hunter</b></td><td>Beast Lore (Wis)</td><td>Crossbow, silver-edged knife, Hornkin horns</td></tr>\n<tr><td><b>Travelling surgeon</b></td><td>Surgery (Wis)</td><td>Saw, bonesetter's kit, laudanum</td></tr>\n<tr><td><b>Ostrel deserter</b></td><td>Gunnery (Int)</td><td>Wheellock pistol, Ostrel coat worn inside out. Standing 2</td></tr>\n<tr><td><b>Ostrel rider</b></td><td>Firearms (Dex) or Lasso (Dex)</td><td>Ostrel six-gun, 12 cartridges, lasso, riding horse, wide hat and oilcloth coat (armour 1). Standing 2</td></tr>\n<tr><td><b>Travelling tinker</b></td><td>Locks and Clockwork (Int)</td><td>Tools, a cart of curiosities, a fortune-telling deck</td></tr>\n</table>\n<p class=\"tip\">A Standing number in the gear column replaces the usual 10 or 4.</p>\n",
     "format": 1
    }
+  },
+  {
+   "_id": "esTStVthvO6S42Gj",
+   "name": "Credits",
+   "type": "text",
+   "sort": 99999,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "text": {
+    "content": "<p>Token icons are from <a href=\"https://game-icons.net\">game-icons.net</a>, licensed under <a href=\"https://creativecommons.org/licenses/by/3.0/\">Creative Commons Attribution 3.0</a>. They were recoloured and set into round token frames for Harrowmere.</p><ul><li><b>Carl Olsen</b>: brutal-helm, crossbow, flame</li><li><b>Caro Asercion</b>: boar, cloaked-figure-on-horseback, warlord-helmet</li><li><b>Cathelineau</b>: swordwoman, witch-face</li><li><b>DarkZaitzev</b>: hooded-assassin, hooded-figure, running-ninja</li><li><b>Delapouite</b>: archer, baby-face, bandit, barbarian, black-knight-helm, charging-bull, cowboy-holster, drakkar-dragon, drill, executioner-hood, family-house, farmer, fencer, floating-ghost, floating-tentacles, goblin-head, guards, hand-saw, herbs-bundle, knight-banner, ladder, metal-golem-head, monk-face, mouse, ogre, orc-head, pikeman, pilgrim-hat, pirate-cannon, pirate-captain, pitchfork, rat, robin-hood-hat, sergeant, shambling-zombie, sheep, siege-tower, spiked-dragon-head, sun-priest, vampire-cape, vampire-dracula</li><li><b>Heavenly Dog</b>: catapult</li><li><b>John Colburn</b>: pistol-gun</li><li><b>Lorc</b>: anvil-impact, bat-wing, beast-eye, beer-stein, boar-tusks, bowman, broken-shield, bull, cannon, cloak-dagger, crown-of-thorns, direwolf, domino-mask, double-face-mask, evil-bat, fishing-net, gears, halberd, harpy, heavy-helm, hood, horned-helm, hound, imp, imprisoned, mining, minotaur, molotov, ninja-mask, poison-gas, puppet, ram, robot-golem, scalpel, shark-jaws, spiked-tentacle, swap-bag, tentacle-strike, tentacles-skull, thrown-spear, tombstone, totem-head, visored-helm, wheat, wolf-head</li><li><b>Lucasms</b>: cloak</li><li><b>Sbed</b>: death-skull, rifle</li><li><b>Skoll</b>: burning-skull, cultist, gas-mask, goat, mounted-knight, musket, skeleton, winchester-rifle</li><li><b>Zajkonur</b>: skull-with-syringe</li></ul>",
+    "format": 1
+   },
+   "_key": "!journal.pages!FkQq9cW33SB2ZHlI.esTStVthvO6S42Gj",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   }
   }
  ],
  "folder": null,

@@ -2,7 +2,7 @@
  "_id": "gkcFwYsn4kYJ1mee",
  "name": "Refugee crowd",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/refugee-crowd.webp",
  "system": {
   "faction": "Your own people",
   "attack": 0,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/refugee-crowd.webp"
   }
  },
  "_stats": {

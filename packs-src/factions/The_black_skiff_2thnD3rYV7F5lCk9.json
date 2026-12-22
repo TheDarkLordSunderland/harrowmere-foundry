@@ -2,7 +2,7 @@
  "_id": "2thnD3rYV7F5lCk9",
  "name": "The black skiff",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-black-skiff.webp",
  "system": {
   "faction": "The Thorn Court",
   "attack": 0,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-black-skiff.webp"
   }
  },
  "_stats": {

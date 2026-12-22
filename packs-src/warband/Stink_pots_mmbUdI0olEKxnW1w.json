@@ -2,7 +2,7 @@
  "_id": "mmbUdI0olEKxnW1w",
  "name": "Stink-pots",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/stink-pots.webp",
  "system": {
   "faction": "The Grenn",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/stink-pots.webp"
   }
  },
  "_stats": {

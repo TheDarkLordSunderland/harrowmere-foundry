@@ -2,7 +2,7 @@
  "_id": "Q7hSuq3ZRai8Uu6F",
  "name": "Bat-kin",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/bat-kin.webp",
  "system": {
   "faction": "Countess Ysolde Varn",
   "attack": 15,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/bat-kin.webp"
   }
  },
  "_stats": {

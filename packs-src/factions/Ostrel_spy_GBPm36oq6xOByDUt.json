@@ -2,7 +2,7 @@
  "_id": "GBPm36oq6xOByDUt",
  "name": "Ostrel spy",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/ostrel-spy.webp",
  "system": {
   "faction": "The Margravate of Ostrel",
   "attack": 8,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/ostrel-spy.webp"
   }
  },
  "_stats": {

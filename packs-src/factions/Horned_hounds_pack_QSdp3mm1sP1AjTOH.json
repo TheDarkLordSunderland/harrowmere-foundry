@@ -2,7 +2,7 @@
  "_id": "QSdp3mm1sP1AjTOH",
  "name": "Horned hounds, pack",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/horned-hounds-pack.webp",
  "system": {
   "faction": "The Hornkin",
   "attack": 11,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/horned-hounds-pack.webp"
   }
  },
  "_stats": {

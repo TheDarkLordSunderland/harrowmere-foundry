@@ -2,7 +2,7 @@
  "_id": "RrKpKeeJKLRtB2vF",
  "name": "Wood-bull",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/wood-bull.webp",
  "system": {
   "faction": "The Hornkin",
   "attack": 15,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/wood-bull.webp"
   }
  },
  "_stats": {

@@ -1,4 +1,5 @@
 import { HM } from "./config.mjs";
+import { professionArt } from "./art.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -215,6 +216,11 @@ export async function quickStart(actor) {
     upd["system.quirk"] = q;
     log.lines.push(`Quirk: <b>${esc(q)}</b>`);
   }
+
+  // A token picture for the profession, unless they already chose one.
+  if (!actor.img || /mystery-man|prof-a-new-villager/.test(actor.img)) upd.img = professionArt(prof.name);
+  const ttex = actor.prototypeToken.texture.src;
+  if (!ttex || /mystery-man|prof-a-new-villager/.test(ttex)) upd["prototypeToken.texture.src"] = professionArt(prof.name);
 
   if (res.clear && actor.items.size) await actor.deleteEmbeddedDocuments("Item", actor.items.map(i => i.id));
   await actor.update(upd);

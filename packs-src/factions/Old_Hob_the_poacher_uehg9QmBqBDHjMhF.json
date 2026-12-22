@@ -2,7 +2,7 @@
  "_id": "uehg9QmBqBDHjMhF",
  "name": "Old Hob the poacher",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/old-hob-the-poacher.webp",
  "system": {
   "faction": "The Freeholders' League",
   "attack": 14,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/old-hob-the-poacher.webp"
   }
  },
  "_stats": {

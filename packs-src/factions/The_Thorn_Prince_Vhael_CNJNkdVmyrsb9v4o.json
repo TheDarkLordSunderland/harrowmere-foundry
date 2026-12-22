@@ -2,7 +2,7 @@
  "_id": "CNJNkdVmyrsb9v4o",
  "name": "The Thorn Prince Vhael",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-thorn-prince-vhael.webp",
  "system": {
   "faction": "The Thorn Court",
   "attack": 19,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-thorn-prince-vhael.webp"
   }
  },
  "_stats": {

@@ -2,7 +2,7 @@
  "_id": "Q2isvAbqZDBq0rN6",
  "name": "Ostrel pike and shot, band of 8",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/ostrel-pike-and-shot-band-of-8.webp",
  "system": {
   "faction": "The Margravate of Ostrel",
   "attack": 12,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/ostrel-pike-and-shot-band-of-8.webp"
   }
  },
  "_stats": {

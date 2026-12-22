@@ -2,7 +2,7 @@
  "_id": "ryCGq4xhXegChtWY",
  "name": "Ladder gang",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/ladder-gang.webp",
  "system": {
   "faction": "The Grenn",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/ladder-gang.webp"
   }
  },
  "_stats": {

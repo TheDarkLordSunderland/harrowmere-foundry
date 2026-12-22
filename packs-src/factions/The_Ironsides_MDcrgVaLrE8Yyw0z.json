@@ -2,7 +2,7 @@
  "_id": "MDcrgVaLrE8Yyw0z",
  "name": "The Ironsides",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-ironsides.webp",
  "system": {
   "faction": "The King's Relief Army",
   "attack": 15,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-ironsides.webp"
   }
  },
  "_stats": {

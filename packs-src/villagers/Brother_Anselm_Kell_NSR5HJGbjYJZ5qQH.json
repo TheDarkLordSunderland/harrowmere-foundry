@@ -2,7 +2,7 @@
  "_id": "NSR5HJGbjYJZ5qQH",
  "name": "Brother Anselm Kell",
  "type": "villager",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/brother-anselm-kell.webp",
  "system": {
   "origin": "Local",
   "profession": "Priest",
@@ -254,7 +254,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/brother-anselm-kell.webp"
   }
  },
  "_stats": {

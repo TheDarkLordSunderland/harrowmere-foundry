@@ -2,7 +2,7 @@
  "_id": "xB01GE4nZ4Iq9LtZ",
  "name": "The Grey Whisperer",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-grey-whisperer.webp",
  "system": {
   "faction": "The Gnawkin",
   "attack": 12,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-grey-whisperer.webp"
   }
  },
  "_stats": {

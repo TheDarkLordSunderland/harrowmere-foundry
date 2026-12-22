@@ -1,4 +1,5 @@
 import { HM } from "./config.mjs";
+import { NEW_VILLAGER_ART } from "./art.mjs";
 
 export class HarrowmereActor extends Actor {
   /** Default token settings for new actors. */
@@ -9,6 +10,10 @@ export class HarrowmereActor extends Actor {
       bar1: { attribute: "wounds" },
       displayName: CONST.TOKEN_DISPLAY_MODES.HOVER
     };
+    if (this.type === "villager" && (!data.img || /mystery-man/.test(data.img))) {
+      this.updateSource({ img: NEW_VILLAGER_ART });
+      proto.texture = { src: NEW_VILLAGER_ART };
+    }
     if (this.type === "villager") Object.assign(proto, { actorLink: true, disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY, sight: { enabled: true } });
     else proto.disposition = CONST.TOKEN_DISPOSITIONS.HOSTILE;
     this.updateSource({ prototypeToken: foundry.utils.mergeObject(proto, data.prototypeToken ?? {}, { inplace: false }) });

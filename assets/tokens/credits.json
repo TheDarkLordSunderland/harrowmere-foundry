@@ -1,0 +1,810 @@
+[
+ {
+  "icon": "anvil-impact",
+  "author": "lorc",
+  "used_for": [
+   "Greta Hollin",
+   "prof: Smith"
+  ]
+ },
+ {
+  "icon": "archer",
+  "author": "delapouite",
+  "used_for": [
+   "Mags Thorley, rebel captain"
+  ]
+ },
+ {
+  "icon": "baby-face",
+  "author": "delapouite",
+  "used_for": [
+   "Liesl Brandt, 17"
+  ]
+ },
+ {
+  "icon": "bandit",
+  "author": "delapouite",
+  "used_for": [
+   "Brotherhood bandits, mob"
+  ]
+ },
+ {
+  "icon": "barbarian",
+  "author": "delapouite",
+  "used_for": [
+   "Rebel band",
+   "Rebel band of 8"
+  ]
+ },
+ {
+  "icon": "bat-wing",
+  "author": "lorc",
+  "used_for": [
+   "Bat-kin"
+  ]
+ },
+ {
+  "icon": "beast-eye",
+  "author": "lorc",
+  "used_for": [
+   "The Brandt-child, newborn"
+  ]
+ },
+ {
+  "icon": "beer-stein",
+  "author": "lorc",
+  "used_for": [
+   "prof: Innkeeper or alewife"
+  ]
+ },
+ {
+  "icon": "black-knight-helm",
+  "author": "delapouite",
+  "used_for": [
+   "The Pale Cavalier"
+  ]
+ },
+ {
+  "icon": "boar",
+  "author": "caro-asercion",
+  "used_for": [
+   "Boar-riders, mob",
+   "Boar-riders"
+  ]
+ },
+ {
+  "icon": "boar-tusks",
+  "author": "lorc",
+  "used_for": [
+   "Bonebreaker, Gutrakk's war-boar",
+   "Bonebreaker, the war-boar"
+  ]
+ },
+ {
+  "icon": "bowman",
+  "author": "lorc",
+  "used_for": [
+   "Tam Fennick",
+   "prof: Poacher or hunter"
+  ]
+ },
+ {
+  "icon": "broken-shield",
+  "author": "lorc",
+  "used_for": [
+   "prof: Disgraced knight"
+  ]
+ },
+ {
+  "icon": "brutal-helm",
+  "author": "carl-olsen",
+  "used_for": [
+   "Grenn nob",
+   "Nob"
+  ]
+ },
+ {
+  "icon": "bull",
+  "author": "lorc",
+  "used_for": [
+   "Bray-bull"
+  ]
+ },
+ {
+  "icon": "burning-skull",
+  "author": "skoll",
+  "used_for": [
+   "The Child of Ash (if it escapes)"
+  ]
+ },
+ {
+  "icon": "cannon",
+  "author": "lorc",
+  "used_for": [
+   "Boom-crew and the Big Boomer",
+   "The Big Boomer",
+   "Siege battery"
+  ]
+ },
+ {
+  "icon": "catapult",
+  "author": "heavenly-dog",
+  "used_for": [
+   "Rock-flinger"
+  ]
+ },
+ {
+  "icon": "charging-bull",
+  "author": "delapouite",
+  "used_for": [
+   "Wood-bull"
+  ]
+ },
+ {
+  "icon": "cloak",
+  "author": "lucasms",
+  "used_for": [
+   "Ostrel spy"
+  ]
+ },
+ {
+  "icon": "cloak-dagger",
+  "author": "lorc",
+  "used_for": [
+   "Witch-Captain Sebald Rook"
+  ]
+ },
+ {
+  "icon": "cloaked-figure-on-horseback",
+  "author": "caro-asercion",
+  "used_for": [
+   "Ostrel dragoons, four"
+  ]
+ },
+ {
+  "icon": "cowboy-holster",
+  "author": "delapouite",
+  "used_for": [
+   "Sabine Kael, Brask's lieutenant",
+   "prof: Ostrel rider"
+  ]
+ },
+ {
+  "icon": "crossbow",
+  "author": "carl-olsen",
+  "used_for": [
+   "Witchfinder's men, four",
+   "Witchfinder's men, band of 4",
+   "prof: Monster hunter"
+  ]
+ },
+ {
+  "icon": "crown-of-thorns",
+  "author": "lorc",
+  "used_for": [
+   "The Thorn Prince Vhael"
+  ]
+ },
+ {
+  "icon": "cultist",
+  "author": "skoll",
+  "used_for": [
+   "Ninefold cultist",
+   "Cultist"
+  ]
+ },
+ {
+  "icon": "death-skull",
+  "author": "sbed",
+  "used_for": [
+   "The Unmaker"
+  ]
+ },
+ {
+  "icon": "direwolf",
+  "author": "lorc",
+  "used_for": [
+   "Horned hounds, pack"
+  ]
+ },
+ {
+  "icon": "domino-mask",
+  "author": "lorc",
+  "used_for": [
+   "The true father"
+  ]
+ },
+ {
+  "icon": "double-face-mask",
+  "author": "lorc",
+  "used_for": [
+   "The Silver Tongue"
+  ]
+ },
+ {
+  "icon": "drakkar-dragon",
+  "author": "delapouite",
+  "used_for": [
+   "The black skiff"
+  ]
+ },
+ {
+  "icon": "drill",
+  "author": "delapouite",
+  "used_for": [
+   "The Grinder"
+  ]
+ },
+ {
+  "icon": "evil-bat",
+  "author": "lorc",
+  "used_for": [
+   "Grave-bats, swarm"
+  ]
+ },
+ {
+  "icon": "executioner-hood",
+  "author": "delapouite",
+  "used_for": [
+   "Provost Ansgar Mohl"
+  ]
+ },
+ {
+  "icon": "family-house",
+  "author": "delapouite",
+  "used_for": [
+   "Refugee crowd"
+  ]
+ },
+ {
+  "icon": "farmer",
+  "author": "delapouite",
+  "used_for": [
+   "Villager",
+   "prof: A new villager"
+  ]
+ },
+ {
+  "icon": "fencer",
+  "author": "delapouite",
+  "used_for": [
+   "Lady Ottilie von Harrow",
+   "prof: Noble's child",
+   "prof: Duellist"
+  ]
+ },
+ {
+  "icon": "fishing-net",
+  "author": "lorc",
+  "used_for": [
+   "Thorn hunter, pair"
+  ]
+ },
+ {
+  "icon": "flame",
+  "author": "carl-olsen",
+  "used_for": [
+   "The black flames"
+  ]
+ },
+ {
+  "icon": "floating-ghost",
+  "author": "delapouite",
+  "used_for": [
+   "The Weeping Bride"
+  ]
+ },
+ {
+  "icon": "floating-tentacles",
+  "author": "delapouite",
+  "used_for": [
+   "The Hungry Host, swarm"
+  ]
+ },
+ {
+  "icon": "gas-mask",
+  "author": "skoll",
+  "used_for": [
+   "Gas-throwers"
+  ]
+ },
+ {
+  "icon": "gears",
+  "author": "lorc",
+  "used_for": [
+   "prof: Travelling tinker"
+  ]
+ },
+ {
+  "icon": "goat",
+  "author": "skoll",
+  "used_for": [
+   "Hornkin mob"
+  ]
+ },
+ {
+  "icon": "goblin-head",
+  "author": "delapouite",
+  "used_for": [
+   "Snivs, mob"
+  ]
+ },
+ {
+  "icon": "guards",
+  "author": "delapouite",
+  "used_for": [
+   "Townsfolk band, veteran"
+  ]
+ },
+ {
+  "icon": "halberd",
+  "author": "lorc",
+  "used_for": [
+   "Townsfolk band, drilled",
+   "Captain Bastian Garrow"
+  ]
+ },
+ {
+  "icon": "hand-saw",
+  "author": "delapouite",
+  "used_for": [
+   "prof: Carpenter"
+  ]
+ },
+ {
+  "icon": "harpy",
+  "author": "lorc",
+  "used_for": [
+   "Carrion-hags, flock"
+  ]
+ },
+ {
+  "icon": "heavy-helm",
+  "author": "lorc",
+  "used_for": [
+   "Brother-Captain Hadrek Vost"
+  ]
+ },
+ {
+  "icon": "herbs-bundle",
+  "author": "delapouite",
+  "used_for": [
+   "prof: Herbwife or barber"
+  ]
+ },
+ {
+  "icon": "hood",
+  "author": "lorc",
+  "used_for": [
+   "The Silent Sisters"
+  ]
+ },
+ {
+  "icon": "hooded-assassin",
+  "author": "darkzaitzev",
+  "used_for": [
+   "Brother Adalbert, Mouth of the Nine"
+  ]
+ },
+ {
+  "icon": "hooded-figure",
+  "author": "darkzaitzev",
+  "used_for": [
+   "The Grey Whisperer"
+  ]
+ },
+ {
+  "icon": "horned-helm",
+  "author": "lorc",
+  "used_for": [
+   "Ironjaw nobs",
+   "Ironjaw nob (up to 2)"
+  ]
+ },
+ {
+  "icon": "hound",
+  "author": "lorc",
+  "used_for": [
+   "Biter pack"
+  ]
+ },
+ {
+  "icon": "imp",
+  "author": "lorc",
+  "used_for": [
+   "Lesser thing"
+  ]
+ },
+ {
+  "icon": "imprisoned",
+  "author": "lorc",
+  "used_for": [
+   "The leashed witch, Greet"
+  ]
+ },
+ {
+  "icon": "knight-banner",
+  "author": "delapouite",
+  "used_for": [
+   "The Ironsides"
+  ]
+ },
+ {
+  "icon": "ladder",
+  "author": "delapouite",
+  "used_for": [
+   "Ladder gang"
+  ]
+ },
+ {
+  "icon": "metal-golem-head",
+  "author": "delapouite",
+  "used_for": [
+   "The Sleepers, three"
+  ]
+ },
+ {
+  "icon": "mining",
+  "author": "lorc",
+  "used_for": [
+   "Diggers"
+  ]
+ },
+ {
+  "icon": "minotaur",
+  "author": "lorc",
+  "used_for": [
+   "Bloodhorn champion",
+   "Bloodhorn"
+  ]
+ },
+ {
+  "icon": "molotov",
+  "author": "lorc",
+  "used_for": [
+   "Snivs, sneak party",
+   "Snivs sneak party"
+  ]
+ },
+ {
+  "icon": "monk-face",
+  "author": "delapouite",
+  "used_for": [
+   "Brother Anselm Kell",
+   "prof: Priest or acolyte"
+  ]
+ },
+ {
+  "icon": "mounted-knight",
+  "author": "skoll",
+  "used_for": [
+   "Cuirassiers, troop of 4"
+  ]
+ },
+ {
+  "icon": "mouse",
+  "author": "delapouite",
+  "used_for": [
+   "Skritch Nine-Tails, tunnel-master"
+  ]
+ },
+ {
+  "icon": "musket",
+  "author": "skoll",
+  "used_for": [
+   "Militia, town watch",
+   "Grenn gun-mob",
+   "Gun-mob",
+   "prof: Sellsword"
+  ]
+ },
+ {
+  "icon": "ninja-mask",
+  "author": "lorc",
+  "used_for": [
+   "Thorn raider"
+  ]
+ },
+ {
+  "icon": "ogre",
+  "author": "delapouite",
+  "used_for": [
+   "Brute-rats, pair"
+  ]
+ },
+ {
+  "icon": "orc-head",
+  "author": "delapouite",
+  "used_for": [
+   "Grenn mob"
+  ]
+ },
+ {
+  "icon": "pikeman",
+  "author": "delapouite",
+  "used_for": [
+   "Wendel Marsh",
+   "Royal pike and shot, band of 8",
+   "Ostrel pike and shot, band",
+   "Ostrel pike and shot, band of 8",
+   "prof: Old soldier"
+  ]
+ },
+ {
+  "icon": "pilgrim-hat",
+  "author": "delapouite",
+  "used_for": [
+   "prof: Wandering friar"
+  ]
+ },
+ {
+  "icon": "pirate-cannon",
+  "author": "delapouite",
+  "used_for": [
+   "The Margrave's Daughter"
+  ]
+ },
+ {
+  "icon": "pirate-captain",
+  "author": "delapouite",
+  "used_for": [
+   "Captain Lothar Brask"
+  ]
+ },
+ {
+  "icon": "pistol-gun",
+  "author": "john-colburn",
+  "used_for": [
+   "prof: Ostrel deserter"
+  ]
+ },
+ {
+  "icon": "pitchfork",
+  "author": "delapouite",
+  "used_for": [
+   "Townsfolk band, raw",
+   "The peasant host"
+  ]
+ },
+ {
+  "icon": "poison-gas",
+  "author": "lorc",
+  "used_for": [
+   "Stink-pots"
+  ]
+ },
+ {
+  "icon": "puppet",
+  "author": "lorc",
+  "used_for": [
+   "Charmed thrall"
+  ]
+ },
+ {
+  "icon": "ram",
+  "author": "lorc",
+  "used_for": [
+   "Ram crew",
+   "The Bray-Seer Ulmoth"
+  ]
+ },
+ {
+  "icon": "rat",
+  "author": "delapouite",
+  "used_for": [
+   "Gnawkin swarm"
+  ]
+ },
+ {
+  "icon": "rifle",
+  "author": "sbed",
+  "used_for": [
+   "Glass-gunners, pair"
+  ]
+ },
+ {
+  "icon": "robin-hood-hat",
+  "author": "delapouite",
+  "used_for": [
+   "Old Hob the poacher"
+  ]
+ },
+ {
+  "icon": "robot-golem",
+  "author": "lorc",
+  "used_for": [
+   "Iron servitor"
+  ]
+ },
+ {
+  "icon": "running-ninja",
+  "author": "darkzaitzev",
+  "used_for": [
+   "Blade-dancers, three"
+  ]
+ },
+ {
+  "icon": "scalpel",
+  "author": "lorc",
+  "used_for": [
+   "prof: Travelling surgeon"
+  ]
+ },
+ {
+  "icon": "sergeant",
+  "author": "delapouite",
+  "used_for": [
+   "Watch sergeant"
+  ]
+ },
+ {
+  "icon": "shambling-zombie",
+  "author": "delapouite",
+  "used_for": [
+   "Risen dead, mob"
+  ]
+ },
+ {
+  "icon": "shark-jaws",
+  "author": "lorc",
+  "used_for": [
+   "The Gorge-Beast"
+  ]
+ },
+ {
+  "icon": "sheep",
+  "author": "delapouite",
+  "used_for": [
+   "prof: Shepherd or herder"
+  ]
+ },
+ {
+  "icon": "siege-tower",
+  "author": "delapouite",
+  "used_for": [
+   "Scrap tower"
+  ]
+ },
+ {
+  "icon": "skeleton",
+  "author": "skoll",
+  "used_for": [
+   "Barrow knights, four"
+  ]
+ },
+ {
+  "icon": "skull-with-syringe",
+  "author": "zajkonur",
+  "used_for": [
+   "Maelis the Flesh-Wright"
+  ]
+ },
+ {
+  "icon": "spiked-dragon-head",
+  "author": "delapouite",
+  "used_for": [
+   "The flesh-wrought hound"
+  ]
+ },
+ {
+  "icon": "spiked-tentacle",
+  "author": "lorc",
+  "used_for": [
+   "A greater thing"
+  ]
+ },
+ {
+  "icon": "sun-priest",
+  "author": "delapouite",
+  "used_for": [
+   "Inquisitor Hesper Vane"
+  ]
+ },
+ {
+  "icon": "swap-bag",
+  "author": "lorc",
+  "used_for": [
+   "prof: Pedlar or merchant"
+  ]
+ },
+ {
+  "icon": "swordwoman",
+  "author": "cathelineau",
+  "used_for": [
+   "Marshal Edda von Krell"
+  ]
+ },
+ {
+  "icon": "tentacle-strike",
+  "author": "lorc",
+  "used_for": [
+   "The Marked"
+  ]
+ },
+ {
+  "icon": "tentacles-skull",
+  "author": "lorc",
+  "used_for": [
+   "The Vessel"
+  ]
+ },
+ {
+  "icon": "thrown-spear",
+  "author": "lorc",
+  "used_for": [
+   "Hornkin skirmishers"
+  ]
+ },
+ {
+  "icon": "tombstone",
+  "author": "lorc",
+  "used_for": [
+   "prof: Gravedigger"
+  ]
+ },
+ {
+  "icon": "totem-head",
+  "author": "lorc",
+  "used_for": [
+   "Hedge-shaman Mogrub",
+   "Mogrub, hedge-shaman"
+  ]
+ },
+ {
+  "icon": "vampire-cape",
+  "author": "delapouite",
+  "used_for": [
+   "Countess Ysolde Varn"
+  ]
+ },
+ {
+  "icon": "vampire-dracula",
+  "author": "delapouite",
+  "used_for": [
+   "Her get"
+  ]
+ },
+ {
+  "icon": "visored-helm",
+  "author": "lorc",
+  "used_for": [
+   "Lantern knights, four"
+  ]
+ },
+ {
+  "icon": "warlord-helmet",
+  "author": "caro-asercion",
+  "used_for": [
+   "Warboss Gutrakk"
+  ]
+ },
+ {
+  "icon": "wheat",
+  "author": "lorc",
+  "used_for": [
+   "prof: Miller or farmer"
+  ]
+ },
+ {
+  "icon": "winchester-rifle",
+  "author": "skoll",
+  "used_for": [
+   "Ostrel riders with lever rifles"
+  ]
+ },
+ {
+  "icon": "witch-face",
+  "author": "cathelineau",
+  "used_for": [
+   "Mira Thistle",
+   "prof: Hedge-witch"
+  ]
+ },
+ {
+  "icon": "wolf-head",
+  "author": "lorc",
+  "used_for": [
+   "Wolves, pack"
+  ]
+ }
+]

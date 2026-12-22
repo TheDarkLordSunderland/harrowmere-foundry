@@ -2,7 +2,7 @@
  "_id": "8n8Z63yVhe7Rpx4g",
  "name": "Royal pike and shot, band of 8",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/royal-pike-and-shot-band-of-8.webp",
  "system": {
   "faction": "The King's Relief Army",
   "attack": 12,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/royal-pike-and-shot-band-of-8.webp"
   }
  },
  "_stats": {

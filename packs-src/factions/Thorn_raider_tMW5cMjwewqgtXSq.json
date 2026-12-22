@@ -2,7 +2,7 @@
  "_id": "tMW5cMjwewqgtXSq",
  "name": "Thorn raider",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/thorn-raider.webp",
  "system": {
   "faction": "The Thorn Court",
   "attack": 17,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/thorn-raider.webp"
   }
  },
  "_stats": {

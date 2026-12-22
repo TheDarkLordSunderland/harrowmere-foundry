@@ -2,7 +2,7 @@
  "_id": "7zxMU2rQNm4T85si",
  "name": "Her get",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/her-get.webp",
  "system": {
   "faction": "The Countess and the dead",
   "attack": 13,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/her-get.webp"
   }
  },
  "_stats": {

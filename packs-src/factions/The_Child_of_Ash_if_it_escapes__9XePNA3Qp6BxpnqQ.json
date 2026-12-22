@@ -2,7 +2,7 @@
  "_id": "9XePNA3Qp6BxpnqQ",
  "name": "The Child of Ash (if it escapes)",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-child-of-ash-if-it-escapes.webp",
  "system": {
   "faction": "The Child at Brandt's Farm",
   "attack": 16,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-child-of-ash-if-it-escapes.webp"
   }
  },
  "_stats": {

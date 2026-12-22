@@ -2,7 +2,7 @@
  "_id": "Dw7OihMUr9YuT5Fb",
  "name": "The Big Boomer",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-big-boomer.webp",
  "system": {
   "faction": "The Grenn",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-big-boomer.webp"
   }
  },
  "_stats": {

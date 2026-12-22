@@ -2,7 +2,7 @@
  "_id": "yTooeVA5KiLZwCrZ",
  "name": "Risen dead, mob",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/risen-dead-mob.webp",
  "system": {
   "faction": "Countess Ysolde Varn",
   "attack": 8,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/risen-dead-mob.webp"
   }
  },
  "_stats": {

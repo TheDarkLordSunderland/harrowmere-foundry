@@ -2,7 +2,7 @@
  "_id": "Md20qyXqbaEgmFZQ",
  "name": "A greater thing",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/a-greater-thing.webp",
  "system": {
   "faction": "The Other Side",
   "attack": 16,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/a-greater-thing.webp"
   }
  },
  "_stats": {

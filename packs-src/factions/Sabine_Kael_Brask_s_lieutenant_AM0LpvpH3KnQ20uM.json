@@ -2,7 +2,7 @@
  "_id": "AM0LpvpH3KnQ20uM",
  "name": "Sabine Kael, Brask's lieutenant",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/sabine-kael-brask-s-lieutenant.webp",
  "system": {
   "faction": "The Margravate of Ostrel",
   "attack": 15,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/sabine-kael-brask-s-lieutenant.webp"
   }
  },
  "_stats": {

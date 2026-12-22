@@ -2,7 +2,7 @@
  "_id": "tLefzhUCbWFyUDFc",
  "name": "Marshal Edda von Krell",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/marshal-edda-von-krell.webp",
  "system": {
   "faction": "The King's Relief Army",
   "attack": 14,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/marshal-edda-von-krell.webp"
   }
  },
  "_stats": {

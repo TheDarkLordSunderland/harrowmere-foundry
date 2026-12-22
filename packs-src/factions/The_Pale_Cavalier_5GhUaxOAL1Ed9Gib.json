@@ -2,7 +2,7 @@
  "_id": "5GhUaxOAL1Ed9Gib",
  "name": "The Pale Cavalier",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-pale-cavalier.webp",
  "system": {
   "faction": "Countess Ysolde Varn",
   "attack": 15,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-pale-cavalier.webp"
   }
  },
  "_stats": {

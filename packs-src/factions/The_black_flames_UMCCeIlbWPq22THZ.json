@@ -2,7 +2,7 @@
  "_id": "UMCCeIlbWPq22THZ",
  "name": "The black flames",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-black-flames.webp",
  "system": {
   "faction": "The Child at Brandt's Farm",
   "attack": 0,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-black-flames.webp"
   }
  },
  "_stats": {

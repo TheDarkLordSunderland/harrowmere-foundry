@@ -2,7 +2,7 @@
  "_id": "0bEfOH7Adfz402Jk",
  "name": "Captain Lothar Brask",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/captain-lothar-brask.webp",
  "system": {
   "faction": "The Margravate of Ostrel",
   "attack": 14,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/captain-lothar-brask.webp"
   }
  },
  "_stats": {

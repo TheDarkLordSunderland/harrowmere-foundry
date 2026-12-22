@@ -2,7 +2,7 @@
  "_id": "4LX2qtUqQPIODLm9",
  "name": "Militia, town watch",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/militia-town-watch.webp",
  "system": {
   "faction": "Your own people",
   "attack": 10,
@@ -113,7 +113,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/militia-town-watch.webp"
   }
  },
  "_stats": {

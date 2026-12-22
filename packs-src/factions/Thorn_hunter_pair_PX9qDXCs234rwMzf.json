@@ -2,7 +2,7 @@
  "_id": "PX9qDXCs234rwMzf",
  "name": "Thorn hunter, pair",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/thorn-hunter-pair.webp",
  "system": {
   "faction": "The Thorn Court",
   "attack": 15,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/thorn-hunter-pair.webp"
   }
  },
  "_stats": {

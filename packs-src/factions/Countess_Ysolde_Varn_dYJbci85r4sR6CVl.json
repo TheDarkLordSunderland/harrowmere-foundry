@@ -2,7 +2,7 @@
  "_id": "dYJbci85r4sR6CVl",
  "name": "Countess Ysolde Varn",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/countess-ysolde-varn.webp",
  "system": {
   "faction": "Countess Ysolde Varn",
   "attack": 16,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/countess-ysolde-varn.webp"
   }
  },
  "_stats": {

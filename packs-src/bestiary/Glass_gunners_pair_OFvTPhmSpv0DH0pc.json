@@ -2,7 +2,7 @@
  "_id": "OFvTPhmSpv0DH0pc",
  "name": "Glass-gunners, pair",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/glass-gunners-pair.webp",
  "system": {
   "faction": "The Gnawkin",
   "attack": 12,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/glass-gunners-pair.webp"
   }
  },
  "_stats": {

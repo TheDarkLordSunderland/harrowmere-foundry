@@ -2,7 +2,7 @@
  "_id": "euq9CTomTuIpsVWK",
  "name": "The Bray-Seer Ulmoth",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-bray-seer-ulmoth.webp",
  "system": {
   "faction": "The Hornkin",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-bray-seer-ulmoth.webp"
   }
  },
  "_stats": {

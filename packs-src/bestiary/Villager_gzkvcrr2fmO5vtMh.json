@@ -2,7 +2,7 @@
  "_id": "gzkvcrr2fmO5vtMh",
  "name": "Villager",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/villager.webp",
  "system": {
   "faction": "Your own people",
   "attack": 8,
@@ -113,7 +113,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/villager.webp"
   }
  },
  "_stats": {

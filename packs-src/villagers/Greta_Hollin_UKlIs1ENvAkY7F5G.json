@@ -2,7 +2,7 @@
  "_id": "UKlIs1ENvAkY7F5G",
  "name": "Greta Hollin",
  "type": "villager",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/greta-hollin.webp",
  "system": {
   "origin": "Local",
   "profession": "Smith",
@@ -283,7 +283,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/greta-hollin.webp"
   }
  },
  "_stats": {

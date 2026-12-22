@@ -2,7 +2,7 @@
  "_id": "wwAmRNcYwvtE1dZL",
  "name": "Rebel band",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/rebel-band.webp",
  "system": {
   "faction": "Men and worse",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/rebel-band.webp"
   }
  },
  "_stats": {

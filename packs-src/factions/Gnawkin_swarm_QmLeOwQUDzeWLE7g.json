@@ -2,7 +2,7 @@
  "_id": "QmLeOwQUDzeWLE7g",
  "name": "Gnawkin swarm",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/gnawkin-swarm.webp",
  "system": {
   "faction": "The Gnawkin",
   "attack": 8,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/gnawkin-swarm.webp"
   }
  },
  "_stats": {

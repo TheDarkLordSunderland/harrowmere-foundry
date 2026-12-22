@@ -2,7 +2,7 @@
  "_id": "mrquRP0xd04ZNLdq",
  "name": "Brute-rats, pair",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/brute-rats-pair.webp",
  "system": {
   "faction": "The Gnawkin",
   "attack": 14,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/brute-rats-pair.webp"
   }
  },
  "_stats": {

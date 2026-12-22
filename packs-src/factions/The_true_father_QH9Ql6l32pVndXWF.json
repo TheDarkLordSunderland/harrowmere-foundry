@@ -2,7 +2,7 @@
  "_id": "QH9Ql6l32pVndXWF",
  "name": "The true father",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-true-father.webp",
  "system": {
   "faction": "The Child at Brandt's Farm",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-true-father.webp"
   }
  },
  "_stats": {

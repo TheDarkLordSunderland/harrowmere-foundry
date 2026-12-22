@@ -2,7 +2,7 @@
  "_id": "6CxU2W6k7nTPU2xP",
  "name": "Boar-riders, mob",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/boar-riders-mob.webp",
  "system": {
   "faction": "The Grenn",
   "attack": 11,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/boar-riders-mob.webp"
   }
  },
  "_stats": {

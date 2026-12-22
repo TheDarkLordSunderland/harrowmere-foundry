@@ -10,6 +10,7 @@ import { rollCheck, applyHit, registerChatListeners, registerSocket } from "./mo
 import { Siege, SiegeBoard, registerSiegeSettings } from "./module/siege.mjs";
 import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss } from "./module/tools.mjs";
 import { registerMoneyWording, updateMoneyWording } from "./module/money.mjs";
+import { registerArtSettings, migrateArtIfNeeded, applyTokenArt } from "./module/art.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
 const MAP = "systems/harrowmere/assets/harrowmere-map.webp";
@@ -41,6 +42,7 @@ Hooks.once("init", () => {
   registerSiegeSettings();
   registerLedgerSettings();
   registerMoneyWording();
+  registerArtSettings();
   registerChatListeners();
   registerLedgerHooks();
   registerHotbar();
@@ -58,7 +60,7 @@ Hooks.once("init", () => {
   });
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
-    spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open() };
+    spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -69,6 +71,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", async () => {
   registerSocket();
+  migrateArtIfNeeded();
   if (game.user.isGM && !game.settings.get(HM.id, "setupDone")) {
     const ok = await foundry.applications.api.DialogV2.confirm({
       window: { title: "Welcome to Harrowmere" },

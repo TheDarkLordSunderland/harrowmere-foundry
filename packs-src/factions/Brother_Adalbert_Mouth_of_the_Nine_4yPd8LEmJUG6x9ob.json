@@ -2,7 +2,7 @@
  "_id": "4yPd8LEmJUG6x9ob",
  "name": "Brother Adalbert, Mouth of the Nine",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/brother-adalbert-mouth-of-the-nine.webp",
  "system": {
   "faction": "The Ninefold Brotherhood",
   "attack": 11,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/brother-adalbert-mouth-of-the-nine.webp"
   }
  },
  "_stats": {

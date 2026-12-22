@@ -2,7 +2,7 @@
  "_id": "q8Twp4hbNs9Wtpof",
  "name": "Blade-dancers, three",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/blade-dancers-three.webp",
  "system": {
   "faction": "The Thorn Court",
   "attack": 18,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/blade-dancers-three.webp"
   }
  },
  "_stats": {

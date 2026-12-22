@@ -2,7 +2,7 @@
  "_id": "flpclCV6rVAiQ2SK",
  "name": "Lesser thing",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/lesser-thing.webp",
  "system": {
   "faction": "Men and worse",
   "attack": 12,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/lesser-thing.webp"
   }
  },
  "_stats": {

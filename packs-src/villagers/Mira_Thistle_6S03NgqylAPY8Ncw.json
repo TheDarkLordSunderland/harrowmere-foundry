@@ -2,7 +2,7 @@
  "_id": "6S03NgqylAPY8Ncw",
  "name": "Mira Thistle",
  "type": "villager",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/mira-thistle.webp",
  "system": {
   "origin": "Outsider, cunning-woman",
   "profession": "Hedge-witch",
@@ -253,7 +253,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/mira-thistle.webp"
   }
  },
  "_stats": {

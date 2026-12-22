@@ -2,7 +2,7 @@
  "_id": "uSOBfOxjua7R5iyi",
  "name": "Bonebreaker, the war-boar",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/bonebreaker-the-war-boar.webp",
  "system": {
   "faction": "The Grenn",
   "attack": 14,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/bonebreaker-the-war-boar.webp"
   }
  },
  "_stats": {

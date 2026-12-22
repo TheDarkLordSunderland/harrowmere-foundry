@@ -2,7 +2,7 @@
  "_id": "YEW9FyKqS2x4ncW7",
  "name": "Barrow knights, four",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/barrow-knights-four.webp",
  "system": {
   "faction": "Countess Ysolde Varn",
   "attack": 13,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/barrow-knights-four.webp"
   }
  },
  "_stats": {

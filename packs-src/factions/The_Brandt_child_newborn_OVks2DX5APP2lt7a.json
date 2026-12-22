@@ -2,7 +2,7 @@
  "_id": "OVks2DX5APP2lt7a",
  "name": "The Brandt-child, newborn",
  "type": "npc",
- "img": "icons/svg/mystery-man.svg",
+ "img": "systems/harrowmere/assets/tokens/the-brandt-child-newborn.webp",
  "system": {
   "faction": "The Child at Brandt's Farm",
   "attack": 12,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "icons/svg/mystery-man.svg"
+   "src": "systems/harrowmere/assets/tokens/the-brandt-child-newborn.webp"
   }
  },
  "_stats": {
