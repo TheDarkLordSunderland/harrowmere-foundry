@@ -1,4 +1,5 @@
 import { HM } from "./config.mjs";
+import { Warband, Muster } from "./warband.mjs";
 import { spawnWave, areaHit, seatWarboss, isWarboss } from "./tools.mjs";
 import { Ledger } from "./ledger.mjs";
 import { startExpedition, changeExpedition, endExpedition, placeTrouble, openMineMap, expeditionContext } from "./expeditions.mjs";
@@ -69,7 +70,7 @@ export const Siege = {
   async warbossOp(op, delta) {
     const s = this.get();
     if (op === "roar") s.roar = Math.max(0, Math.min(6, s.roar + delta));
-    else if (op === "plunder") s.plunder = Math.max(0, s.plunder + delta);
+    else if (op === "plunder") return Warband.apply("budget", { delta });
     else if (op === "bell") {
       const c = s.clocks.find(x => x.name === "Take the Bell");
       if (!c) return;
@@ -153,6 +154,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       areaHit: () => areaHit(),
       ledger: () => Ledger.open(),
       seatWarboss: () => seatWarboss(),
+      muster: () => Muster.open(),
       reset: SiegeBoard.#onReset,
       setupWorld: () => game.harrowmere.setupWorld()
     }
@@ -182,7 +184,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       svg: pie(c, gm)
     }));
     return {
-      gm, s, exp: expeditionContext(s), warboss, canWarband: gm || warboss,
+      gm, s, exp: expeditionContext(s), warboss, canWarband: gm || warboss, plunderLeft: Warband.totals().left, plunderBudget: Warband.get().budget,
       seatName: game.users.get(seatId)?.name ?? "",
       bell: bell ? { ...bell, svg: pie(bell, false) } : null,
       roarCells: Array.from({ length: 6 }, (_, i) => i < s.roar),

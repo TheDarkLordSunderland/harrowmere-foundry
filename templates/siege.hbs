@@ -62,11 +62,12 @@
         <span class="hm-roar-cells">{{#each roarCells}}<span class="{{#if this}}on{{/if}}"></span>{{/each}}</span>
         <a data-action="warboss" data-op="roar" data-delta="1" title="A villager went Down">+</a></div>
       <div class="hm-plunder"><span class="hm-track-label">Plunder</span>
-        <a data-action="warboss" data-op="plunder" data-delta="-1">−</a><b>{{s.plunder}}</b><a data-action="warboss" data-op="plunder" data-delta="1">+</a></div>
+        <b title="Left to spend of {{plunderBudget}} this night">{{plunderLeft}} left of {{plunderBudget}}</b>
+        <button type="button" data-action="muster"><i class="fa-solid fa-skull"></i> Muster</button></div>
       {{#if bell}}<div class="hm-bell">{{{bell.svg}}}<span><b>Take the Bell</b><br>{{bell.filled}}/{{bell.segments}}</span>
         <a data-action="warboss" data-op="bell" data-delta="-1">−</a><a data-action="warboss" data-op="bell" data-delta="1">+</a></div>{{/if}}
     </div>
-    <p class="hm-hint">Gain a Roar each time a villager goes Down. Plunder: 15 on your first Grenn night, 25 in the finale. Your units and Mogrub's contraptions are in the Actors tab, in "Gutrakk's warband".</p>
+    <p class="hm-hint">Gain a Roar each time a villager goes Down. Plunder: 15 on your first Grenn night, 25 in the finale. Open the Muster to buy units, have Mogrub build contraptions, and track who survives. Your units are also in the Actors tab, in "Gutrakk's warband".</p>
   </div>
   {{/if}}
 

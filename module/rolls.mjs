@@ -351,6 +351,10 @@ export function registerSocket() {
       if (game.settings.get(HM.id, "warbossUser") !== data.userId) return;
       return game.harrowmere.siege.warbossOp(data.op, data.delta);
     }
+    if (data.type === "warband") {
+      if (game.settings.get(HM.id, "warbossUser") !== data.userId) return;
+      return game.harrowmere.warband.apply(data.op, data.args ?? {});
+    }
     if (data.type === "applyHit") {
       const actors = [];
       for (const u of data.uuids) { const a = await fromUuid(u); if (a) actors.push(a); }

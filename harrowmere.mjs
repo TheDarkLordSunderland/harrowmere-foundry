@@ -13,6 +13,7 @@ import { registerMoneyWording, updateMoneyWording } from "./module/money.mjs";
 import { registerReloadWording, updateReloadWording } from "./module/reload.mjs";
 import { registerExpeditionSettings, importExpeditionJournals, startExpedition, openMineMap } from "./module/expeditions.mjs";
 import { registerArtSettings, migrateArtIfNeeded, applyTokenArt } from "./module/art.mjs";
+import { Muster, Warband, registerWarbandSettings } from "./module/warband.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
 const MAP = "systems/harrowmere/assets/harrowmere-map.webp";
@@ -43,6 +44,7 @@ Hooks.once("init", () => {
 
   registerSiegeSettings();
   registerLedgerSettings();
+  registerWarbandSettings();
   registerMoneyWording();
   registerReloadWording();
   registerExpeditionSettings();
@@ -65,7 +67,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open() };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -119,6 +121,14 @@ Hooks.on("renderActorDirectory", (app, html) => {
   btn.addEventListener("click", () => SiegeBoard.open());
   const where = root.querySelector(".header-actions") ?? root.querySelector(".directory-header") ?? root;
   where.append(btn);
+  if (Warband.canCommand() && game.settings.get(HM.id, "warbossUser")) {
+    const m = document.createElement("button");
+    m.type = "button";
+    m.className = "hm-open-siege hm-open-muster";
+    m.innerHTML = `<i class="fa-solid fa-skull"></i> Gutrakk's muster`;
+    m.addEventListener("click", () => Muster.open());
+    where.append(m);
+  }
 });
 
 /* -------------------------------------------- */

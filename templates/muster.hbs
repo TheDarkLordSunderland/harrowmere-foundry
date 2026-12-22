@@ -1,0 +1,63 @@
+<div class="hm-muster-body">
+  <header class="hm-muster-head">
+    <input type="text" name="night" value="{{w.night}}" title="Which night this is">
+    <span class="hm-pill"><span>Plunder</span>
+      <a data-action="budget" data-delta="-1">−</a><input type="number" name="budget" value="{{w.budget}}"><a data-action="budget" data-delta="1">+</a></span>
+    <span class="hm-pill"><span>Spent</span> <b>{{spent}}</b></span>
+    <span class="hm-pill {{#if over}}hm-over{{/if}}"><span>Left</span> <b>{{left}}</b></span>
+  </header>
+  <p class="hm-hint">Drag units here from the Actors tab ("Gutrakk's warband") or click one below to buy it. When the fighting's done, set each unit to what happened to it. Units that broke and ran, or survived, come back next night for free. Killed units are gone. Drag a row onto the map to place it. Already played part of a night on paper? Just add what you bought and mark what you lost: the plunder adds itself up.</p>
+
+  <h3 class="hm-h">Tonight's warband</h3>
+  <table class="hm-muster-table">
+    <tr><th></th><th>Unit</th><th title="Plunder paid tonight (0 = came back free)">Paid</th><th>What happened</th><th></th></tr>
+    {{#each fighting}}
+    <tr data-drag-uuid="{{uuid}}" class="{{#if free}}free{{/if}}">
+      <td>{{#if img}}<img src="{{img}}" alt="">{{/if}}</td>
+      <td><b>{{name}}</b>{{#if free}} <small>back free</small>{{/if}}</td>
+      <td><input type="number" data-paid="{{id}}" value="{{paid}}"></td>
+      <td><select data-status="{{id}}">{{#each options}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{v}}</option>{{/each}}</select></td>
+      <td><a data-action="remove" data-id="{{id}}" title="Take it off the muster (a mistake, not a death)"><i class="fa-solid fa-xmark"></i></a></td>
+    </tr>
+    {{else}}<tr><td colspan="5" class="hm-empty">Nobody mustered yet. Drop units here.</td></tr>{{/each}}
+    {{#each gone}}
+    <tr class="gone">
+      <td>{{#if img}}<img src="{{img}}" alt="">{{/if}}</td>
+      <td><s>{{name}}</s></td>
+      <td><input type="number" data-paid="{{id}}" value="{{paid}}"></td>
+      <td><select data-status="{{id}}">{{#each options}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{v}}</option>{{/each}}</select></td>
+      <td><a data-action="remove" data-id="{{id}}" title="Take it off the muster"><i class="fa-solid fa-xmark"></i></a></td>
+    </tr>
+    {{/each}}
+  </table>
+
+  <h3 class="hm-h">Buy boyz</h3>
+  <div class="hm-shop">
+    {{#each units}}<button type="button" data-action="buy" data-name="{{name}}" data-img="{{img}}" data-uuid="{{uuid}}">{{#if img}}<img src="{{img}}" alt="">{{/if}}{{name}} <b>{{cost}}</b></button>{{/each}}
+  </div>
+
+  <h3 class="hm-h">Mogrub's workshop</h3>
+  {{#if mogrub}}
+  <p class="hm-hint">Mogrub builds one contraption each Day phase before your night, paid from that night's plunder. If the villagers raid the camp and wreck it, set it to "Wrecked" and you get half its cost back. {{#if builtTonight}}<b>Tonight's is built: {{builtTonight}}.</b>{{/if}}</p>
+  <div class="hm-shop hm-workshop">
+    {{#each contraptions}}<button type="button" data-action="buy" data-name="{{name}}" data-img="{{img}}" data-uuid="{{uuid}}" {{#if ../builtTonight}}{{#unless ../gm}}disabled{{/unless}}{{/if}} title="{{what}}">{{#if img}}<img src="{{img}}" alt="">{{/if}}{{name}} <b>{{cost}}</b><small>{{what}}</small></button>{{/each}}
+  </div>
+  {{else}}
+  <p class="hm-hint">Muster Mogrub, the hedge-shaman (3 plunder), and keep him alive, and he'll build you a Rock-flinger, the Big Boomer, a Scrap tower or Stink-pots.</p>
+  {{/if}}
+
+  {{#if lost}}
+  <h3 class="hm-h">Lost for good</h3>
+  <ul class="hm-lost">{{#each lost}}<li><b>{{name}}</b>, {{night}}: {{how}} <a data-action="unlose" data-id="{{id}}" title="A mistake: bring it back">undo</a></li>{{/each}}</ul>
+  {{/if}}
+  {{#if history}}
+  <h3 class="hm-h">Past nights</h3>
+  <ul class="hm-lost">{{#each history}}<li><b>{{night}}</b>: spent {{spent}} of {{budget}}; {{survived}} came home, {{lost}} lost.</li>{{/each}}</ul>
+  {{/if}}
+
+  <footer class="hm-siege-foot">
+    <button type="button" data-action="endNight"><i class="fa-solid fa-moon"></i> End the night</button>
+    <button type="button" data-action="report"><i class="fa-solid fa-scroll"></i> Muster to chat (warboss and GM only)</button>
+    {{#if gm}}<button type="button" data-action="reset"><i class="fa-solid fa-rotate-left"></i> Clear</button>{{/if}}
+  </footer>
+</div>

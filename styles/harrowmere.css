@@ -189,3 +189,26 @@
 .hm-exped .noise .on { background: var(--hm-red); }
 .hm-exped .load .on { background: #6e5a46; }
 .hm-choice { display: block; margin: 4px 0; }
+
+/* Gutrakk's muster */
+.hm-muster .window-content { padding: 0; }
+.hm-muster-body { padding: 10px 14px; overflow-y: auto; height: 100%; }
+.hm-muster-body.hm-drop-hover { outline: 3px dashed #3f6a2a; outline-offset: -6px; }
+.hm-muster-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hm-muster-head input[name=night] { flex: 1 1 140px; font-weight: bold; }
+.hm-muster-head input[type=number] { width: 48px; text-align: center; }
+.hm-muster-head .hm-pill a { padding: 0 4px; cursor: pointer; }
+.hm-over b { color: #a3151b; }
+.hm-muster-table { width: 100%; border-collapse: collapse; background: #fff; }
+.hm-muster-table th, .hm-muster-table td { border-bottom: 1px solid var(--hm-line); padding: 3px 4px; text-align: left; }
+.hm-muster-table img { width: 32px; height: 32px; border: none; }
+.hm-muster-table input[type=number] { width: 44px; }
+.hm-muster-table tr[data-drag-uuid] { cursor: grab; }
+.hm-muster-table tr.gone { opacity: .55; }
+.hm-muster-table small { color: #3f6a2a; font-weight: bold; }
+.hm-shop { display: flex; flex-wrap: wrap; gap: 4px; }
+.hm-shop button { flex: 0 1 auto; width: auto; display: flex; align-items: center; gap: 4px; line-height: 1.2; }
+.hm-shop img { width: 24px; height: 24px; border: none; }
+.hm-workshop button { flex: 1 1 45%; flex-wrap: wrap; text-align: left; }
+.hm-workshop small { flex-basis: 100%; font-size: 11px; opacity: .8; }
+.hm-lost { margin: 0; padding-left: 18px; }
