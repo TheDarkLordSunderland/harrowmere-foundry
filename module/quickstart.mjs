@@ -119,7 +119,7 @@ export async function quickStart(actor) {
   upd["system.profession"] = prof.name;
   upd["system.standing"] = prof.standing ?? (local ? 10 : 4);
   upd["system.suspicion"] = (local ? 0 : 1) + (prof.cunning ? 1 : 0);
-  upd["system.silver"] = local ? `${await d("1d6", log, "Silver marks")} silver marks` : "5 silver marks, an advance on your fee";
+  upd["system.silver"] = local ? `${await d("1d6", log, "Silver coins")} silver coins` : "5 silver coins, an advance on your fee";
   upd["system.grit"] = 15;
   upd["system.wounds.value"] = 0;
 

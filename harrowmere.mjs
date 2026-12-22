@@ -9,6 +9,7 @@ import { VillagerSheet, NpcSheet, HarrowmereItemSheet } from "./module/sheets.mj
 import { rollCheck, applyHit, registerChatListeners, registerSocket } from "./module/rolls.mjs";
 import { Siege, SiegeBoard, registerSiegeSettings } from "./module/siege.mjs";
 import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss } from "./module/tools.mjs";
+import { registerMoneyWording, updateMoneyWording } from "./module/money.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
 const MAP = "systems/harrowmere/assets/harrowmere-map.webp";
@@ -39,6 +40,7 @@ Hooks.once("init", () => {
 
   registerSiegeSettings();
   registerLedgerSettings();
+  registerMoneyWording();
   registerChatListeners();
   registerLedgerHooks();
   registerHotbar();
@@ -79,6 +81,7 @@ Hooks.once("ready", async () => {
     await game.settings.set(HM.id, "setupDone", true);
     if (ok) await setupWorld();
   }
+  await updateMoneyWording();
 });
 
 /* Siege board buttons: token controls and the Actors sidebar. */
