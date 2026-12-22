@@ -2,7 +2,7 @@
  "_id": "R6pGljD9nFouXN1g",
  "name": "Witchfinder's men, band of 4",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/witchfinder-s-men-band-of-4.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/witchfinder-s-men-band-of-4.webp",
  "system": {
   "faction": "The Holy Office of the Lantern",
   "attack": 11,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/witchfinder-s-men-band-of-4.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/witchfinder-s-men-band-of-4.webp"
   }
  },
  "_stats": {

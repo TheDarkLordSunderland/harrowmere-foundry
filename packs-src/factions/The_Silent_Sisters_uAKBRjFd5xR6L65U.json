@@ -2,7 +2,7 @@
  "_id": "uAKBRjFd5xR6L65U",
  "name": "The Silent Sisters",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/the-silent-sisters.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/the-silent-sisters.webp",
  "system": {
   "faction": "The Holy Office of the Lantern",
   "attack": 12,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/the-silent-sisters.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/the-silent-sisters.webp"
   }
  },
  "_stats": {

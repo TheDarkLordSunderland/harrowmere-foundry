@@ -2,7 +2,7 @@
  "_id": "oKgESx6Xy0jNAHLh",
  "name": "Charmed thrall",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/charmed-thrall.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/charmed-thrall.webp",
  "system": {
   "faction": "The Countess and the dead",
   "attack": 8,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/charmed-thrall.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/charmed-thrall.webp"
   }
  },
  "_stats": {

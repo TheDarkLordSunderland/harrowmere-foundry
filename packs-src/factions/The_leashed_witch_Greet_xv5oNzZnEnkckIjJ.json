@@ -2,7 +2,7 @@
  "_id": "xv5oNzZnEnkckIjJ",
  "name": "The leashed witch, Greet",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/the-leashed-witch-greet.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/the-leashed-witch-greet.webp",
  "system": {
   "faction": "The Holy Office of the Lantern",
   "attack": 8,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/the-leashed-witch-greet.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/the-leashed-witch-greet.webp"
   }
  },
  "_stats": {

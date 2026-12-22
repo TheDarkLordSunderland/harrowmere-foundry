@@ -2,7 +2,7 @@
  "_id": "WWl0sTvl0pDj8gmW",
  "name": "Captain Bastian Garrow",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/captain-bastian-garrow.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/captain-bastian-garrow.webp",
  "system": {
   "faction": "The Child at Brandt's Farm",
   "attack": 13,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/captain-bastian-garrow.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/captain-bastian-garrow.webp"
   }
  },
  "_stats": {

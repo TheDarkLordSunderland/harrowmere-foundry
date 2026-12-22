@@ -2,7 +2,7 @@
  "_id": "xAvpUmxjCV8s0BnR",
  "name": "Liesl Brandt, 17",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/liesl-brandt-17.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/liesl-brandt-17.webp",
  "system": {
   "faction": "The Child at Brandt's Farm",
   "attack": 0,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/liesl-brandt-17.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/liesl-brandt-17.webp"
   }
  },
  "_stats": {

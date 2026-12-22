@@ -2,7 +2,7 @@
  "_id": "PrfNB0Ej7clONVZf",
  "name": "Ostrel dragoons, four",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/ostrel-dragoons-four.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/ostrel-dragoons-four.webp",
  "system": {
   "faction": "Men and worse",
   "attack": 13,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/ostrel-dragoons-four.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/ostrel-dragoons-four.webp"
   }
  },
  "_stats": {

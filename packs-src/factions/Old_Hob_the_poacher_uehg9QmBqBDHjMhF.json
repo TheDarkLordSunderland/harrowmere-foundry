@@ -2,7 +2,7 @@
  "_id": "uehg9QmBqBDHjMhF",
  "name": "Old Hob the poacher",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/old-hob-the-poacher.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/old-hob-the-poacher.webp",
  "system": {
   "faction": "The Freeholders' League",
   "attack": 14,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/old-hob-the-poacher.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/old-hob-the-poacher.webp"
   }
  },
  "_stats": {

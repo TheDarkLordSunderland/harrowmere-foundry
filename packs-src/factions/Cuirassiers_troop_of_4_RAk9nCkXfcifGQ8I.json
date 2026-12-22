@@ -2,7 +2,7 @@
  "_id": "RAk9nCkXfcifGQ8I",
  "name": "Cuirassiers, troop of 4",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/cuirassiers-troop-of-4.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/cuirassiers-troop-of-4.webp",
  "system": {
   "faction": "The King's Relief Army",
   "attack": 14,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/cuirassiers-troop-of-4.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/cuirassiers-troop-of-4.webp"
   }
  },
  "_stats": {

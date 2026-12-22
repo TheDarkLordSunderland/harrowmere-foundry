@@ -2,7 +2,7 @@
  "_id": "Xl85Po8p5PaWWNcB",
  "name": "Townsfolk band, drilled",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/townsfolk-band-drilled.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/townsfolk-band-drilled.webp",
  "system": {
   "faction": "Your own people",
   "attack": 8,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/townsfolk-band-drilled.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/townsfolk-band-drilled.webp"
   }
  },
  "_stats": {

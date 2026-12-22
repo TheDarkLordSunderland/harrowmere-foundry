@@ -2,7 +2,7 @@
  "_id": "4gxDKyVyrOEnfmtY",
  "name": "Mags Thorley, rebel captain",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/mags-thorley-rebel-captain.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/mags-thorley-rebel-captain.webp",
  "system": {
   "faction": "The Freeholders' League",
   "attack": 12,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/mags-thorley-rebel-captain.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/mags-thorley-rebel-captain.webp"
   }
  },
  "_stats": {

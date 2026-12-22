@@ -2,7 +2,7 @@
  "_id": "GIi7DhKMOA4V9wCJ",
  "name": "Watch sergeant",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/watch-sergeant.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/watch-sergeant.webp",
  "system": {
   "faction": "Your own people",
   "attack": 11,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/watch-sergeant.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/watch-sergeant.webp"
   }
  },
  "_stats": {

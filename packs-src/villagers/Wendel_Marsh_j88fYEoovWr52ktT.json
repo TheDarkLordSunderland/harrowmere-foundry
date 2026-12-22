@@ -2,7 +2,7 @@
  "_id": "j88fYEoovWr52ktT",
  "name": "Wendel Marsh",
  "type": "villager",
- "img": "systems/harrowmere/assets/tokens/wendel-marsh.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/wendel-marsh.webp",
  "system": {
   "origin": "Outsider",
   "profession": "Sellsword",
@@ -307,7 +307,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/wendel-marsh.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/wendel-marsh.webp"
   }
  },
  "_stats": {

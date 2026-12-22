@@ -2,7 +2,7 @@
  "_id": "PmkVg5tl1RAwFkd0",
  "name": "Rebel band of 8",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/rebel-band-of-8.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/rebel-band-of-8.webp",
  "system": {
   "faction": "The Freeholders' League",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/rebel-band-of-8.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/rebel-band-of-8.webp"
   }
  },
  "_stats": {

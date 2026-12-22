@@ -2,7 +2,7 @@
  "_id": "xX5vwrCPDErhRK1p",
  "name": "Brotherhood bandits, mob",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/brotherhood-bandits-mob.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/brotherhood-bandits-mob.webp",
  "system": {
   "faction": "Men and worse",
   "attack": 10,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/brotherhood-bandits-mob.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/brotherhood-bandits-mob.webp"
   }
  },
  "_stats": {

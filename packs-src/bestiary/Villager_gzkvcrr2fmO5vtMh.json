@@ -2,7 +2,7 @@
  "_id": "gzkvcrr2fmO5vtMh",
  "name": "Villager",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/villager.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/villager.webp",
  "system": {
   "faction": "Your own people",
   "attack": 8,
@@ -113,7 +113,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/villager.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/villager.webp"
   }
  },
  "_stats": {

@@ -2,7 +2,7 @@
  "_id": "Zdp3dDNsbSlUtyCv",
  "name": "Witch-Captain Sebald Rook",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/witch-captain-sebald-rook.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/witch-captain-sebald-rook.webp",
  "system": {
   "faction": "The Holy Office of the Lantern",
   "attack": 13,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/witch-captain-sebald-rook.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/witch-captain-sebald-rook.webp"
   }
  },
  "_stats": {

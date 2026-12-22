@@ -2,7 +2,7 @@
  "_id": "BLGlxxvVI96W11JU",
  "name": "The peasant host",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/the-peasant-host.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/the-peasant-host.webp",
  "system": {
   "faction": "The Freeholders' League",
   "attack": 9,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/the-peasant-host.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/the-peasant-host.webp"
   }
  },
  "_stats": {

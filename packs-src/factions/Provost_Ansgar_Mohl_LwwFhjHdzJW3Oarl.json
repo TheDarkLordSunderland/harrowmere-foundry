@@ -2,7 +2,7 @@
  "_id": "LwwFhjHdzJW3Oarl",
  "name": "Provost Ansgar Mohl",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/provost-ansgar-mohl.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/provost-ansgar-mohl.webp",
  "system": {
   "faction": "The King's Relief Army",
   "attack": 13,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/provost-ansgar-mohl.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/provost-ansgar-mohl.webp"
   }
  },
  "_stats": {

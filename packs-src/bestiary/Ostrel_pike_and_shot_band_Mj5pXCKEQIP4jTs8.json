@@ -2,7 +2,7 @@
  "_id": "Mj5pXCKEQIP4jTs8",
  "name": "Ostrel pike and shot, band",
  "type": "npc",
- "img": "systems/harrowmere/assets/tokens/ostrel-pike-and-shot-band.webp",
+ "img": "systems/harrowmere/assets/tokens/engravings/ostrel-pike-and-shot-band.webp",
  "system": {
   "faction": "Men and worse",
   "attack": 12,
@@ -54,7 +54,7 @@
    "attribute": null
   },
   "texture": {
-   "src": "systems/harrowmere/assets/tokens/ostrel-pike-and-shot-band.webp"
+   "src": "systems/harrowmere/assets/tokens/engravings/ostrel-pike-and-shot-band.webp"
   }
  },
  "_stats": {

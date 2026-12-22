@@ -15,7 +15,7 @@ A game system for Foundry VTT version 14 (works on 13 too). One install holds th
 Upload the unzipped `harrowmere` folder into `Data/systems/` with the host's file manager, then restart the server. (Hosts that only install from a manifest URL need the files on the web; ask Claude to put it on GitHub for you.)
 
 ## Token art
-Every villager, enemy and warband unit comes with a round token, made from game-icons.net icons (credits in CREDITS.md and on the Credits page of the player rules). Quick start gives a villager its profession's token. When you update, actors and tokens already in your world that still have the plain grey figure get their art automatically; anything you picked yourself is left alone. To run it again, type game.harrowmere.applyTokenArt() in the console (F12).
+People (villagers, townsfolk, soldiers, witchfinders, Ostrel, rebels) have round portrait tokens cut from public-domain old prints in the Rijksmuseum (mostly 1580s to 1650s; the more modern Ostrel get later ones); monsters and warband units have game-icons.net icons (credits in CREDITS.md and on the Credits page of the player rules). Quick start gives a villager its profession's portrait. When you update, actors and tokens already in your world that still have the plain grey figure, or the 1.4.0 icon on a person, get the new art automatically; anything you picked yourself is left alone. To run it again, type game.harrowmere.applyTokenArt() in the console (F12).
 
 ## First launch
 - As GM, say yes to "Set up this world". It imports the player rules and GM guide as journals (players can read the rules, not the GM guide) and makes the Harrowmere map scene.
