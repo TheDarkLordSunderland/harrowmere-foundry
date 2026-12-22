@@ -26,7 +26,7 @@ export async function rollCheck(o) {
   const grit = isVillager ? actor.system.grit : 0;
   const maxOwnGrit = Math.min(5, grit);
 
-  let mods = { mod: woundMod, ownGrit: 0, friendGrit: 0, friends: 0, dread: 0, extra: 0, drain: o.gift?.drain ?? 0 };
+  let mods = { mod: woundMod, ownGrit: 0, friendGrit: 0, friends: 0, dread: 0, extra: 0, drain: o.gift?.drain === "bleed" ? 0 : (o.gift?.drain ?? 0), bleed: o.gift?.drain === "bleed" };
   if (!o.fast) {
     const res = await rollDialog(o, { woundMod, maxOwnGrit, step, isVillager });
     if (!res) return null;
@@ -71,6 +71,7 @@ export async function rollCheck(o) {
   if (o.gift) {
     if (o.gift.backlashOn && n >= o.gift.backlashOn) lines.push(`<p class="hm-warn"><b>Backlash!</b> The gift turns on its user (${o.gift.backlashOn}-20).</p>`);
     if (mods.drain > 0) lines.push(`<p>Power drained: <b>${mods.drain}</b>. It comes back at dawn.</p>`);
+    if (mods.bleed) lines.push(`<p class="hm-warn">Bled for it instead of draining Power: <b>+1 Suspicion</b>, seen or not.</p>`);
     if (complication && isVillager) lines.push(`<p class="hm-warn"><b>Backfire!</b> The gift goes wrong, and ${foundry.utils.escapeHTML(actor.name)} gains a Mark.</p>`);
   }
 
@@ -117,6 +118,7 @@ export async function rollCheck(o) {
   if (actor?.isOwner) {
     const upd = {};
     if (mods.ownGrit) upd["system.grit"] = Math.max(0, grit - mods.ownGrit);
+    if (o.gift && mods.bleed && isVillager) upd["system.suspicion"] = (actor.system.suspicion ?? 0) + 1;
     if (o.gift && mods.drain) upd["system.power.value"] = Math.max(0, (actor.system.power?.value ?? 0) - mods.drain);
     if (o.gift && complication && isVillager) upd["system.marks"] = Math.min(10, actor.system.marks + 1);
     if (!foundry.utils.isEmpty(upd)) await actor.update(upd);
@@ -136,7 +138,7 @@ async function rollDialog(o, { woundMod, maxOwnGrit, step, isVillager }) {
   content += num("dread", "Dread the GM spends", 0, "min=0 max=5", "-1 each. Every helper gets +1 free when Dread is on the roll.");
   if (o.damage) content += num("extra", "Extra damage steps", 0, "min=0", "Volley +1, hold your fire +1, charge +1.");
   if (o.gift?.drainOptions?.length) {
-    const opts = o.gift.drainOptions.map(d => `<option value="${d}" ${d === o.gift.drain ? "selected" : ""}>${d === 0 ? "No drain" : `Drain ${d}`}${o.gift.tierLabels?.[d] ? ` (${o.gift.tierLabels[d]})` : ""}</option>`).join("");
+    const opts = o.gift.drainOptions.map(d => `<option value="${d}" ${d === o.gift.drain ? "selected" : ""}>${d === "bleed" ? "Bleed for it (no Power, +1 Suspicion)" : `Drain ${d} Power`}${o.gift.tierLabels?.[d] ? ` (${o.gift.tierLabels[d]})` : ""}</option>`).join("");
     content += `<div class="form-group"><label>Push it</label><div class="form-fields"><select name="drain">${opts}</select></div>
       <p class="hint">You can't push harder than your remaining Power (${o.actor?.system.power?.value ?? 0}).</p></div>`;
   }
@@ -154,7 +156,8 @@ async function rollDialog(o, { woundMod, maxOwnGrit, step, isVillager }) {
         return {
           mod: v("mod"), ownGrit: Math.min(Math.max(0, v("ownGrit")), maxOwnGrit), friendGrit: Math.max(0, v("friendGrit")),
           friends: Math.max(0, v("friends")), dread: Math.min(5, Math.max(0, v("dread"))), extra: Math.max(0, v("extra")),
-          drain: f.drain ? Number(f.drain.value) : (o.gift?.drain ?? 0)
+          drain: f.drain ? (f.drain.value === "bleed" ? 0 : Number(f.drain.value)) : (o.gift?.drain === "bleed" ? 0 : (o.gift?.drain ?? 0)),
+          bleed: f.drain ? f.drain.value === "bleed" : o.gift?.drain === "bleed"
         };
       }
     }, { action: "cancel", label: "Cancel" }]
@@ -219,14 +222,20 @@ export function rollGift(actor, item) {
     target = actor.system.abilities[s.roll].value;
     label = `${item.name} (${HM.abilities[s.roll].label})`;
   }
-  let drainOptions = s.tiers ? [1, 3, 5] : [0, s.drain];
-  drainOptions = [...new Set(drainOptions)].filter(d => actor.type !== "villager" || d <= power);
-  if (!drainOptions.length) drainOptions = [0];
+  // Every use drains Power (1 for inborn, stranger and old blood gifts; 1, 3 or 5 for cunning-craft), and you can't
+  // push harder than the Power you have left. Old blood may bleed instead: no Power, +1 Suspicion every time.
+  // Path steps cost nothing in Power (their price is Suspicion or Marks at each step), so they show no choice.
+  const drain = Math.max(0, Number(s.drain) || 0);
+  let drainOptions = s.tiers ? [1, 3, 5] : (drain ? [drain] : []);
+  if (actor.type === "villager") drainOptions = drainOptions.filter(d => d <= power);
+  if (s.kind === "oldblood" && actor.type === "villager") drainOptions.push("bleed");
+  if (!drainOptions.length && (s.tiers || drain) && actor.type === "villager")
+    return ui.notifications.warn(`${actor.name} has no Power left for ${item.name}. Drained Power comes back at dawn.`);
   return rollCheck({
     actor, label, target,
     gift: {
       name: item.name,
-      drain: drainOptions.includes(s.drain) ? s.drain : drainOptions[0],
+      drain: drainOptions.includes(drain) ? drain : (drainOptions[0] ?? 0),
       drainOptions,
       tierLabels: s.tiers ? { 1: "gently", 3: "strongly", 5: "all-in" } : null,
       backlashOn: s.kind === "cunning" ? 18 : null

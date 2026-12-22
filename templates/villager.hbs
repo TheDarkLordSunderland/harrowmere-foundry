@@ -5,8 +5,8 @@
       <div class="hm-name-row"><input class="hm-name" type="text" name="name" value="{{actor.name}}" placeholder="Name">
         {{#if editable}}<button type="button" class="hm-quick-btn" data-action="quickStart" title="Roll a ready-to-play villager"><i class="fa-solid fa-dice"></i> Quick start</button>{{/if}}</div>
       <div class="hm-row">
-        <label>Origin <input type="text" name="system.origin" value="{{system.origin}}" placeholder="Local or outsider"></label>
-        <label>Profession <input type="text" name="system.profession" value="{{system.profession}}"></label>
+        <label>Origin <select data-hm-choice="origin" {{#unless editable}}disabled{{/unless}}>{{{choice.origin}}}</select></label>
+        <label>Profession <select data-hm-choice="profession" {{#unless editable}}disabled{{/unless}}>{{{choice.profession}}}</select></label>
       </div>
       <div class="hm-pills">
         <div class="hm-pill"><a data-action="roll" data-roll="standing" title="Roll Standing">Standing</a><input type="number" name="system.standing" value="{{system.standing}}"></div>
@@ -126,9 +126,9 @@
 
     <div class="hm-tab {{#if (hmEq tab 'story')}}active{{/if}}" data-tab="story">
       <div class="hm-grid2">
-        <label class="hm-block">Boon <input type="text" name="system.boon" value="{{system.boon}}"></label>
-        <label class="hm-block">Burden <small>(+3 Grit a session if played well)</small><input type="text" name="system.burden" value="{{system.burden}}"></label>
-        <label class="hm-block">Quirk <input type="text" name="system.quirk" value="{{system.quirk}}"></label>
+        <label class="hm-block">Boon <select data-hm-choice="boon" {{#unless editable}}disabled{{/unless}}>{{{choice.boon}}}</select></label>
+        <label class="hm-block">Burden <small>(+3 Grit a session if played well)</small><select data-hm-choice="burden" {{#unless editable}}disabled{{/unless}}>{{{choice.burden}}}</select></label>
+        <label class="hm-block">Quirk <select data-hm-choice="quirk" {{#unless editable}}disabled{{/unless}}>{{{choice.quirk}}}</select></label>
         <label class="hm-block">Hope <input type="text" name="system.hope" value="{{system.hope}}"></label>
       </div>
       <label class="hm-block">Kin or a seeker <input type="text" name="system.kin" value="{{system.kin}}"></label>

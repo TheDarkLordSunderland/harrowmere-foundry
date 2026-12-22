@@ -8,7 +8,7 @@ const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const W = (name, damage, skill, ability) => ({ name, type: "weapon", img: "icons/svg/sword.svg", system: { damage, skill, ability } });
 const A = (name, rating) => ({ name, type: "armour", img: "icons/svg/shield.svg", system: { rating, equipped: true } });
 
-const LOCALS = [
+export const LOCALS = [
   { name: "Smith", spec: [["Smithing", "int"]], items: [W("Smith's hammer", "W3K", "Brawling", "str"), A("Leather apron", 1), "Powder and shot"], gear: "Powder pouch" },
   { name: "Priest or acolyte", spec: [["Scripture", "int"]], items: ["Club, cudgel, staff"], gear: "Lantern missal, lantern", standing: 12 },
   { name: "Old soldier", spec: [["Polearms", "str"]], items: ["Pike, halberd", "Buff coat"] },
@@ -22,7 +22,7 @@ const LOCALS = [
   { name: "Shepherd or herder", spec: [["Animal Handling", "wis"]], items: ["Sling", "Club, cudgel, staff"], gear: "Two dogs" },
   { name: "Gravedigger", spec: [["Strong Stomach", "con"]], items: [W("Spade", "W4M", "Brawling", "str")], gear: "Lantern" }
 ];
-const OUTSIDERS = [
+export const OUTSIDERS = [
   { name: "Sellsword", spec: [["Polearms", "str"], ["Firearms", "dex"]], items: { Polearms: ["Pike, halberd"], Firearms: ["Matchlock musket", "Powder and shot"] }, also: ["Buff coat"], gear: "A company tattoo" },
   { name: "Hedge-witch", spec: [["Hiding in Plain Sight", "dex"]], items: ["Knife, dagger"], gear: "Charms, herbs", cunning: true },
   { name: "Disgraced knight", spec: [["Mounted Fighting", "str"]], items: ["Sword, sabre", "Breastplate and helmet"], gear: "A lame horse, a broken oath", standing: 2 },
@@ -34,12 +34,12 @@ const OUTSIDERS = [
   { name: "Ostrel deserter", spec: [["Gunnery", "int"]], items: ["Wheellock pistol"], gear: "Ostrel coat worn inside out", standing: 2 },
   { name: "Travelling tinker", spec: [["Locks and Clockwork", "int"]], items: [], gear: "Tools, a cart of curiosities, a fortune-telling deck" }
 ];
-const BOONS = ["Tough as Old Boots", "Well Liked", "Friends in Every Tavern", "Steady Hands", "Lucky Charm", "Born Leader", "Blessed", "Hard to Kill", "Fleet-Footed"];
-const BURDENS = ["Coward at Heart", "Debt", "Drink", "Grudge", "Old Wound", "Wanted", "Devout to a Fault", "Hothead"];
+export const BOONS = ["Tough as Old Boots", "Well Liked", "Friends in Every Tavern", "Steady Hands", "Lucky Charm", "Born Leader", "Blessed", "Hard to Kill", "Fleet-Footed"];
+export const BURDENS = ["Coward at Heart", "Debt", "Drink", "Grudge", "Old Wound", "Wanted", "Devout to a Fault", "Hothead"];
 const GIFTS = ["Carrying Voice", "Iron Skin", "Half-Second", "Night-Eyes", "True Gaze", "Beast-Tongue", "Quick Healing", "Witch-Scent", "Strong as Three", "Spider-Grip", "Cold Blood", "Sparkfinger", "Stillness", "Dream-Walk", "Bone-Sense", "Second Mouth", "Ghost-Touch", "Weather Sense", "Bloodhound", "Twice-touched"];
 const FIRST = ["Anke", "Bram", "Clara", "Dietz", "Elsa", "Fenn", "Grete", "Hob", "Ilse", "Jost", "Kathe", "Lenz", "Marte", "Nils", "Odila", "Pell", "Rike", "Sepp", "Trude", "Ulf"];
 const LAST = ["Ashdown", "Brenner", "Cole", "Dunmoor", "Eckhart", "Fennick", "Graumann", "Holle", "Kettle", "Marsh", "Roth", "Weaver"];
-const QUIRKS = ["Hums hymns off-key when scared", "Collects teeth", "Never takes off their hat", "Talks to the town cat like an old friend", "Counts everything twice", "Laughs at the worst moments", "Swears by a saint nobody has heard of", "Can't stand the sight of blood (their own)", "Always eating", "Wants to be in the Ballad more than anything"];
+export const QUIRKS = ["Hums hymns off-key when scared", "Collects teeth", "Never takes off their hat", "Talks to the town cat like an old friend", "Counts everything twice", "Laughs at the worst moments", "Swears by a saint nobody has heard of", "Can't stand the sight of blood (their own)", "Always eating", "Wants to be in the Ballad more than anything"];
 const KEYS = ["str", "dex", "con", "int", "wis", "cha"];
 
 async function d(formula, log, what) {
@@ -50,7 +50,7 @@ async function d(formula, log, what) {
 }
 
 /** Find a document by name in one of the system's compendiums, as plain data. */
-async function fromPack(pack, name) {
+export async function fromPack(pack, name) {
   const p = game.packs.get(`harrowmere.${pack}`);
   if (!p) return null;
   const idx = await p.getIndex();

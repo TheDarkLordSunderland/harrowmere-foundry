@@ -1,6 +1,7 @@
 import { HM } from "./config.mjs";
 import { reloadRounds, reloadLabel } from "./reload.mjs";
 import { quickStart } from "./quickstart.mjs";
+import { CHOICES, choiceOptions, applyChoice } from "./choices.mjs";
 import { rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -176,6 +177,15 @@ export class VillagerSheet extends HarrowmereActorSheet {
 
   static #onQuickStart() { if (this.isEditable) return quickStart(this.document); }
 
+  _onRender(context, options) {
+    super._onRender(context, options);
+    // Dropdowns save themselves (they have no name, so the form ignores them).
+    this.element.querySelectorAll("select[data-hm-choice]").forEach(sel => sel.addEventListener("change", ev => {
+      ev.stopPropagation();
+      if (this.isEditable) applyChoice(this.document, sel.dataset.hmChoice, sel.value);
+    }));
+  }
+
   static #onTab(event, target) {
     this._tab = target.dataset.tab;
     this.element.querySelectorAll(".hm-tabs a").forEach(a => a.classList.toggle("active", a.dataset.tab === this._tab));
@@ -198,6 +208,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
       traits: of("trait").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.traitKinds[i.system.kind] ?? "" })),
       gear: of("gear"),
       ranks: HM.ranks, paths: HM.paths, blank: items.length === 0,
+      choice: Object.fromEntries(Object.keys(CHOICES).map(k => [k, choiceOptions(k, actor.system[k])])),
       ...ladderContext(actor)
     });
     return ctx;
