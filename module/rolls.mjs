@@ -1,4 +1,5 @@
 import { HM, damageStep, parseDamage, resolveHit } from "./config.mjs";
+import { reloadRounds } from "./reload.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const DialogV2 = () => foundry.applications.api.DialogV2;
@@ -14,6 +15,7 @@ const DialogV2 = () => foundry.applications.api.DialogV2;
  * @param {boolean} [o.ap]           Armour-piercing
  * @param {number} [o.misfireOn]     Natural roll at or above which a gun misfires
  * @param {object} [o.gift]          {drainOptions:number[], drain:number, backlashOn:number, item}
+ * @param {number} [o.reload]        Rounds the gun takes to reload, shown on the card
  * @param {boolean} [o.fast]         Skip the dialog
  */
 export async function rollCheck(o) {
@@ -62,6 +64,8 @@ export async function rollCheck(o) {
     misfire = r <= 3 ? "flash in the pan: reload" : r <= 5 ? "hang-fire: it goes off next round, wherever it's pointing" : "the barrel bursts: W4M to the shooter";
     lines.push(`<p class="hm-warn"><b>Misfire!</b> d6 = ${r}: ${misfire}.</p>`);
   }
+
+  if (o.reload) lines.push(`<p>Once it's empty, it takes <b>${o.reload} round${o.reload === 1 ? "" : "s"}</b> to reload.</p>`);
 
   // Gifts
   if (o.gift) {
@@ -198,7 +202,7 @@ export function rollWeapon(actor, item) {
   const { target, via } = weaponTarget(actor, item);
   return rollCheck({
     actor, label: `${item.name} (${via})`, target, physical: true,
-    damage: s.damage, ap: s.ap, misfireOn: HM.misfireOn[s.powder] ?? null
+    damage: s.damage, ap: s.ap, misfireOn: HM.misfireOn[s.powder] ?? null, reload: reloadRounds(actor, item)
   });
 }
 

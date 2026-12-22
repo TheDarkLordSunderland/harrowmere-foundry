@@ -196,7 +196,7 @@
     "attack": 0,
     "reload": "",
     "price": "",
-    "description": "<p>AP; 2 rounds to reload</p>"
+    "description": "<p>AP; 2 rounds to reload (1 if Blooded)</p>"
    },
    "effects": [],
    "flags": {},

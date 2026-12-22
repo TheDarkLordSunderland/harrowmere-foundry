@@ -18,7 +18,7 @@
       <label class="hm-check"><input type="checkbox" name="system.ap" {{checked system.ap}}> Armour-piercing</label>
       <label class="hm-block">Attack (enemies only) <input type="number" name="system.attack" value="{{system.attack}}"></label>
     </div>
-    <p class="hm-hint">Damage code: first step, Boost, last step. W3K deals Wounded, +1 step per full 3 of margin, up to Killed. A villager rolls the best specialty whose name starts with the Specialty text, or else the ability.</p>
+    <p class="hm-hint">Damage code: first step, Boost, last step. W3K deals Wounded, +1 step per full 3 of margin, up to Killed. A villager rolls the best specialty whose name starts with the Specialty text, or else the ability. Matchlock and wheellock guns reload in 1 round once the villager is Blooded, whatever the Reload box says.</p>
     {{/if}}
     {{#if (hmEq item.type "armour")}}
     <div class="hm-grid3">

@@ -10,6 +10,7 @@ import { rollCheck, applyHit, registerChatListeners, registerSocket } from "./mo
 import { Siege, SiegeBoard, registerSiegeSettings } from "./module/siege.mjs";
 import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss } from "./module/tools.mjs";
 import { registerMoneyWording, updateMoneyWording } from "./module/money.mjs";
+import { registerReloadWording, updateReloadWording } from "./module/reload.mjs";
 import { registerArtSettings, migrateArtIfNeeded, applyTokenArt } from "./module/art.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
@@ -42,6 +43,7 @@ Hooks.once("init", () => {
   registerSiegeSettings();
   registerLedgerSettings();
   registerMoneyWording();
+  registerReloadWording();
   registerArtSettings();
   registerChatListeners();
   registerLedgerHooks();
@@ -85,6 +87,7 @@ Hooks.once("ready", async () => {
     if (ok) await setupWorld();
   }
   await updateMoneyWording();
+  await updateReloadWording();
 });
 
 /* Siege board buttons: token controls and the Actors sidebar. */

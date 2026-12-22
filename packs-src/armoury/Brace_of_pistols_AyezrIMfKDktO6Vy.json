@@ -10,9 +10,9 @@
   "ap": true,
   "powder": "matchlock",
   "attack": 0,
-  "reload": "",
+  "reload": "2 rounds to reload",
   "price": "18s",
-  "description": "<p>Specialty: Firearms.</p><p>Two shots before reloading; armour-piercing</p>"
+  "description": "<p>Specialty: Firearms.</p><p>Two shots, then 2 rounds to reload (1 if Blooded); armour-piercing</p>"
  },
  "effects": [],
  "flags": {},

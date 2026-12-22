@@ -6,7 +6,7 @@
  "system": {
   "kind": "knack",
   "cost": "",
-  "description": "<p>Your guns reload one round faster, to a minimum of one.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
+  "description": "<p>Once per fight, reload a gun instantly.</p><p><i>One at dawn after surviving a night, or a path step instead.</i></p>"
  },
  "effects": [],
  "flags": {},

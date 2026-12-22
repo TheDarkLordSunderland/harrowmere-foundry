@@ -31,7 +31,7 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Damage:</b> By weapon</p><p>After a day of drill.</p>"
+  "notes": "<p><b>Damage:</b> By weapon</p><p>After a day of drill. Guns take 1 round to reload.</p>"
  },
  "items": [],
  "effects": [],

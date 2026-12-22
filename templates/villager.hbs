@@ -67,7 +67,7 @@
         {{#each weapons}}
         <li class="hm-item" data-item-id="{{id}}">
           <a class="hm-item-name" data-action="rollItem" title="Attack">{{name}}</a>
-          <span class="hm-item-sub">{{system.damage}}{{#if system.ap}} · armour-piercing{{/if}}{{#if via}} · rolls {{via}}{{/if}}</span>
+          <span class="hm-item-sub">{{system.damage}}{{#if system.ap}} · armour-piercing{{/if}}{{#if via}} · rolls {{via}}{{/if}}{{#if reload}} · {{reload}}{{/if}}</span>
           <span class="hm-item-num">{{target}}</span>
           <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
         </li>

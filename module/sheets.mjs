@@ -1,4 +1,5 @@
 import { HM } from "./config.mjs";
+import { reloadRounds, reloadLabel } from "./reload.mjs";
 import { quickStart } from "./quickstart.mjs";
 import { rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
 
@@ -191,7 +192,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
       abilities: Object.entries(HM.abilities).map(([key, a]) => ({ key, ...a, value: actor.system.abilities[key].value })),
       specialties: of("specialty").sort((a, b) => (a.system.kind === "weakness") - (b.system.kind === "weakness") || a.name.localeCompare(b.name))
         .map(i => ({ id: i.id, name: i.name, system: i.system, abilityLabel: HM.abilities[i.system.ability]?.abbr ?? "", kindLabel: (HM.specialtyKinds[i.system.kind] ?? "").split(" (")[0] })),
-      weapons: of("weapon").map(i => ({ id: i.id, name: i.name, system: i.system, ...weaponTarget(actor, i) })),
+      weapons: of("weapon").map(i => ({ id: i.id, name: i.name, system: i.system, reload: reloadLabel(reloadRounds(actor, i)), ...weaponTarget(actor, i) })),
       armours: of("armour"),
       gifts: of("gift").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.giftKinds[i.system.kind] ?? "" })),
       traits: of("trait").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.traitKinds[i.system.kind] ?? "" })),

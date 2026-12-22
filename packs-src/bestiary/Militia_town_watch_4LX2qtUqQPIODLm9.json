@@ -31,7 +31,7 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Damage:</b> Halberd W3K or musket M3K (2 rounds to reload)</p><p>All abilities 8; Attack 10 with their drilled weapon. Buff coat.</p>"
+  "notes": "<p><b>Damage:</b> Halberd W3K or musket M3K (1 round to reload)</p><p>All abilities 8; Attack 10 with their drilled weapon. Buff coat.</p>"
  },
  "items": [
   {
@@ -77,7 +77,7 @@
     "attack": 0,
     "reload": "",
     "price": "",
-    "description": "(2 rounds to reload)"
+    "description": "(1 round to reload)"
    },
    "effects": [],
    "flags": {},

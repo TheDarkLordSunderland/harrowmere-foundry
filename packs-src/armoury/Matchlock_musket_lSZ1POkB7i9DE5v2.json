@@ -12,7 +12,7 @@
   "attack": 0,
   "reload": "2 rounds to reload",
   "price": "6s",
-  "description": "<p>Specialty: Firearms.</p><p>Armour-piercing; 2 rounds to reload; damp powder fails on 15+</p>"
+  "description": "<p>Specialty: Firearms.</p><p>Armour-piercing; 2 rounds to reload (1 if Blooded); damp powder fails on 15+</p>"
  },
  "effects": [],
  "flags": {},
