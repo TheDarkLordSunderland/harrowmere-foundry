@@ -74,3 +74,65 @@ export async function applyChoice(actor, key, value) {
     }
   }
 }
+
+/* -------------------------------------------- */
+/*  Scars: a villager can carry several         */
+/* -------------------------------------------- */
+
+/** The scar cards (take one when a Maimed wound heals, or roll d6). */
+export const SCARS = ["the ruined hand", "the burnt face", "the limp", "the bad lung", "the missing eye", "the claw marks"];
+const scarItem = s => `Scar: ${s}`;
+
+/** Scars are kept as one line, split by semicolons, so anything already typed stays as it was. */
+export const splitScars = text => String(text ?? "").split(/;|\n/).map(s => s.trim()).filter(Boolean);
+
+export function scarContext(actor) {
+  const have = splitScars(actor.system.scars);
+  const opts = `<option value="" selected>Add a scar…</option>`
+    + SCARS.filter(s => !have.includes(s)).map(s => `<option value="${esc(s)}">${esc(s[0].toUpperCase() + s.slice(1))}</option>`).join("")
+    + `<option value="__roll">Roll d6 for one</option><option value="${OTHER}">Other (type your own)…</option>`;
+  return { list: have.map((s, i) => ({ i, s })), opts };
+}
+
+export async function addScar(actor, value) {
+  const have = splitScars(actor.system.scars);
+  if (value === "__roll") {
+    const r = await new Roll("1d6").evaluate();
+    value = SCARS[r.total - 1];
+    await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `A Maimed wound heals: scar (d6 ${r.total}), ${value}` });
+  } else if (value === OTHER) {
+    value = await foundry.applications.api.DialogV2.prompt({
+      window: { title: "A scar" },
+      content: `<div class="hm-dialog"><div class="form-group"><label>Scar</label><div class="form-fields"><input type="text" name="v" autofocus></div></div></div>`,
+      ok: { label: "Save", callback: (e, b) => b.form.elements.namedItem("v").value.trim().replace(/;/g, ",") },
+      rejectClose: false
+    });
+  }
+  if (!value || have.includes(value)) return actor.sheet?.render();
+  await actor.update({ "system.scars": [...have, value].join("; ") });
+  if (SCARS.includes(value) && !actor.items.some(i => i.type === "trait" && i.name === scarItem(value))) {
+    const t = await fromPack("traits", scarItem(value));
+    if (t) await actor.createEmbeddedDocuments("Item", [t]);
+  }
+}
+
+export async function removeScar(actor, index) {
+  const have = splitScars(actor.system.scars);
+  const [gone] = have.splice(index, 1);
+  if (gone === undefined) return;
+  await actor.update({ "system.scars": have.join("; ") });
+  const item = actor.items.find(i => i.type === "trait" && i.name === scarItem(gone));
+  if (item) await item.delete();
+}
+
+/* -------------------------------------------- */
+/*  Nights survived and rank                    */
+/* -------------------------------------------- */
+
+/** Rank from nights survived: Blooded after one, Veteran after two. Captain of the Gate is named by the council (3+ nights). */
+export function rankFor(nights, current = "") {
+  if (current === "captain" && nights >= 3) return "captain";
+  if (nights >= 2) return "veteran";
+  if (nights >= 1) return "blooded";
+  return "";
+}

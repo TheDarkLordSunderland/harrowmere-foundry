@@ -137,14 +137,19 @@
       <h3 class="hm-h">Service</h3>
       <div class="hm-grid3">
         <label class="hm-block">Rank <select name="system.rank">{{selectOptions ranks selected=system.rank}}</select></label>
-        <label class="hm-block">Nights survived <input type="number" name="system.nights" value="{{system.nights}}"></label>
+        <div class="hm-block">Nights survived <small>(the dawn button counts them; rank follows)</small>
+          <div class="hm-deeds"><a data-action="nights" data-delta="-1" title="Take one off">−</a>
+            <b class="hm-num">{{system.nights}}</b>
+            <a data-action="nights" data-delta="1" title="A night survived">+</a></div></div>
         <div class="hm-block">Deeds <small>(3 = an improvement at dawn, or a knack)</small>
           <div class="hm-deeds"><a data-action="adjust" data-field="system.deeds" data-delta="-1" data-max="3" title="Take one off">−</a>
             <input type="number" name="system.deeds" value="{{system.deeds}}" min="0" max="3">
             <a data-action="adjust" data-field="system.deeds" data-delta="1" data-max="3" title="A deed done">+</a>
             {{#if editable}}<button type="button" data-action="knacks" title="Open the knacks: buy one for 3 deeds, or take your free dawn knack"><i class="fa-solid fa-star"></i> Knacks</button>{{/if}}</div></div>
       </div>
-      <label class="hm-block">Scars <input type="text" name="system.scars" value="{{system.scars}}"></label>
+      <div class="hm-block">Scars <small>(take one when a Maimed wound heals)</small>
+        <div class="hm-scars">{{#each scars.list}}<span class="hm-chip">{{s}}{{#if ../editable}} <a data-action="removeScar" data-i="{{i}}" title="Remove"><i class="fa-solid fa-xmark"></i></a>{{/if}}</span>{{/each}}
+          {{#if editable}}<select data-hm-scar>{{{scars.opts}}}</select>{{/if}}</div></div>
 
       <h3 class="hm-h">Path and devotion</h3>
       <div class="hm-grid2">

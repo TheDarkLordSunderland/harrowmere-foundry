@@ -3,7 +3,7 @@ import { reloadRounds, reloadLabel } from "./reload.mjs";
 import { quickStart } from "./quickstart.mjs";
 import { openKnacks } from "./knacks.mjs";
 import { pathContext, takeStep } from "./paths.mjs";
-import { CHOICES, choiceOptions, applyChoice } from "./choices.mjs";
+import { CHOICES, choiceOptions, applyChoice, scarContext, addScar, removeScar, rankFor } from "./choices.mjs";
 import { rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -171,7 +171,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["villager"],
     position: { width: 720, height: 860 },
-    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep }
+    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep, removeScar: VillagerSheet.#onRemoveScar, nights: VillagerSheet.#onNights }
   };
 
   static PARTS = { sheet: { template: "systems/harrowmere/templates/villager.hbs", scrollable: [".hm-body"] } };
@@ -179,6 +179,18 @@ export class VillagerSheet extends HarrowmereActorSheet {
   _tab = "main";
 
   static #onQuickStart() { if (this.isEditable) return quickStart(this.document); }
+  static #onRemoveScar(event, target) { if (this.isEditable) return removeScar(this.document, Number(target.dataset.i)); }
+  /** Nights survived by hand: the rank (and so reload speed) follows, as it does at dawn. */
+  static #onNights(event, target) {
+    if (!this.isEditable) return;
+    const s = this.document.system;
+    const nights = Math.max(0, s.nights + Number(target.dataset.delta));
+    const order = ["", "blooded", "veteran", "captain"];
+    let rank = rankFor(nights, s.rank);
+    // Going up never lowers a rank the GM set by hand.
+    if (Number(target.dataset.delta) > 0 && order.indexOf(s.rank) > order.indexOf(rank)) rank = s.rank;
+    return this.document.update({ "system.nights": nights, "system.rank": rank });
+  }
   static #onKnacks() { if (this.isEditable) return openKnacks(this.document); }
   static async #onTakeStep(event, target) {
     if (!this.isEditable) return;
@@ -195,6 +207,10 @@ export class VillagerSheet extends HarrowmereActorSheet {
       ev.stopPropagation();
       if (this.isEditable) applyChoice(this.document, sel.dataset.hmChoice, sel.value);
     }));
+    this.element.querySelector("select[data-hm-scar]")?.addEventListener("change", ev => {
+      ev.stopPropagation();
+      if (this.isEditable && ev.target.value) addScar(this.document, ev.target.value);
+    });
   }
 
   static #onTab(event, target) {
@@ -219,7 +235,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
       traits: of("trait").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.traitKinds[i.system.kind] ?? "" })),
       gear: of("gear"),
       ranks: HM.ranks, paths: HM.paths, blank: items.length === 0,
-      pathInfo: pathContext(actor),
+      pathInfo: pathContext(actor), scars: scarContext(actor),
       choice: Object.fromEntries(Object.keys(CHOICES).map(k => [k, choiceOptions(k, actor.system[k])])),
       ...ladderContext(actor)
     });

@@ -232,3 +232,7 @@
 .hm-path-step.locked { opacity: .55; }
 .hm-path-step p { margin: 2px 0; }
 .hm-attuned h2 { margin-top: 0; }
+.hm-num { min-width: 28px; text-align: center; display: inline-block; }
+.hm-scars { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.hm-chip { border: 1px solid var(--hm-ink); background: #fff; padding: 1px 6px; border-radius: 10px; }
+.hm-scars select { width: auto; flex: 0 1 auto; }

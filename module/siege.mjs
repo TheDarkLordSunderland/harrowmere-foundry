@@ -1,5 +1,6 @@
 import { HM } from "./config.mjs";
 import { Warband, Muster } from "./warband.mjs";
+import { rankFor } from "./choices.mjs";
 import { spawnWave, areaHit, seatWarboss, isWarboss } from "./tools.mjs";
 import { Ledger } from "./ledger.mjs";
 import { startExpedition, changeExpedition, endExpedition, placeTrouble, openMineMap, expeditionContext } from "./expeditions.mjs";
@@ -393,7 +394,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
         if (sys.power.value < sys.power.max) upd["system.power.value"] = sys.power.max;
         const nights = sys.nights + 1;
         upd["system.nights"] = nights;
-        const rank = nights >= 2 ? (sys.rank === "captain" ? "captain" : "veteran") : "blooded";
+        const rank = rankFor(nights, sys.rank);
         if (rank !== sys.rank && HM.ranks[rank]) { upd["system.rank"] = rank; ranked.push(`${foundry.utils.escapeHTML(a.name)} is now ${HM.ranks[rank]}`); }
         if (sys.deeds >= 3) { upd["system.deeds"] = 0; improve.push(foundry.utils.escapeHTML(a.name)); }
       }
