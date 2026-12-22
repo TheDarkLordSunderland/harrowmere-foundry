@@ -142,6 +142,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       schemes: SiegeBoard.#onSchemes,
       warboss: SiegeBoard.#onWarboss,
       spawnWave: () => spawnWave(),
+      spendPowder: SiegeBoard.#onSpendPowder,
       areaHit: () => areaHit(),
       ledger: () => Ledger.open(),
       seatWarboss: () => seatWarboss(),
@@ -226,6 +227,29 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!isWarboss()) return;
     if (!game.users.activeGM) return ui.notifications.warn("The GM needs to be online.");
     game.socket.emit(`system.${HM.id}`, { type: "warboss", userId: game.user.id, op, delta });
+  }
+
+  /** Firing costs the town 1 Stores per scene for each musket band, and 1 for the falconet. */
+  static async #onSpendPowder() {
+    const cost = await foundry.applications.api.DialogV2.wait({
+      window: { title: "Spend powder" },
+      content: `<div class="hm-dialog"><p>Press this once per scene. Stores now: <b>${Siege.get().stores}</b>.</p>
+        <div class="form-group"><label>Musket bands that fired</label><div class="form-fields"><input type="number" name="bands" value="1" min="0" max="10" step="1"></div><p class="hint">1 Stores each, however often they shot.</p></div>
+        <div class="form-group"><label>The falconet fired</label><div class="form-fields"><input type="checkbox" name="falconet"></div><p class="hint">1 Stores.</p></div></div>`,
+      rejectClose: false,
+      buttons: [{ action: "ok", label: "Spend it", icon: "fa-solid fa-bomb", default: true, callback: (e, b) => {
+        const f = b.form.elements;
+        return { bands: Math.max(0, Math.floor(Number(f.bands.value) || 0)), falconet: f.falconet.checked };
+      } }, { action: "cancel", label: "Cancel" }]
+    });
+    if (!cost || typeof cost !== "object") return;
+    const total = cost.bands + (cost.falconet ? 1 : 0);
+    if (!total) return;
+    const before = Number(Siege.get().stores) || 0;
+    await Siege.adjust("stores", -total);
+    const after = Math.max(0, before - total);
+    const who = [cost.bands ? `${cost.bands} musket band${cost.bands === 1 ? "" : "s"}` : "", cost.falconet ? "the falconet" : ""].filter(Boolean).join(" and ");
+    await ChatMessage.create({ speaker: { alias: "Harrowmere" }, content: `<div class="hm-roll"><p><b>Powder spent:</b> ${who}. Stores ${before} → <b>${after}</b>.${after === 0 ? " The powder is nearly gone: every gun gets one shot per scene." : ""}</p></div>` });
   }
 
   static async #onFire() {

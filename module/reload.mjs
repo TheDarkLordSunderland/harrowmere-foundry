@@ -6,7 +6,7 @@ import { HM } from "./config.mjs";
  * The rank is read live, so a villager's guns speed up by themselves at their first dawn.
  */
 
-const VERSION = 1;
+const VERSION = 2;
 const PLAIN = "2 rounds to reload";
 const RULED = "2 rounds to reload (1 if Blooded)";
 
@@ -42,6 +42,12 @@ const SENTENCES = [
   ["After surviving a night's fighting.<", "After surviving a night's fighting. Guns take 1 round to reload.<"]
 ];
 
+/** New entries, each placed just before a line that is already in the journal. */
+const ADDITIONS = [
+  ["<h2>Smoke</h2><p>After a volley", "<h2>The town's powder</h2><p>Each musket band that fires costs the town <b>1 Stores</b> per scene, however often it shoots. So does the falconet. That's on top of the 1 Stores it costs to arm a band with muskets. At <b>0 Stores</b>, every gun gets one shot per scene.</p>"],
+  ["<li><b>Volley:</b> 4+ guns", "<li><b>Stores:</b> -1 per scene for each musket band that fires, and for the falconet. At 0, every gun gets one shot per scene.</li>\n"]
+];
+
 /** Foundry may store an apostrophe as itself or as an entity, so try each spelling. */
 const APOSTROPHES = ["'", "&#x27;", "&#39;"];
 
@@ -49,6 +55,11 @@ export function rewordReload(text) {
   let out = String(text ?? "");
   for (const [from, to] of SENTENCES) {
     for (const ap of APOSTROPHES) out = out.replaceAll(from.replaceAll("'", ap), to.replaceAll("'", ap));
+  }
+  for (const [before, entry] of ADDITIONS) {
+    const key = entry.slice(0, entry.indexOf("</") + 2);
+    const there = APOSTROPHES.some(ap => out.includes(key.replaceAll("'", ap)));
+    if (!there) out = out.replace(before, () => entry + before);
   }
   return out;
 }
