@@ -49,6 +49,16 @@
 
       <h3 class="hm-h">Wounds <small>armour {{system.armour}}{{#if system.protection}}, protection {{system.protection}}{{/if}}</small></h3>
       {{> "systems/harrowmere/templates/ladder.hbs"}}
+      {{#if down}}
+      <div class="hm-dying {{#if stable}}stable{{/if}}">
+        {{#if stable}}<p><b>Stabilised.</b> Not dying any more, but still Down until they heal.</p>
+        {{else}}<p><b>Dying.</b> Dead at the end of the scene unless a friend makes a Wisdom (healing) roll on them. At the end of the scene, the dying roll (Constitution) keeps them clinging on to the next one.</p>{{/if}}
+        <div class="hm-dying-btns">
+          {{#unless stable}}<button type="button" data-action="dying"><i class="fa-solid fa-heart-pulse"></i> Dying roll (Con {{system.abilities.con.value}})</button>{{/unless}}
+          {{#if editable}}<button type="button" data-action="stabilise" title="Someone made the Wisdom (healing) roll, or a barber-surgeon saw to them">{{#if stable}}Not stabilised after all{{else}}<i class="fa-solid fa-kit-medical"></i> Stabilised by a friend{{/if}}</button>{{/if}}
+        </div>
+      </div>
+      {{/if}}
 
       <h3 class="hm-h">Specialties <a class="hm-add" data-action="createItem" data-type="specialty" title="Add a specialty"><i class="fa-solid fa-plus"></i></a></h3>
       <ol class="hm-list">

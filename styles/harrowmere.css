@@ -236,3 +236,8 @@
 .hm-scars { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .hm-chip { border: 1px solid var(--hm-ink); background: #fff; padding: 1px 6px; border-radius: 10px; }
 .hm-scars select { width: auto; flex: 0 1 auto; }
+.hm-dying { border: 2px solid #a3151b; background: #fbeeee; padding: 6px 8px; margin: 6px 0; }
+.hm-dying.stable { border-color: #3f6a2a; background: #eef6ea; }
+.hm-dying p { margin: 0 0 6px; }
+.hm-dying-btns { display: flex; gap: 6px; }
+.hm-dying-btns button { width: auto; flex: 0 1 auto; line-height: 1.4; }

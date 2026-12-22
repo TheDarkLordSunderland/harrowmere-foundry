@@ -4,7 +4,7 @@ import { quickStart } from "./quickstart.mjs";
 import { openKnacks } from "./knacks.mjs";
 import { pathContext, takeStep } from "./paths.mjs";
 import { CHOICES, choiceOptions, applyChoice, scarContext, addScar, removeScar, rankFor } from "./choices.mjs";
-import { rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
+import { rollDying, rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -171,7 +171,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["villager"],
     position: { width: 720, height: 860 },
-    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep, removeScar: VillagerSheet.#onRemoveScar, nights: VillagerSheet.#onNights }
+    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep, removeScar: VillagerSheet.#onRemoveScar, nights: VillagerSheet.#onNights, dying: VillagerSheet.#onDying, stabilise: VillagerSheet.#onStabilise }
   };
 
   static PARTS = { sheet: { template: "systems/harrowmere/templates/villager.hbs", scrollable: [".hm-body"] } };
@@ -190,6 +190,13 @@ export class VillagerSheet extends HarrowmereActorSheet {
     // Going up never lowers a rank the GM set by hand.
     if (Number(target.dataset.delta) > 0 && order.indexOf(s.rank) > order.indexOf(rank)) rank = s.rank;
     return this.document.update({ "system.nights": nights, "system.rank": rank });
+  }
+  static #onDying() { return rollDying(this.document); }
+  static async #onStabilise() {
+    const a = this.document, on = !a.getFlag("harrowmere", "stable");
+    await a.setFlag("harrowmere", "stable", on);
+    if (on) await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }),
+      content: `<div class="hm-roll hm-card"><header><h3>${foundry.utils.escapeHTML(a.name)} is stabilised</h3></header><p>No longer dying. Still Down until they heal: rest through a whole phase to heal one step.</p></div>` });
   }
   static #onKnacks() { if (this.isEditable) return openKnacks(this.document); }
   static async #onTakeStep(event, target) {
@@ -235,6 +242,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
       traits: of("trait").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.traitKinds[i.system.kind] ?? "" })),
       gear: of("gear"),
       ranks: HM.ranks, paths: HM.paths, blank: items.length === 0,
+      down: actor.system.wounds.value === 4, stable: !!actor.getFlag("harrowmere", "stable"),
       pathInfo: pathContext(actor), scars: scarContext(actor),
       choice: Object.fromEntries(Object.keys(CHOICES).map(k => [k, choiceOptions(k, actor.system[k])])),
       ...ladderContext(actor)

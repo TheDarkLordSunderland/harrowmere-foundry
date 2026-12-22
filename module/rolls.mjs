@@ -181,6 +181,24 @@ export function rollAbility(actor, key) {
   return rollCheck({ actor, label: a.label, target: actor.system.abilities[key].value, physical: a.physical });
 }
 
+/**
+ * The dying roll. Down means dying: dead at the end of the scene unless someone makes a Wisdom (healing) roll.
+ * A Constitution roll keeps you clinging on to the next scene. Friends can add Grit in the roll window.
+ * A failure is not final at once: the table still has until the scene ends to treat them.
+ */
+export async function rollDying(actor) {
+  const r = await rollCheck({ actor, label: "Dying roll (Constitution)", target: actor.system.abilities.con.value });
+  if (!r) return;
+  const name = esc(actor.name);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: r.success
+      ? `<div class="hm-roll hm-card"><header><h3>${name} clings on</h3></header><p>Still Down, but alive into the next scene. Roll again at the end of that scene, unless someone treats them with a Wisdom (healing) roll first.</p></div>`
+      : `<div class="hm-roll hm-card"><header><h3>${name} is slipping away</h3></header><p class="hm-warn">Unless someone makes a <b>Wisdom (healing) roll</b> on them before this scene ends, ${name} dies. Bandages and spirits let anyone try; a healing poultice gives +2.</p><p class="hm-hint">If nobody saves them, set their wounds to Killed. Their kin take over the sheet.</p></div>`
+  });
+  return r;
+}
+
 export function rollSpecialty(actor, item) {
   return rollCheck({ actor, label: item.name, target: item.system.rating, physical: item.system.physical });
 }
@@ -252,6 +270,7 @@ export function rollGift(actor, item) {
 export async function setStep(actor, value) {
   value = Math.max(0, Math.min(5, value));
   const upd = { "system.wounds.value": value };
+  if (actor.type === "villager" && value !== 4 && actor.getFlag?.("harrowmere", "stable")) upd["flags.harrowmere.stable"] = false;
   if (actor.type === "npc" && value === 0) upd["system.killsTaken"] = 0;
   return actor.update(upd);
 }
