@@ -149,8 +149,26 @@
       <h3 class="hm-h">Path and devotion</h3>
       <div class="hm-grid2">
         <label class="hm-block">Path <select name="system.path">{{selectOptions paths selected=system.path}}</select></label>
-        <label class="hm-block">Devotion 0-10 <small>(step 2 at 3, step 3 at 6, taken at 10)</small><input type="number" name="system.devotion" value="{{system.devotion}}" min="0" max="10"></label>
+        <div class="hm-block">Devotion 0-10 <small>(step 2 at 3, step 3 at 6, taken at 10)</small>
+          <div class="hm-deeds"><a data-action="adjust" data-field="system.devotion" data-delta="-1" data-max="10">−</a>
+            <input type="number" name="system.devotion" value="{{system.devotion}}" min="0" max="10">
+            <a data-action="adjust" data-field="system.devotion" data-delta="1" data-max="10" title="An act of devotion">+</a></div></div>
       </div>
+      {{#if pathInfo}}
+      <div class="hm-path {{#if pathInfo.taken}}taken{{/if}}">
+        <p><b>{{pathInfo.name}}.</b> {{pathInfo.lead}}</p>
+        <p class="hm-hint"><b>The price:</b> {{pathInfo.price}}</p>
+        {{#if pathInfo.taken}}<p class="hm-warn"><b>Devotion 10: the path takes you.</b> Your villager belongs to it now; the GM says what that means.</p>{{/if}}
+        {{#each pathInfo.steps}}
+        <div class="hm-path-step {{#if owned}}owned{{else}}{{#if open}}open{{else}}locked{{/if}}{{/if}}">
+          <header><b>Step {{n}}: {{title}}</b>
+            {{#if owned}}<span class="hm-pill">yours</span>{{else}}{{#if open}}<span class="hm-pill">unlocked</span>{{else}}<span class="hm-pill">at Devotion {{at}}</span>{{/if}}{{/if}}
+            {{#if canTake}}{{#if ../editable}}<button type="button" data-action="takeStep" data-step="{{i}}">Take it at dawn ({{../pathInfo.costText}})</button>{{/if}}{{/if}}</header>
+          {{#if open}}<p><b>Power.</b> {{power}}</p><p><b>Rite.</b> {{rite}}</p>{{else}}{{#if owned}}<p><b>Power.</b> {{power}}</p><p><b>Rite.</b> {{rite}}</p>{{else}}<p class="hm-hint">Locked until Devotion {{at}}.</p>{{/if}}{{/if}}
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
 
       <label class="hm-block">Notes<textarea name="system.biography" rows="6">{{system.biography}}</textarea></label>
     </div>

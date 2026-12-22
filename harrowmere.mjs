@@ -14,6 +14,7 @@ import { registerReloadWording, updateReloadWording } from "./module/reload.mjs"
 import { registerExpeditionSettings, importExpeditionJournals, startExpedition, openMineMap } from "./module/expeditions.mjs";
 import { registerArtSettings, migrateArtIfNeeded, applyTokenArt } from "./module/art.mjs";
 import { Muster, Warband, registerWarbandSettings } from "./module/warband.mjs";
+import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
 const MAP = "systems/harrowmere/assets/harrowmere-map.webp";
@@ -67,7 +68,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open() };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -78,6 +79,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", async () => {
   registerSocket();
+  registerPathSocket();
   migrateArtIfNeeded();
   if (game.user.isGM && !game.settings.get(HM.id, "setupDone")) {
     const ok = await foundry.applications.api.DialogV2.confirm({
@@ -102,11 +104,15 @@ Hooks.on("getSceneControlButtons", controls => {
     name: "hmSiege", title: "Siege board", icon: "fa-solid fa-chess-rook", button: true, visible: true, order: 99,
     onChange: () => SiegeBoard.open(), onClick: () => SiegeBoard.open()
   };
+  const attuneTool = {
+    name: "hmAttune", title: "Attune the selected villager to a path", icon: "fa-solid fa-book-skull", button: true,
+    visible: game.user.isGM, order: 100, onChange: () => attuneSelected(), onClick: () => attuneSelected()
+  };
   try {
-    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool);
+    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool);
     else {
       const t = controls.tokens ?? controls.token;
-      if (t?.tools) t.tools.hmSiege = tool;
+      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; }
     }
   } catch (err) { console.warn("Harrowmere | could not add the siege board button", err); }
 });

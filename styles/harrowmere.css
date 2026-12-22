@@ -222,3 +222,13 @@
 .hm-knack { display: flex; gap: 8px; align-items: flex-start; padding: 4px 2px; border-bottom: 1px solid #ccc; }
 .hm-knack.owned { opacity: .5; }
 .hm-knack input { flex: 0 0 auto; margin-top: 3px; }
+
+/* Paths of devotion */
+.hm-path { border: 1px solid var(--hm-ink); background: #fff; padding: 6px 8px; margin: 6px 0; }
+.hm-path.taken { border-color: #a3151b; }
+.hm-path-step { border-top: 1px solid var(--hm-line); padding: 4px 0; }
+.hm-path-step header { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hm-path-step header button { width: auto; margin-left: auto; line-height: 1.4; }
+.hm-path-step.locked { opacity: .55; }
+.hm-path-step p { margin: 2px 0; }
+.hm-attuned h2 { margin-top: 0; }

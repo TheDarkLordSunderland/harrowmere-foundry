@@ -2,6 +2,7 @@ import { HM } from "./config.mjs";
 import { reloadRounds, reloadLabel } from "./reload.mjs";
 import { quickStart } from "./quickstart.mjs";
 import { openKnacks } from "./knacks.mjs";
+import { pathContext, takeStep } from "./paths.mjs";
 import { CHOICES, choiceOptions, applyChoice } from "./choices.mjs";
 import { rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
 
@@ -170,7 +171,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["villager"],
     position: { width: 720, height: 860 },
-    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks }
+    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep }
   };
 
   static PARTS = { sheet: { template: "systems/harrowmere/templates/villager.hbs", scrollable: [".hm-body"] } };
@@ -179,6 +180,13 @@ export class VillagerSheet extends HarrowmereActorSheet {
 
   static #onQuickStart() { if (this.isEditable) return quickStart(this.document); }
   static #onKnacks() { if (this.isEditable) return openKnacks(this.document); }
+  static async #onTakeStep(event, target) {
+    if (!this.isEditable) return;
+    const a = this.document, i = Number(target.dataset.step);
+    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Take a path step" },
+      content: `<p>Take step ${i + 1} at dawn, instead of a knack? Its price is paid now.</p>`, rejectClose: false });
+    if (ok) return takeStep(a, a.system.path, i, { why: "Taken at dawn instead of a knack." });
+  }
 
   _onRender(context, options) {
     super._onRender(context, options);
@@ -211,6 +219,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
       traits: of("trait").map(i => ({ id: i.id, name: i.name, system: i.system, kindLabel: HM.traitKinds[i.system.kind] ?? "" })),
       gear: of("gear"),
       ranks: HM.ranks, paths: HM.paths, blank: items.length === 0,
+      pathInfo: pathContext(actor),
       choice: Object.fromEntries(Object.keys(CHOICES).map(k => [k, choiceOptions(k, actor.system[k])])),
       ...ladderContext(actor)
     });
