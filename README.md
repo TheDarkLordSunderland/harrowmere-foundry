@@ -14,6 +14,9 @@ A game system for Foundry VTT version 14 (works on 13 too). One install holds th
 **If you rent a server (The Forge, Molten, ForgeVTT and so on)**
 Upload the unzipped `harrowmere` folder into `Data/systems/` with the host's file manager, then restart the server. (Hosts that only install from a manifest URL need the files on the web; ask Claude to put it on GitHub for you.)
 
+## Token art
+Every villager, enemy and warband unit comes with a round token, made from game-icons.net icons (credits in CREDITS.md and on the Credits page of the player rules). Quick start gives a villager its profession's token. When you update, actors and tokens already in your world that still have the plain grey figure get their art automatically; anything you picked yourself is left alone. To run it again, use the macro or type game.harrowmere.applyTokenArt() in the console (F12).
+
 ## First launch
 - As GM, say yes to "Set up this world". It imports the player rules and GM guide as journals (players can read the rules, not the GM guide) and makes the Harrowmere map scene.
 - Open the **siege board** with the rook icon in the token controls, the "Siege board" button at the top of the Actors tab, or Shift+B. It starts where your table left off: Night 1, North and South gates and the church roof wrecked, Take the Bell at 5 of 8. Set Walls and Stores to match your paper board.

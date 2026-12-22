@@ -292,7 +292,7 @@
   },
   {
    "_id": "3bwitVNZrnvaQg7C",
-   "name": "Page",
+   "name": "Professions: locals",
    "type": "text",
    "sort": 1300,
    "title": {
@@ -316,7 +316,7 @@
   },
   {
    "_id": "t2YyBBG7bNXEUZrQ",
-   "name": "Page (2)",
+   "name": "Professions: outsiders",
    "type": "text",
    "sort": 1400,
    "title": {
