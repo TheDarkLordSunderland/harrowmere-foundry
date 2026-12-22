@@ -1,6 +1,7 @@
 import { HM } from "./config.mjs";
 import { reloadRounds, reloadLabel } from "./reload.mjs";
 import { quickStart } from "./quickstart.mjs";
+import { openKnacks } from "./knacks.mjs";
 import { CHOICES, choiceOptions, applyChoice } from "./choices.mjs";
 import { rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
 
@@ -137,7 +138,8 @@ class HarrowmereActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #onAdjust(event, target) {
     const path = target.dataset.field;
     const cur = Number(foundry.utils.getProperty(this.document, path)) || 0;
-    return this.document.update({ [path]: Math.max(0, cur + Number(target.dataset.delta)) });
+    const max = target.dataset.max !== undefined ? Number(target.dataset.max) : Infinity;
+    return this.document.update({ [path]: Math.min(max, Math.max(0, cur + Number(target.dataset.delta))) });
   }
 
   static #onEditImage() { if (this.isEditable) return pickImage(this.document); }
@@ -168,7 +170,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["villager"],
     position: { width: 720, height: 860 },
-    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart }
+    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks }
   };
 
   static PARTS = { sheet: { template: "systems/harrowmere/templates/villager.hbs", scrollable: [".hm-body"] } };
@@ -176,6 +178,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
   _tab = "main";
 
   static #onQuickStart() { if (this.isEditable) return quickStart(this.document); }
+  static #onKnacks() { if (this.isEditable) return openKnacks(this.document); }
 
   _onRender(context, options) {
     super._onRender(context, options);

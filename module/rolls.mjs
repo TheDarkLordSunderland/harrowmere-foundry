@@ -138,7 +138,7 @@ async function rollDialog(o, { woundMod, maxOwnGrit, step, isVillager }) {
   content += num("dread", "Dread the GM spends", 0, "min=0 max=5", "-1 each. Every helper gets +1 free when Dread is on the roll.");
   if (o.damage) content += num("extra", "Extra damage steps", 0, "min=0", "Volley +1, hold your fire +1, charge +1.");
   if (o.gift?.drainOptions?.length) {
-    const opts = o.gift.drainOptions.map(d => `<option value="${d}" ${d === o.gift.drain ? "selected" : ""}>${d === "bleed" ? "Bleed for it (no Power, +1 Suspicion)" : `Drain ${d} Power`}${o.gift.tierLabels?.[d] ? ` (${o.gift.tierLabels[d]})` : ""}</option>`).join("");
+    const opts = o.gift.drainOptions.map(d => `<option value="${d}" ${d === o.gift.drain ? "selected" : ""}>${d === "bleed" ? "Bleed for it (no Power, +1 Suspicion)" : d === 0 ? "Gift-Wise: no drain (once a night)" : `Drain ${d} Power`}${o.gift.tierLabels?.[d] ? ` (${o.gift.tierLabels[d]})` : ""}</option>`).join("");
     content += `<div class="form-group"><label>Push it</label><div class="form-fields"><select name="drain">${opts}</select></div>
       <p class="hint">You can't push harder than your remaining Power (${o.actor?.system.power?.value ?? 0}).</p></div>`;
   }
@@ -229,6 +229,8 @@ export function rollGift(actor, item) {
   let drainOptions = s.tiers ? [1, 3, 5] : (drain ? [drain] : []);
   if (actor.type === "villager") drainOptions = drainOptions.filter(d => d <= power);
   if (s.kind === "oldblood" && actor.type === "villager") drainOptions.push("bleed");
+  // The Gift-Wise knack: once per night, use your gift without draining Power.
+  if (actor.type === "villager" && (s.tiers || drain) && actor.items.some(i => i.type === "trait" && i.name === "Gift-Wise")) drainOptions.push(0);
   if (!drainOptions.length && (s.tiers || drain) && actor.type === "villager")
     return ui.notifications.warn(`${actor.name} has no Power left for ${item.name}. Drained Power comes back at dawn.`);
   return rollCheck({

@@ -138,7 +138,11 @@
       <div class="hm-grid3">
         <label class="hm-block">Rank <select name="system.rank">{{selectOptions ranks selected=system.rank}}</select></label>
         <label class="hm-block">Nights survived <input type="number" name="system.nights" value="{{system.nights}}"></label>
-        <label class="hm-block">Deeds (3 = improvement at dawn) <input type="number" name="system.deeds" value="{{system.deeds}}" min="0" max="3"></label>
+        <div class="hm-block">Deeds <small>(3 = an improvement at dawn, or a knack)</small>
+          <div class="hm-deeds"><a data-action="adjust" data-field="system.deeds" data-delta="-1" data-max="3" title="Take one off">−</a>
+            <input type="number" name="system.deeds" value="{{system.deeds}}" min="0" max="3">
+            <a data-action="adjust" data-field="system.deeds" data-delta="1" data-max="3" title="A deed done">+</a>
+            {{#if editable}}<button type="button" data-action="knacks" title="Open the knacks: buy one for 3 deeds, or take your free dawn knack"><i class="fa-solid fa-star"></i> Knacks</button>{{/if}}</div></div>
       </div>
       <label class="hm-block">Scars <input type="text" name="system.scars" value="{{system.scars}}"></label>
 

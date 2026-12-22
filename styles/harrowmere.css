@@ -212,3 +212,13 @@
 .hm-workshop button { flex: 1 1 45%; flex-wrap: wrap; text-align: left; }
 .hm-workshop small { flex-basis: 100%; font-size: 11px; opacity: .8; }
 .hm-lost { margin: 0; padding-left: 18px; }
+
+/* Deeds and knacks */
+.hm-deeds { display: flex; align-items: center; gap: 4px; }
+.hm-deeds input { width: 44px; text-align: center; }
+.hm-deeds a { padding: 0 6px; cursor: pointer; font-weight: bold; }
+.hm-deeds button { width: auto; flex: 0 0 auto; margin-left: 6px; line-height: 1.4; }
+.hm-knack-list { max-height: 420px; overflow-y: auto; }
+.hm-knack { display: flex; gap: 8px; align-items: flex-start; padding: 4px 2px; border-bottom: 1px solid #ccc; }
+.hm-knack.owned { opacity: .5; }
+.hm-knack input { flex: 0 0 auto; margin-top: 3px; }
