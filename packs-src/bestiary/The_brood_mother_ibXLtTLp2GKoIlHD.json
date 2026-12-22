@@ -1,0 +1,66 @@
+{
+ "_id": "ibXLtTLp2GKoIlHD",
+ "name": "The brood-mother",
+ "type": "npc",
+ "img": "systems/harrowmere/assets/tokens/the-brood-mother.webp",
+ "system": {
+  "faction": "The Gnawkin",
+  "attack": 14,
+  "damage": "M3K",
+  "ap": false,
+  "armour": 2,
+  "protection": 0,
+  "breaksAt": 5,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": false,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Damage:</b> Teeth and claws M3K</p><p>Big as a plough-horse, and blind. She attacks whoever made the most noise this round: guns first, then shouting, then steel. Anyone who stands still and silent can't be her target. While she lives, no swarm near her breaks.</p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "ZPbJT2jdMPPuLF8W",
+ "sort": 510,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "The brood-mother",
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/harrowmere/assets/tokens/the-brood-mother.webp"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!ibXLtTLp2GKoIlHD"
+}

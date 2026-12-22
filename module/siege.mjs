@@ -1,6 +1,7 @@
 import { HM } from "./config.mjs";
 import { spawnWave, areaHit, seatWarboss, isWarboss } from "./tools.mjs";
 import { Ledger } from "./ledger.mjs";
+import { startExpedition, changeExpedition, endExpedition, placeTrouble, openMineMap, expeditionContext } from "./expeditions.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -33,6 +34,7 @@ export function freshSiege() {
     clocks: CLOCKS.map(([faction, name, segments, hidden, active, when], i) => ({
       id: foundry.utils.randomID(), faction, name, segments, filled: 0, hidden, active, when, auto: faction === "Brandt's farm"
     })),
+    expedition: null, sitesDone: [],
     ballad: [],
     chronicle: ""
   };
@@ -58,7 +60,7 @@ export function campaignSiege() {
 export const Siege = {
   get() {
     const s = foundry.utils.deepClone(game.settings.get(HM.id, "siege"));
-    s.roar ??= 0; s.plunder ??= 0;
+    s.roar ??= 0; s.plunder ??= 0; s.expedition ??= null; s.sitesDone ??= [];
     return s;
   },
   /** Dread each phase: one per player, but six at most with seven or more (Running it for Nine). */
@@ -143,6 +145,11 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       warboss: SiegeBoard.#onWarboss,
       spawnWave: () => spawnWave(),
       spendPowder: SiegeBoard.#onSpendPowder,
+      expStart: () => startExpedition(),
+      expChange: (event, target) => changeExpedition(target.dataset.key, Number(target.dataset.delta)),
+      expHome: () => endExpedition(),
+      expTrouble: () => placeTrouble(),
+      expMap: () => openMineMap(),
       areaHit: () => areaHit(),
       ledger: () => Ledger.open(),
       seatWarboss: () => seatWarboss(),
@@ -175,7 +182,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       svg: pie(c, gm)
     }));
     return {
-      gm, s, warboss, canWarband: gm || warboss,
+      gm, s, exp: expeditionContext(s), warboss, canWarband: gm || warboss,
       seatName: game.users.get(seatId)?.name ?? "",
       bell: bell ? { ...bell, svg: pie(bell, false) } : null,
       roarCells: Array.from({ length: 6 }, (_, i) => i < s.roar),

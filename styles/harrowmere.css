@@ -178,3 +178,14 @@
 .hm-ledger-add input[name=text] { flex: 1; }
 .hm-ledger-add input[name=susp] { width: 48px; }
 .hm-ledger-add button { width: auto; flex: none; }
+
+/* Daylight expeditions */
+.hm-exped { border: 1.5px solid #b8892b; background: #fffaf0; padding: 0 8px 6px; margin-top: 8px; }
+.hm-exped .hm-h { border-color: #b8892b; }
+.hm-exped-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.hm-exped-track { display: flex; align-items: center; gap: 5px; }
+.hm-exped-track a { font-weight: 700; padding: 0 3px; }
+.hm-exped .sun .on { background: #d99a1f; }
+.hm-exped .noise .on { background: var(--hm-red); }
+.hm-exped .load .on { background: #6e5a46; }
+.hm-choice { display: block; margin: 4px 0; }

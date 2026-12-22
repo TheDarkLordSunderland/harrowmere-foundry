@@ -33,7 +33,7 @@ M = {
  'Bray-bull': ('bull', 'hornkin'), 'Carrion-hags, flock': ('harpy', 'hornkin'), 'The Gorge-Beast': ('shark-jaws', 'hornkin'),
  'The Bray-Seer Ulmoth': ('ram', 'hornkin'),
  'Gnawkin swarm': ('rat', 'gnawkin'), 'Diggers': ('mining', 'gnawkin'), 'Glass-gunners, pair': ('rifle', 'gnawkin'),
- 'Gas-throwers': ('gas-mask', 'gnawkin'), 'Skritch Nine-Tails, tunnel-master': ('mouse', 'gnawkin'), 'Brute-rats, pair': ('ogre', 'gnawkin'),
+ 'Gas-throwers': ('gas-mask', 'gnawkin'), 'Gnawkin overseer': ('whip', 'gnawkin'), 'The brood-mother': ('mole', 'gnawkin'), 'Skritch Nine-Tails, tunnel-master': ('mouse', 'gnawkin'), 'Brute-rats, pair': ('ogre', 'gnawkin'),
  'The Grinder': ('drill', 'gnawkin'), 'The Grey Whisperer': ('hooded-figure', 'gnawkin'),
  'Risen dead, mob': ('shambling-zombie', 'dead'), 'Grave-bats, swarm': ('evil-bat', 'dead'), 'Charmed thrall': ('puppet', 'dead'),
  'Her get': ('vampire-dracula', 'dead'), 'Countess Ysolde Varn': ('vampire-cape', 'dead'), 'The Pale Cavalier': ('black-knight-helm', 'dead'),

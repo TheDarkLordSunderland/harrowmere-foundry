@@ -52,7 +52,7 @@ async function worldFolder(name, type = "Actor", color = null) {
 }
 
 /** Get (or import once) a world actor to drop tokens from. Uses the warband's own actors when the warboss has a seat. */
-async function worldActorFor(name) {
+export async function worldActorFor(name) {
   const seat = game.settings.get(HM.id, "warbossUser");
   if (seat) {
     const wb = game.folders.find(f => f.type === "Actor" && f.name === "Gutrakk's warband");

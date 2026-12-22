@@ -1,0 +1,162 @@
+{
+ "_id": "0HEFLKRTarvSoTHN",
+ "name": "GM: daylight expeditions",
+ "pages": [
+  {
+   "_id": "8R43TQOZlox8oHrf",
+   "name": "Running an expedition",
+   "type": "text",
+   "sort": 100,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.8R43TQOZlox8oHrf",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Daylight expeditions</p><h1 class=\"sm\">Running an expedition</h1><p class=want>One trip each day phase, for as many squads as want to go. Allow 30 to 45 minutes on top of the usual day.</p></header>\n<h2>In order</h2><ol class=\"steps\">\n<li><b>Pick a place, and who goes.</b> Whole squads go or stay. If no squad stays home, roll a siege event (d12, GM Toolkit) with nobody there to deal with it.</li>\n<li><b>Load up.</b> Cart, mule or on foot. One band may come. It carries 1 load, and if it fires muskets it costs 1 Stores per scene, as usual.</li>\n<li><b>The road out.</b> Move the sun. One scout rolls Dexterity (or Wisdom to track). Success: you arrive unseen, and the enemy does nothing in the first round of the first fight. Fail: Noise&nbsp;+1. With the cart, there's no roll and no surprise.</li>\n<li><b>The trouble.</b> A fight costs one box of sun and lasts three rounds, like a wave. Or talk, sneak or trick your way past.</li>\n<li><b>Haul.</b> One box of sun. Each squad rolls once: Strength (Hard Labour), or Intelligence for a clever rig. Success: 1 load. Margin 5+: 2 loads. Fail: 1 load, and Noise&nbsp;+1. Haul again if there's more and you dare.</li>\n<li><b>The road home.</b> Move the sun. Add the loads to Stores. Stores stops at 10, so spend anything over that on today's defence works.</li></ol>\n<p>You can turn back at any point and keep what's loaded. Squads that run from a fight drop one load each. Each place can only be emptied once.</p>\n<h2>Fighting by day</h2><table><tr><th>Where</th><th>What changes</th></tr><tr><td><b>Open ground</b></td><td>Nobody is ambushed. Before a fight starts, everyone on both sides with a loaded gun or a bow gets one shot as the enemy closes.</td></tr><tr><td><b>Rain and drizzle</b></td><td>Matchlocks misfire on 15+ outdoors (Day 2's weather). Mines, barns and holds are dry.</td></tr><tr><td><b>Tunnels and holds</b></td><td>No light means Blinded (-4). Pikes, halberds and two-handed swords are at -2. After the first round of gunfire, smoke gives -2 to shoot until the fight ends.</td></tr><tr><td><b>Hornkin</b></td><td>Attack -2 away from the trees, and no Stealth in the open.</td></tr><tr><td><b>The dead</b></td><td>The sun stops them. They only move in the dark: cellars, crypts, a ship's hold.</td></tr><tr><td><b>Gnawkin</b></td><td>Attack -2 in daylight. They won't chase you out of the tunnel mouth.</td></tr><tr><td><b>Grenn</b></td><td>They don't care what time it is.</td></tr></table>\n<h2>Powder on the road</h2><ul>\n<li>If fire reaches the cart, one powder load goes up: D2K to everyone beside it.</li>\n<li>If someone's gift brings rain or a storm while there's powder on the cart, lose one powder load, unless the players said they'd covered it.</li>\n<li>A powder load can be kept as one <b>powder keg</b> (D2K, large area) in place of the +1 Stores.</li></ul>\n<h2>Caught by the dark</h2><p>Past box 6, the squads outside meet the first mob of tonight's first wave on the road, in the dark. They start the night outside the gate, with whatever they carried.</p>\n<h2>How many enemies</h2><p>Each place lists its trouble <b>per squad</b>. One squad out means one mob. Add the leader when two or more squads go. With 4 to 6 players, count them as two squads.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "Le4QheoP7HiDNyaA",
+   "name": "The Old Delve",
+   "type": "text",
+   "sort": 200,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.Le4QheoP7HiDNyaA",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Expedition: Day 2 is the best time for it</p><h1 class=\"sm\">The Old Delve</h1><p class=want>Near. 4 powder. Held by the Gnawkin.</p></header>\n<p class=\"read\">The track up to the Delve is all bramble now. The winding house has lost its roof. The mouth of the mine breathes out at you, warm and sour, like a stable nobody has mucked out. Something has worn the rails bright.</p>\n<p><b>The truth:</b> the tavern rumour about rats in the old mine is right, except they aren't rats. The Gnawkin came in through the deep workings, following a seam of witchglass. This is where the tunnel toward Harrowmere starts.</p>\n<h2>What's where</h2><table><tr><th></th><th>Place</th><th>What happens there</th></tr><tr><td><b>1</b></td><td><b>The mouth</b></td><td>Diggers are dumping rock on the spoil heap, blinking in the light. If the scout succeeded, walk past them or jump them with no fight and no sun spent. If not, one runs inside: Noise&nbsp;+1.</td></tr><tr><td><b>2</b></td><td><b>The ore gallery</b></td><td><b>The first fight.</b> One Gnawkin swarm per squad. With two or more squads, an overseer leads them, and with three, add gas-throwers. There's an ore cart on the rails, and it still rolls.</td></tr><tr><td><b>3</b></td><td><b>The powder house</b></td><td>An iron door, rusted shut. Strength or Intelligence opens it. A fail opens it too, with a scream of hinges: Noise&nbsp;+1. Inside are 4 loads of dry powder in lead-lined kegs. <b>No flames.</b> If a gun misfires in here, or a shot misses by 5+, a keg goes up: D2K to everyone in the room, and one load is gone.</td></tr><tr><td><b>4</b></td><td><b>The drowned level</b></td><td>Black water behind a rotten timber dam. Break it (Intelligence, or any blast) and the flood goes down into the nest.</td></tr><tr><td><b>5</b></td><td><b>The nest</b></td><td><b>The second fight, if they want it.</b> The brood-mother, plus one swarm for each squad after the first.</td></tr><tr><td><b>6</b></td><td><b>The witchglass seam</b></td><td>One shard for each villager who reaches in. It gives +3 Power for one roll and then a Mark, and the Gnawkin hunt whoever carries it. Three or more shards in town will bring the Grey Whisperer.</td></tr><tr><td><b>7</b></td><td><b>The air chimney</b></td><td>A tight climb from the hillside straight into the nest. A scout who beats the road roll by 5+ finds it.</td></tr><tr><td><b>8</b></td><td><b>The new tunnel</b></td><td>Fresh spoil, and claw marks at waist height. It runs straight toward the town's cellars.</td></tr></table>\n<h2>When Noise reaches 3</h2><p>The brood-mother comes up out of the dark to wherever the players are. She joins the fight they're in, or starts a new one. Set Noise back to 0.</p>\n<div class=\"note2\"><b>Let them talk.</b> The overseer would rather live. He'll trade the powder, which the Gnawkin have no use for, if the villagers swear to leave the deep workings alone. No fight and no Noise, but Undermine the Walls goes up 1.</div>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "2Lw1JYB1e9YWtBhI",
+   "name": "The Old Delve, continued",
+   "type": "text",
+   "sort": 300,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.2Lw1JYB1e9YWtBhI",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Expedition: the Old Delve</p><h1 class=\"sm\">The Old Delve, continued</h1></header>\n<h2>Two new enemies</h2><table><tr><th>Who</th><th>Attack</th><th>Damage</th><th>Armour</th><th>Breaks at</th><th>Notes</th></tr><tr><td><b>Gnawkin overseer</b></td><td>10</td><td>Hooked whip W4M</td><td>1</td><td>Wounded</td><td>Swarms near him don't break. Carries a tunnel map: take it for -1 on the Gnawkin clock.</td></tr><tr><td><b>The brood-mother</b></td><td>14</td><td>Teeth and claws M3K</td><td>2</td><td>Killed</td><td>Big as a plough-horse, and blind. She attacks whoever made the most noise this round: guns first, then shouting, then steel. Anyone who stands still and silent can't be her target. While she lives, no swarm near her breaks.</td></tr></table>\n<p>Diggers, swarms and gas-throwers are on the roster. A wet cloth over the face gives armour 2 against the gas, and there's plenty of water on the drowned level.</p>\n<h2>The ore cart</h2><p>It holds up to four loads and three villagers, and it's downhill all the way to the mouth. One person works the brake and rolls <b>Dexterity</b>.</p><table><tr><th>Roll</th><th>What happens</th></tr><tr><td><b>Success</b></td><td>Out of the mine in one breath. Everyone aboard leaves the fight, and nothing catches them.</td></tr><tr><td><b>Margin 5+</b></td><td>The same, and it goes through one mob on the way: W3K.</td></tr><tr><td><b>Fail</b></td><td>It jumps the rails at the bend. W4M to everyone aboard, one load lost, Noise&nbsp;+1.</td></tr></table>\n<h2>Shutting the tunnel</h2><table><tr><th>How</th><th>Cost</th><th>What it does</th></tr><tr><td><b>Kill the brood-mother</b></td><td>A fight</td><td>Undermine the Walls -2.</td></tr><tr><td><b>Blow the new tunnel</b></td><td>One powder load, and Intelligence (Gunnery) to set it. On a complication it goes off early: D2K</td><td>Undermine the Walls -2. No diggers tonight.</td></tr><tr><td><b>Break the dam</b></td><td>Everyone must leave at once. Any powder not on a cart is ruined</td><td>The nest drowns, brood-mother and all. Undermine the Walls -2. No diggers tonight.</td></tr></table>\n<p>These add up, as far as 0. If the clock reaches 0, drop the Gnawkin wave from Night 2 completely and give the players the quiet they earned.</p>\n<h2>If they leave it for later</h2><p>On Day 3 or 4, add one swarm to each fight and take one powder load away. The Gnawkin have been busy.</p>\n<h2>Coming home on Day 2</h2><p>If Brandt's farm is due to go up today, the returning squads see the black smoke first. They can reach the farm before Garrow and the watch do, with a cart full of powder behind them and a burning house in front.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "DlZcbGhiyWrKwNsc",
+   "name": "The Old Delve: GM map",
+   "type": "image",
+   "sort": 400,
+   "title": {
+    "show": false,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.DlZcbGhiyWrKwNsc",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "src": "systems/harrowmere/assets/old-delve-gm.webp",
+   "image": {
+    "caption": "The Old Delve: GM map"
+   }
+  },
+  {
+   "_id": "OjxHqEMTMmraTExQ",
+   "name": "Five more places",
+   "type": "text",
+   "sort": 500,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.OjxHqEMTMmraTExQ",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Expeditions</p><h1 class=\"sm\">Five more places</h1><p class=want>Trouble is listed per squad.</p></header><div class=\"site\"><h2>Reapers' Barn <small>Near · 2 food · easy</small></h2><p class=\"read\">The scythes are still standing in the last row. Crows lift off the barn roof, and something inside knocks over a pail.</p><p><b>Trouble:</b> One wolf pack per squad, feeding. They bolt from fire.</p><p><b>Noise 3:</b> A pack of horned hounds that has been following the wolves.</p><p><b>Another way:</b> Bar the doors and smoke them out: Intelligence, and no fight.</p><p><b>Also:</b> Six reapers are hiding in the hayloft. Talk them down (Charisma) and they come home as a raw band.</p></div><div class=\"site\"><h2>The raiders' camp <small>Near · 3 mixed · hard</small></h2><p class=\"read\">You smell it first: burnt pork and lamp oil. They've made a bonfire of somebody's cart, and most of them are asleep on top of your grain.</p><p><b>Trouble:</b> First squad: a mob of Snivs. Second: a Grenn mob. Third: a biter pack. With two or more squads, a Grenn nob is in charge. If your guest warboss is there, he plays them.</p><p><b>Noise 3:</b> A second Grenn mob comes back from the woods, delighted.</p><p><b>Another way:</b> Challenge the nob in front of his boys. One villager fights him alone, and the winner's side keeps the lot.</p><p><b>Also:</b> Win here and Take the Bell drops 1, or 2 if the nob dies. If Mogrub is building something, one haul action burns it. The warboss gets half its cost back.</p></div><div class=\"site\"><h2>The charcoal burners <small>Near · 2 powder · talk first</small></h2><p class=\"read\">Blue smoke, stacked cordwood, and three people who stopped talking when you stepped off the path. One of them is holding a very good bow.</p><p><b>Trouble:</b> None, unless you start it: one rebel band per squad, and Mags Thorley leads. They're Freeholders, and the powder is for a rising.</p><p><b>Noise 3:</b> Hornkin skirmishers, drawn by the voices. The rebels will fight beside you.</p><p><b>Another way:</b> Clear out the Hornkin skirmishers that have been taking her people (one group per squad) and she gives you the powder free.</p><p><b>Also:</b> A Charisma roll buys it for a promise: Raise the Valley +1, and +1 Suspicion for whoever swore. Take it by force and it's Raise the Valley +2 and Standing -1 for everyone who went.</p></div>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "h3Xgi4iaGfMmpdf0",
+   "name": "Five more places, continued",
+   "type": "text",
+   "sort": 600,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.h3Xgi4iaGfMmpdf0",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Expeditions</p><h1 class=\"sm\">Five more places, continued</h1></header><div class=\"site\"><h2>The <i>Patient Margit</i> <small>Far · 3 powder · dark below</small></h2><p class=\"read\">She lies on her side in the reeds with her crew's washing still on the line. The deck is warm in the sun. The hatch is open a hand's width, and it's very cold in there.</p><p><b>Trouble:</b> One mob of risen dead per squad, all of them in the hold. They won't cross the edge of the sunlight. Haulers have to go in.</p><p><b>Noise 3:</b> One of the Countess's get wakes up in the bilge. It can't leave the hold either.</p><p><b>Another way:</b> Chop the deck open (Strength, one box of sun, Noise&nbsp;+1). Daylight floods the hold and everything in it drops.</p><p><b>Also:</b> You can bring a boat in place of the cart: it carries 4 and needs no road. The first failed haul puts a load in the river. Give the crew a proper burial and The Tithe drops 1.</p></div><div class=\"site\"><h2>The strangers' wagon <small>Far · 3 powder · very hard</small></h2><p class=\"read\">Good horses. Clean boots. Four riders playing cards on a barrel, with long guns across their knees. They've already seen you.</p><p><b>Trouble:</b> Four Ostrel dragoons, however many squads come. With three squads, add an Ostrel pike and shot band. In the open they get their shots first.</p><p><b>Noise 3:</b> Two of them ride for help. Four more arrive in two rounds.</p><p><b>Another way:</b> Come in Ostrel colours, or with an Ostrel rider who knows the talk. Or bet the wagon on a duel. They're bored and proud, and they'd love one.</p><p><b>Also:</b> Each squad also finds 6 Ostrel cartridges. Sealed orders in the wagon knock 1 off Bleed the Crown, and prove that Ostrel burned Fort Kessel.</p></div>\n<h2>Where they fit</h2><table><tr><th>Day</th><th>Good choices</th><th>Why</th></tr><tr><td><b>Day&nbsp;2</b></td><td>The Old Delve, Reapers' Barn</td><td>The Gnawkin come tonight, so shutting the tunnel matters now. The barn suits a hurt or nervous party.</td></tr><tr><td><b>Day&nbsp;3</b></td><td>The raiders' camp, the charcoal burners</td><td>The Grenn have just attacked, and their camp is full of loot and hangovers. The cultists strike at home while the squads are away.</td></tr><tr><td><b>Day&nbsp;4</b></td><td>The <i>Patient Margit</i>, the strangers' wagon</td><td>The army is late and the finale will eat powder. These two are the last big hauls, and the longest roads home.</td></tr></table>\n<div class=\"note2\"><b>What a load is worth:</b> a musket band that fires costs 1 Stores per scene. With a musket band at each gate, one wave costs 3, so the Delve's 4 loads pay for a bit more than one wave of full musket fire. Mix in bows and pikes and it lasts longer.</div>\n<p class=\"run\"><b>Running it:</b> cut between the expedition and the squads at home, one scene each. Leave the road at an uneasy moment, and come back to it once the ditch is dug.</p>",
+    "format": 1
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 40,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!journal!0HEFLKRTarvSoTHN",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "_id": "sh3xcvHOLM50BmD4",
+ "name": "Harrowmere: beyond the barricade",
+ "pages": [
+  {
+   "_id": "eVcDelJ053a8AmSj",
+   "name": "Beyond the barricade",
+   "type": "text",
+   "sort": 100,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!sh3xcvHOLM50BmD4.eVcDelJ053a8AmSj",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">For the players</p><h1 class=\"sm\">Beyond the barricade</h1><p class=want>The town is short of powder. There's more out there, if someone is brave enough to fetch it before dark.</p></header>\n<h2>Where it might be</h2><table><tr><th>Place</th><th>What the town remembers</th><th>Might hold</th><th>Road</th></tr><tr><td><b>The Old Delve</b></td><td>The mine in the hills that gave Harrowmere its lead and saltpetre. Shut after the great fall, thirty years ago. The powder house was never emptied. Lately, folk hear scratching.</td><td>4&nbsp;powder</td><td>Near</td></tr><tr><td><b>Reapers' Barn</b></td><td>The last harvest never came in. The reapers never came back either.</td><td>2&nbsp;food</td><td>Near</td></tr><tr><td><b>The raiders' camp</b></td><td>The Grenn who hit the town carried off what they could. You can see their smoke from the bell tower.</td><td>3&nbsp;mixed</td><td>Near</td></tr><tr><td><b>The charcoal burners</b></td><td>They live at the edge of the Wyldwood and pay no tax. Somebody has been selling them powder.</td><td>2&nbsp;powder</td><td>Near</td></tr><tr><td><b>The <i>Patient Margit</i></b></td><td>A king's powder barge, bound for the Rim. She never arrived. An eel-fisher saw a mast in the reeds, downriver.</td><td>3&nbsp;powder</td><td>Far</td></tr><tr><td><b>The strangers' wagon</b></td><td>Riders in foreign coats, camped beyond Crow Hill with a covered wagon and a guard on it.</td><td>3&nbsp;powder</td><td>Far</td></tr></table>\n<h2>The sun</h2><p>Move the token one box for a <b>near</b> road or two for a <b>far</b> one, each way. Move it one box for each <b>fight</b>, each <b>haul</b> and each long talk or search. After box 6 it's dark.</p>\n<h2>The noise</h2><p>Add one for each fight where anyone fired a gun, each blast, and each haul roll that fails. At 3, something hears you.</p>\n<h2>The load</h2><p>Each load brought home is <b>+1 Stores</b>. A squad on foot carries 1. A mule carries 1 more. The town's ox-cart carries 4, but it needs a road and it can't sneak. A friend who can't walk takes the place of one load.</p>\n<div class=\"note2\"><b>If you go, you're gone all day.</b> Your squad can't build a defence work, rest a wound or finish a ritual in town. Bringing a load home counts as a deed for the town.</div>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "tRijC31UQe9UDtVs",
+   "name": "The Old Delve: the town's plan",
+   "type": "image",
+   "sort": 200,
+   "title": {
+    "show": false,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!sh3xcvHOLM50BmD4.tRijC31UQe9UDtVs",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "src": "systems/harrowmere/assets/old-delve.webp",
+   "image": {
+    "caption": "The Old Delve: the town's plan"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 20,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "_key": "!journal!sh3xcvHOLM50BmD4",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

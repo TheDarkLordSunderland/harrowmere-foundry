@@ -11,6 +11,7 @@ import { Siege, SiegeBoard, registerSiegeSettings } from "./module/siege.mjs";
 import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss } from "./module/tools.mjs";
 import { registerMoneyWording, updateMoneyWording } from "./module/money.mjs";
 import { registerReloadWording, updateReloadWording } from "./module/reload.mjs";
+import { registerExpeditionSettings, importExpeditionJournals, startExpedition, openMineMap } from "./module/expeditions.mjs";
 import { registerArtSettings, migrateArtIfNeeded, applyTokenArt } from "./module/art.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
@@ -44,6 +45,7 @@ Hooks.once("init", () => {
   registerLedgerSettings();
   registerMoneyWording();
   registerReloadWording();
+  registerExpeditionSettings();
   registerArtSettings();
   registerChatListeners();
   registerLedgerHooks();
@@ -62,7 +64,8 @@ Hooks.once("init", () => {
   });
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
-    spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt };
+    spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
+    startExpedition, openMineMap };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -88,6 +91,7 @@ Hooks.once("ready", async () => {
   }
   await updateMoneyWording();
   await updateReloadWording();
+  await importExpeditionJournals();
 });
 
 /* Siege board buttons: token controls and the Actors sidebar. */

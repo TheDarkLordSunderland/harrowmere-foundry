@@ -20,9 +20,36 @@
   <div class="hm-gm-tools">
     <button type="button" data-action="spawnWave"><i class="fa-solid fa-skull"></i> Send in a wave</button>
     <button type="button" data-action="spendPowder" title="1 Stores per scene for each musket band that fired, and for the falconet"><i class="fa-solid fa-bomb"></i> Spend powder</button>
+    {{#unless exp}}<button type="button" data-action="expStart" title="Send squads out by day to bring back powder and food"><i class="fa-solid fa-sun"></i> Daylight expedition</button>{{/unless}}
     <button type="button" data-action="areaHit"><i class="fa-solid fa-burst"></i> Hit everything selected</button>
     <button type="button" data-action="ledger"><i class="fa-solid fa-book-skull"></i> Rook's ledger</button>
     <button type="button" data-action="seatWarboss"><i class="fa-solid fa-crown"></i> Warboss seat{{#if seatName}}: {{seatName}}{{/if}}</button>
+  </div>
+  {{/if}}
+
+  {{#if exp}}
+  <div class="hm-exped">
+    <h3 class="hm-h">Expedition: {{exp.name}} <small>{{exp.road}} road{{#if gm}} · {{exp.left}} {{exp.kind}} left there{{/if}}</small></h3>
+    <div class="hm-exped-row">
+      <div class="hm-exped-track" title="One box for each fight, haul or long talk. After box 6 it's dark."><span class="hm-track-label">Sun</span>
+        {{#if gm}}<a data-action="expChange" data-key="sun" data-delta="-1">−</a>{{/if}}
+        <span class="hm-roar-cells sun">{{#each exp.sun}}<span class="{{#if on}}on{{/if}}"></span>{{/each}}</span>
+        {{#if gm}}<a data-action="expChange" data-key="sun" data-delta="1">+</a>{{/if}}{{#if exp.dark}}<b>dark</b>{{/if}}</div>
+      <div class="hm-exped-track" title="One for each fight with gunfire, each blast and each failed haul. At 3, something hears you."><span class="hm-track-label">Noise</span>
+        {{#if gm}}<a data-action="expChange" data-key="noise" data-delta="-1">−</a>{{/if}}
+        <span class="hm-roar-cells noise">{{#each exp.noise}}<span class="{{#if on}}on{{/if}}"></span>{{/each}}</span>
+        {{#if gm}}<a data-action="expChange" data-key="noise" data-delta="1">+</a>{{/if}}</div>
+      <div class="hm-exped-track" title="Each load brought home is +1 Stores."><span class="hm-track-label">Load</span>
+        {{#if gm}}<a data-action="expChange" data-key="loads" data-delta="-1" title="Lost: dropped, drowned or burned">−</a>{{/if}}
+        <span class="hm-roar-cells load">{{#each exp.load}}<span class="{{#if on}}on{{/if}}"></span>{{/each}}</span>
+        {{#if gm}}<a data-action="expChange" data-key="loads" data-delta="1" title="Loaded">+</a>
+        <a data-action="expChange" data-key="undoLoad" data-delta="-1" title="Undo: put a load back where it was"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}</div>
+    </div>
+    {{#if gm}}<div class="hm-gm-tools">
+      <button type="button" data-action="expTrouble"><i class="fa-solid fa-skull"></i> Place the trouble</button>
+      {{#if exp.isMine}}<button type="button" data-action="expMap"><i class="fa-solid fa-map"></i> Mine map</button>{{/if}}
+      <button type="button" data-action="expHome"><i class="fa-solid fa-house"></i> Bring them home</button>
+    </div>{{/if}}
   </div>
   {{/if}}
 
