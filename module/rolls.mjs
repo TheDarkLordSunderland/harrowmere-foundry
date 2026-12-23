@@ -17,6 +17,7 @@ const DialogV2 = () => foundry.applications.api.DialogV2;
  * @param {object} [o.gift]          {drainOptions:number[], drain:number, backlashOn:number, item}
  * @param {number} [o.reload]        Rounds the gun takes to reload, shown on the card
  * @param {boolean} [o.fast]         Skip the dialog
+ * @param {number}  [o.table]        A d20 result rolled on real dice at the table
  */
 export async function rollCheck(o) {
   const actor = o.actor ?? null;
@@ -38,7 +39,13 @@ export async function rollCheck(o) {
   const together = mods.dread > 0 ? helpers : 0;
   const total = o.target + mods.mod + mods.ownGrit + mods.friendGrit + together - mods.dread;
 
-  const roll = await new Roll("1d20").evaluate();
+  // A number rolled on a real d20 at the table, or the laptop rolls.
+  if (mods.table !== null && mods.table !== undefined && !(Number.isInteger(mods.table) && mods.table >= 1 && mods.table <= 20)) {
+    ui.notifications.warn("A d20 shows 1 to 20. Roll again with the number from the die.");
+    return null;
+  }
+  const tableRoll = Number.isInteger(mods.table) && mods.table >= 1 && mods.table <= 20 ? mods.table : (Number.isInteger(o.table) ? o.table : null);
+  const roll = tableRoll ? await tableD20(tableRoll) : await new Roll("1d20").evaluate();
   const n = roll.total;
   const margin = total - n;
   const success = n !== 20 && n <= total;
@@ -100,7 +107,7 @@ export async function rollCheck(o) {
     <header><h3>${esc(o.label)}</h3><span class="hm-target">needs ${total} or under</span></header>
     <div class="hm-result"><span class="hm-die ${n === 20 ? "nat20" : n === 1 ? "nat1" : ""}">${n}</span>
       <span class="hm-verdict">${verdict}<small>margin ${margin}</small></span></div>
-    <p class="hm-parts">${parts.join(" · ")}</p>
+    <p class="hm-parts">${parts.join(" · ")}${tableRoll ? " · <b>rolled at the table</b>" : ""}</p>
     ${lines.join("")}${buttons}</div>`;
 
   const msgData = {
@@ -126,10 +133,25 @@ export async function rollCheck(o) {
   return { roll, total, margin, success, stylish, complication, hit };
 }
 
+/**
+ * A d20 Roll showing a number rolled on real dice. It never asks Foundry's manual dice prompt,
+ * so a table set to Manual dice isn't asked twice.
+ */
+async function tableD20(n) {
+  const roll = new Roll("1d20");
+  await roll.evaluate({ allowInteractive: false });
+  const die = roll.dice[0];
+  if (die?.results?.[0]) { die.results[0].result = n; die.results.splice(1); }
+  roll._total = n;
+  return roll;
+}
+
 async function rollDialog(o, { woundMod, maxOwnGrit, step, isVillager }) {
   const num = (name, label, value, attrs = "", hint = "") => `<div class="form-group"><label>${label}</label>
     <div class="form-fields"><input type="number" name="${name}" value="${value}" ${attrs}></div>${hint ? `<p class="hint">${hint}</p>` : ""}</div>`;
   let content = `<div class="hm-dialog"><p class="hm-dialog-target">${esc(o.label)}: <b>${o.target}</b></p>`;
+  content += `<div class="form-group hm-table-roll"><label>Rolled at the table</label><div class="form-fields"><input type="number" name="table" min="1" max="20" step="1" placeholder="laptop rolls"></div>
+    <p class="hint">Rolled a real d20? Type the number. Leave it blank and the laptop rolls.</p></div>`;
   content += num("mod", "Situation modifier", woundMod, "step=1",
     woundMod ? `Includes ${woundMod} for being ${HM.steps[step]}. Cover: -2 behind carts, -4 behind stone.` : "Cover: -2 behind carts or hedges, -4 behind stone. Point-blank: +2.");
   if (isVillager) content += num("ownGrit", "Your Grit to spend", 0, `min=0 max=${maxOwnGrit}`, `+1 each, up to 5. You have ${o.actor.system.grit}.`);
@@ -156,6 +178,7 @@ async function rollDialog(o, { woundMod, maxOwnGrit, step, isVillager }) {
         return {
           mod: v("mod"), ownGrit: Math.min(Math.max(0, v("ownGrit")), maxOwnGrit), friendGrit: Math.max(0, v("friendGrit")),
           friends: Math.max(0, v("friends")), dread: Math.min(5, Math.max(0, v("dread"))), extra: Math.max(0, v("extra")),
+          table: f.table?.value ? Math.round(Number(f.table.value)) : null,
           drain: f.drain ? (f.drain.value === "bleed" ? 0 : Number(f.drain.value)) : (o.gift?.drain === "bleed" ? 0 : (o.gift?.drain ?? 0)),
           bleed: f.drain ? f.drain.value === "bleed" : o.gift?.drain === "bleed"
         };
