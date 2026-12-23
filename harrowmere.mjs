@@ -14,10 +14,13 @@ import { registerReloadWording, updateReloadWording } from "./module/reload.mjs"
 import { registerExpeditionSettings, importExpeditionJournals, startExpedition, openMineMap } from "./module/expeditions.mjs";
 import { registerArtSettings, migrateArtIfNeeded, applyTokenArt } from "./module/art.mjs";
 import { Muster, Warband, registerWarbandSettings } from "./module/warband.mjs";
+import { DefencePalette, Defences, registerDefenceHooks } from "./module/defences.mjs";
 import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
 const MAP = "systems/harrowmere/assets/harrowmere-map.webp";
+const BATTLE_MAP = "systems/harrowmere/assets/harrowmere-battle.webp";
+export const BATTLE_SCENE = "Harrowmere battle map";
 
 Hooks.once("init", () => {
   console.log("Harrowmere | Holding the line");
@@ -50,6 +53,8 @@ Hooks.once("init", () => {
   registerReloadWording();
   registerExpeditionSettings();
   registerArtSettings();
+  registerDefenceHooks();
+  game.settings.register(HM.id, "battleMap", { scope: "world", config: false, type: Boolean, default: false });
   registerChatListeners();
   registerLedgerHooks();
   registerHotbar();
@@ -68,7 +73,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -81,6 +86,11 @@ Hooks.once("ready", async () => {
   registerSocket();
   registerPathSocket();
   migrateArtIfNeeded();
+  // Worlds set up before the battle map existed get it once, next to their old scene.
+  if (game.user.isGM && game.users.activeGM?.id === game.user.id && game.settings.get(HM.id, "setupDone") && !game.settings.get(HM.id, "battleMap")) {
+    await createBattleScene({ quiet: false });
+    await game.settings.set(HM.id, "battleMap", true);
+  }
   if (game.user.isGM && !game.settings.get(HM.id, "setupDone")) {
     const ok = await foundry.applications.api.DialogV2.confirm({
       window: { title: "Welcome to Harrowmere" },
@@ -104,15 +114,19 @@ Hooks.on("getSceneControlButtons", controls => {
     name: "hmSiege", title: "Siege board", icon: "fa-solid fa-chess-rook", button: true, visible: true, order: 99,
     onChange: () => SiegeBoard.open(), onClick: () => SiegeBoard.open()
   };
+  const defTool = {
+    name: "hmDefences", title: "Build defences (wooden blocks, carts, stakes)", icon: "fa-solid fa-hammer", button: true,
+    visible: true, order: 101, onChange: () => DefencePalette.open(), onClick: () => DefencePalette.open()
+  };
   const attuneTool = {
     name: "hmAttune", title: "Attune the selected villager to a path", icon: "fa-solid fa-book-skull", button: true,
     visible: game.user.isGM, order: 100, onChange: () => attuneSelected(), onClick: () => attuneSelected()
   };
   try {
-    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool);
+    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool);
     else {
       const t = controls.tokens ?? controls.token;
-      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; }
+      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; }
     }
   } catch (err) { console.warn("Harrowmere | could not add the siege board button", err); }
 });
@@ -161,7 +175,45 @@ async function setupWorld() {
     if (updates.length) await JournalEntry.updateDocuments(updates);
   }
   await createMapScene();
+  await createBattleScene();
+  await game.settings.set(HM.id, "battleMap", true);
   ui.notifications.info("Harrowmere is ready. Open the siege board from the rook icon, or press Shift+B.");
+}
+
+/**
+ * The street-level battle map: the town at 5 ft squares (40 px). Its picture covers the overview plan from
+ * (170, 110) to (770, 680) in that plan's 1000 x 760 units, which the wave spawner reads from the "frame" flag.
+ */
+async function createBattleScene({ quiet = true } = {}) {
+  if (game.scenes.getName(BATTLE_SCENE)) return;
+  const frame = { x0: 170, y0: 110, k: 6400 / 600,
+    spots: { N: [466, 146], S: [418, 538], R: [708, 432], Q: [470, 350], C: [400, 262], F: [600, 160] } };
+  const scene = await createScene({ name: BATTLE_SCENE, width: 6400, height: 6080, padding: 0.02, backgroundColor: "#8c9a57",
+    grid: { type: 1, size: 40, distance: 5, units: "ft" }, flags: { harrowmere: { frame } } }, BATTLE_MAP);
+  if (scene && !quiet) ui.notifications.info(`Added the scene "${BATTLE_SCENE}": the town at 5 ft squares. Your old Harrowmere scene is untouched.`);
+}
+
+/** Make a scene with a background picture, whichever way this Foundry version stores it. */
+async function createScene(base, src) {
+  let scene = null;
+  const attempts = [];
+  if ((game.release?.generation ?? 13) >= 14) attempts.push({ ...base, levels: [{ name: base.name, background: { src } }] });
+  attempts.push({ ...base, background: { src } });
+  for (const data of attempts) {
+    try { scene = await Scene.create(data); if (scene) break; }
+    catch (err) { console.warn("Harrowmere | scene create attempt failed", err); }
+  }
+  if (!scene) { ui.notifications.warn(`Couldn't create the scene ${base.name}. Make one by hand with the background ${src}`); return null; }
+  const got = scene.background?.src ?? scene.levels?.contents?.[0]?.background?.src ?? scene.initialLevel?.background?.src;
+  if (!got) {
+    try {
+      const lvl = scene.initialLevel ?? scene.levels?.contents?.[0];
+      if (lvl) await lvl.update({ "background.src": src }); else await scene.update({ "background.src": src });
+    } catch (err) { console.warn(err); }
+  }
+  try { await scene.update({ tokenVision: false }); } catch (e) { /* newer versions keep vision elsewhere */ }
+  try { const t = await scene.createThumbnail(); if (t?.thumb) await scene.update({ thumb: t.thumb }); } catch (e) { /* not important */ }
+  return scene;
 }
 
 async function createMapScene() {

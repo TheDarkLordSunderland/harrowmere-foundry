@@ -404,6 +404,7 @@ export function registerSocket() {
       if (game.settings.get(HM.id, "warbossUser") !== data.userId) return;
       return game.harrowmere.siege.warbossOp(data.op, data.delta);
     }
+    if (data.type === "defence") return game.harrowmere.defences.apply(data.op, data.args ?? {}, data.userId);
     if (data.type === "warband") {
       if (game.settings.get(HM.id, "warbossUser") !== data.userId) return;
       return game.harrowmere.warband.apply(data.op, data.args ?? {});

@@ -76,18 +76,26 @@ async function dropTokens(entries, { hidden = true, wounded = false } = {}) {
   const scene = canvas.scene;
   if (!scene) return ui.notifications.warn("Open a scene first.");
   const d = canvas.dimensions;
-  const sx = d.sceneWidth / 3000, sy = d.sceneHeight / 2280;
+  // Spots are on the 3000 x 2280 overview map. The battle map says how its picture lines up (scene flag "frame",
+  // in units of the 1000 x 760 overview plan) and may move a spot to where it makes sense at street level.
+  const frame = scene.getFlag?.("harrowmere", "frame");
+  const toScene = (key, s) => {
+    if (!frame) return [d.sceneX + s.x * d.sceneWidth / 3000, d.sceneY + s.y * d.sceneHeight / 2280];
+    const [ux, uy] = frame.spots?.[key] ?? [s.x / 3, s.y / 3];
+    return [d.sceneX + (ux - frame.x0) * frame.k, d.sceneY + (uy - frame.y0) * frame.k];
+  };
   const counts = {};
   const tokens = [];
   const missing = [];
   for (const [name, spot] of entries) {
     const actor = await worldActorFor(name);
     if (!actor) { missing.push(name); continue; }
-    const s = SPOTS[spot] ?? SPOTS.Q;
+    const key = SPOTS[spot] ? spot : "Q";
+    const [px, py] = toScene(key, SPOTS[key]);
     const n = counts[spot] = (counts[spot] ?? 0) + 1;
-    const ang = n * 2.4, rad = 70 * Math.sqrt(n);
-    const x = d.sceneX + s.x * sx + Math.cos(ang) * rad - d.size / 2;
-    const y = d.sceneY + s.y * sy + Math.sin(ang) * rad - d.size / 2;
+    const ang = n * 2.4, rad = Math.max(40, d.size * .8) * Math.sqrt(n);
+    const x = px + Math.cos(ang) * rad - d.size / 2;
+    const y = py + Math.sin(ang) * rad - d.size / 2;
     const td = await actor.getTokenDocument({ x: Math.round(x), y: Math.round(y), hidden });
     const obj = td.toObject();
     if (wounded) obj.delta = { system: { wounds: { value: 2 } } };

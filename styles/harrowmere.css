@@ -241,3 +241,12 @@
 .hm-dying p { margin: 0 0 6px; }
 .hm-dying-btns { display: flex; gap: 6px; }
 .hm-dying-btns button { width: auto; flex: 0 1 auto; line-height: 1.4; }
+
+/* Build defences */
+.hm-def-body { padding: 8px 10px; }
+.hm-def-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.hm-def { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--hm-line, #ccc); background: #8c9a57; cursor: grab; text-align: center; }
+.hm-def img { width: 100%; max-height: 54px; object-fit: contain; border: none; }
+.hm-def span { font-size: 11px; color: #fff; text-shadow: 0 1px 2px #000; line-height: 1.1; }
+.hm-def-foot { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.hm-def-foot button { flex: 1 1 45%; line-height: 1.4; }

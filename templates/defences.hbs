@@ -1,0 +1,15 @@
+<div class="hm-def-body">
+  <p class="hm-hint">Drag a piece onto the map, or click it to drop it in the middle of your view. It's yours to move. Shift and the mouse wheel turns a selected piece.</p>
+  <div class="hm-def-grid">
+    {{#each defs}}
+    <a class="hm-def" data-defence="{{key}}" data-action="place" title="{{name}}: {{cover}}">
+      <img src="{{img}}" alt="" style="aspect-ratio: {{w}} / {{h}}"><span>{{name}}</span>
+    </a>
+    {{/each}}
+  </div>
+  <footer class="hm-def-foot">
+    <button type="button" data-action="rotate"><i class="fa-solid fa-rotate-right"></i> Turn new pieces: {{rotation}}°</button>
+    <button type="button" data-action="remove"><i class="fa-solid fa-trash"></i> Take away selected</button>
+    {{#if gm}}<button type="button" data-action="clear"><i class="fa-solid fa-broom"></i> Clear all</button>{{/if}}
+  </footer>
+</div>
