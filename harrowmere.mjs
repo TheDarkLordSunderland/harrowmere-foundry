@@ -18,6 +18,7 @@ import { Muster, Warband, registerWarbandSettings } from "./module/warband.mjs";
 import { TownDay, Town, registerTownSettings } from "./module/town.mjs";
 import { DefencePalette, Defences, registerDefenceHooks } from "./module/defences.mjs";
 import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
+import { registerRulesWording, updateRulesWording } from "./module/rules-wording.mjs";
 import { registerMarkHooks, registerMarkSocket, registerPathWording, updatePathWording } from "./module/marks.mjs";
 import { lootTheFallen, giveForbidden, registerLootSocket } from "./module/loot.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
@@ -56,6 +57,7 @@ Hooks.once("init", () => {
   registerMoneyWording();
   registerReloadWording();
   registerPathWording();
+  registerRulesWording();
   registerTagHooks();
   registerExpeditionSettings();
   registerArtSettings();
@@ -116,6 +118,7 @@ Hooks.once("ready", async () => {
   await updateMoneyWording();
   await updateReloadWording();
   await updatePathWording();
+  await updateRulesWording();
   await tagExistingWorld();
   await importExpeditionJournals();
   await updateExpeditionPages();

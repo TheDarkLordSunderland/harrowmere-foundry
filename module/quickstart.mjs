@@ -14,13 +14,18 @@ export const LOCALS = [
   { name: "Old soldier", spec: [["Polearms", "str"]], items: ["Pike, halberd", "Buff coat"] },
   { name: "Herbwife or barber", spec: [["Herbs and Poultices", "wis"]], items: ["Knife, dagger", ["Healing poultice", 3]] },
   { name: "Poacher or hunter", spec: [["Bows", "dex"]], items: ["Longbow"], gear: "20 arrows, snares" },
-  { name: "Noble's child", spec: [["Rallying", "cha"]], items: ["Rapier", "Wheellock pistol", "Breastplate and helmet"], standing: 12 },
+  { name: "Noble's child", spec: [["Rallying", "cha"]], items: ["Rapier", "Wheellock pistol", "Breastplate and helmet"], standing: 12, silver: 15 },
   { name: "Miller or farmer", spec: [["Hard Labour", "con"]], items: ["Flail, threshing tool"], gear: "A cart and a mule" },
   { name: "Innkeeper or alewife", spec: [["Reading People", "wis"]], items: ["Hatchet, cleaver"], gear: "Cellar keys, a barrel of strong beer" },
   { name: "Carpenter", spec: [["Fortifications", "int"]], items: ["Hatchet, cleaver"], gear: "Tools, a ladder" },
   { name: "Pedlar or merchant", spec: [["Haggling", "cha"]], items: ["Knife, dagger", "Wheellock pistol"], gear: "A cart of odd goods" },
   { name: "Shepherd or herder", spec: [["Animal Handling", "wis"]], items: ["Sling", "Club, cudgel, staff"], gear: "Two dogs" },
-  { name: "Gravedigger", spec: [["Strong Stomach", "con"]], items: [W("Spade", "W4M", "Brawling", "str")], gear: "Lantern" }
+  { name: "Gravedigger", spec: [["Strong Stomach", "con"]], items: [W("Spade", "W4K", "Brawling", "str")], gear: "Lantern" }
+];
+/** On the full creation sheet but not on the quick-start d12, so they can be picked but never rolled. */
+export const MORE_LOCALS = [
+  { name: "Clerk or schoolmaster", spec: [["Letters and Law", "int"]], gear: "Ink, the town ledger, spectacles" },
+  { name: "Boatman", spec: [["Rivers and Boats", "dex"]], gear: "Boat hook, a flat-bottomed boat" }
 ];
 export const OUTSIDERS = [
   { name: "Sellsword", spec: [["Polearms", "str"], ["Firearms", "dex"]], items: { Polearms: ["Pike, halberd"], Firearms: ["Matchlock musket", "Powder and shot"] }, also: ["Buff coat"], gear: "A company tattoo" },
@@ -120,7 +125,7 @@ export async function quickStart(actor) {
   upd["system.profession"] = prof.name;
   upd["system.standing"] = prof.standing ?? (local ? 10 : 4);
   upd["system.suspicion"] = (local ? 0 : 1) + (prof.cunning ? 1 : 0);
-  upd["system.silver"] = local ? `${await d("1d6", log, "Silver coins")} silver coins` : "5 silver coins, an advance on your fee";
+  upd["system.silver"] = prof.silver ? `${prof.silver} silver coins` : local ? `${await d("1d6", log, "Silver coins")} silver coins` : "5 silver coins, an advance on your fee";
   upd["system.grit"] = 15;
   upd["system.wounds.value"] = 0;
 

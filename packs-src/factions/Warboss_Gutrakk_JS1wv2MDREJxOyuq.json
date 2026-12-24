@@ -11,7 +11,7 @@
   "armour": 4,
   "protection": 0,
   "breaksAt": 6,
-  "ignore": 0,
+  "ignore": 2,
   "lives": 2,
   "killsTaken": 0,
   "mob": false,
@@ -31,7 +31,7 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p>Attack 15, Charisma 12. Great cleaver D2K. Armour 4. Takes Killed twice to die.</p><p>Respects anyone who faces him alone. Might take the bell, a duel or a bigger fight elsewhere as a deal. Breaks: never, but may leave if bored.</p><p><i>Raiders from beyond the Breach.</i> <b>Wants:</b> The church bell, the loudest thing in the valley, and a good fight on the way.</p><p><b>Clock: Take the Bell</b> (8). Fills: Full assault on the church tower, led by Gutrakk in person. Hinder: Win fights, kill nobs, offer Gutrakk a louder prize.</p><p><b>Tricks</b></p><ul><li>Head-Bang: everyone within a cart&#x27;s length, Grenn too, resists or is Snafued. On a 20 the shaman&#x27;s head bursts: W3K around him.</li><li>Battle-Fury (bosses): Attack +4 and ignore Snafued for a scene, Wounded after.</li><li>They love noise: volleys and cannon don&#x27;t frighten them, they cheer.</li></ul><p><b>Running them:</b> Make them loud, funny and terrifying in equal measure. They're the honest enemy: they tell you what they want, and they mean it.</p>"
+  "notes": "<p>Attack 15, Charisma 12. Great cleaver D2K. Armour 4. Ignores Snafued and Wounded. Takes Killed twice to die.</p><p>Respects anyone who faces him alone. Might take the bell, a duel or a bigger fight elsewhere as a deal. Breaks: never, but may leave if bored.</p><p><i>Raiders from beyond the Breach.</i> <b>Wants:</b> The church bell, the loudest thing in the valley, and a good fight on the way.</p><p><b>Clock: Take the Bell</b> (8). Fills: Full assault on the church tower, led by Gutrakk in person. Hinder: Win fights, kill nobs, offer Gutrakk a louder prize.</p><p><b>Tricks</b></p><ul><li>Head-Bang: everyone within a cart&#x27;s length, Grenn too, resists or is Snafued. On a 20 the shaman&#x27;s head bursts: W3K around him.</li><li>Battle-Fury (bosses): Attack +4 and ignore Snafued for a scene, Wounded after.</li><li>They love noise: volleys and cannon don&#x27;t frighten them, they cheer.</li></ul><p><b>Running them:</b> Make them loud, funny and terrifying in equal measure. They're the honest enemy: they tell you what they want, and they mean it.</p>"
  },
  "items": [],
  "effects": [],

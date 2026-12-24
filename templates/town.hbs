@@ -47,7 +47,7 @@
     <div class="hm-market-top">
       <label>Whose money <select data-hm-buyer>{{#each mine}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
       {{#if buyer}}<span>Purse: <b>{{buyer.purse}}</b></span>{{/if}}
-      <label title="Roll Charisma (or Haggling) first: success knocks a quarter off"><input type="checkbox" data-hm-haggle> Haggle</label>
+      <label title="Roll Charisma (or Haggling) first: a margin of 5+ gets half price. Fail by 5+, or roll a 20, and the seller won't deal with you again"><input type="checkbox" data-hm-haggle> Haggle</label>
       <input type="search" data-hm-filter value="{{filter}}" placeholder="Search">
     </div>
     <p class="hm-hint">12p = 1 silver coin. {{#if inflated}}<b>Prices have doubled since the first night</b>, and buying arms, powder or food also costs the town 1 Stores.{{else}}From the first night, prices double.{{/if}} Rare things (20 silver coins and up) need a Standing roll to find.</p>

@@ -30,7 +30,7 @@
    "value": 10,
    "max": 10
   },
-  "standing": 14,
+  "standing": 15,
   "suspicion": 0,
   "marks": 0,
   "grit": 15,
@@ -221,7 +221,7 @@
     "protection": 0,
     "equipped": true,
     "price": "",
-    "description": "<p>Breastplate and helmet, Impact 3 (-2 sneaking)</p>"
+    "description": "<p>Breastplate and helmet, armour 3 (-2 sneaking)</p>"
    },
    "effects": [],
    "flags": {},
@@ -261,6 +261,30 @@
     "coreVersion": "14.371"
    },
    "_key": "!actors.items!Jrv8kNjKmMkzbj2L.ZcH46fZvkSK1GbiK"
+  },
+  {
+   "_id": "Snk1ngW3akOttil1",
+   "name": "Sneaking",
+   "type": "specialty",
+   "img": "icons/svg/book.svg",
+   "system": {
+    "ability": "dex",
+    "kind": "weakness",
+    "flat": 1,
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 3,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Jrv8kNjKmMkzbj2L.Snk1ngW3akOttil1"
   }
  ],
  "effects": [],

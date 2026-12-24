@@ -31,7 +31,7 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Damage:</b> By weapon</p><p>4 to 8 people, one roll, act on their leader&#x27;s turn. Guns take 2 rounds to reload. Killed: Courage -2.</p>"
+  "notes": "<p><b>Damage:</b> By weapon</p><p>4 to 8 people, one roll, act on their leader&#x27;s turn. Leaderless: break at Wounded. Guns take 2 rounds to reload. Killed: Courage -2.</p>"
  },
  "items": [],
  "effects": [],

@@ -192,7 +192,9 @@ async function buy(actor, entry, { haggle = false } = {}) {
     const cha = bestRoll(actor, "cha", "Haggling");
     const r = await rollCheck({ actor, label: `Haggle for ${entry.name} (${cha.via})`, target: cha.target });
     if (!r) return;
-    if (r.success) { cost = Math.max(1, Math.ceil(cost * 0.75)); lines.push("Haggled a quarter off."); }
+    if (r.success && r.margin >= 5) { cost = Math.max(1, Math.ceil(cost / 2)); lines.push("Haggled down to half price."); }
+    else if (r.success) lines.push("A friendly haggle, but the price stands: half price takes a margin of 5+.");
+    else if (r.complication) return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="hm-roll"><p>The seller is insulted, and won't deal with <b>${esc(actor.name)}</b> again this siege. GM: other stalls may still sell.</p></div>` });
     else lines.push("The haggling got nowhere.");
   }
   if (cost > purse) return ui.notifications.warn(`${entry.name} costs ${short(cost)}. ${actor.name} has ${formatMoney(purse)}.`);

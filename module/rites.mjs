@@ -22,12 +22,12 @@ export const SIZES = {
 
 const LANTERN = { lead: ["wis"], who: "Led on Wisdom by the faithful.", cost: "No Suspicion.", lantern: true };
 const HEDGE = { lead: ["wis"], who: "Led on Wisdom.", cost: "+1 Suspicion if the witchfinder sees." };
-const NIGHT = { lead: ["power"], who: "Led on Power by cunning-folk.", cost: "Drain 1, 3 or 5 Power. Every helper gains a Mark.", drain: true };
+const NIGHT = { lead: ["power"], who: "Led on Power by cunning-folk.", cost: "It drains 1 Power if Minor, 3 if Major, 5 if Great. Every helper gains a Mark.", drain: true };
 
 /** The rites on the players' rules card. Anyone can try them, if they have what it needs. */
 export const RITES = [
   { key: "blessing", name: "Blessing of Arms", trad: "Lantern rite", size: "Minor", needs: "Lamp oil from the undying flame", effect: "One band's weapons count as Blessed for a night: +1 damage step against things from the Other Side, Hornkin and the dead. Cursed weapons they carry are cleaned instead, and become ordinary.", ...LANTERN },
-  { key: "vigil", name: "The Vigil", trad: "Lantern rite", size: "Major", needs: "A candle in each gatehouse, and tallow from the Stores", effect: "Things from the Other Side and the risen dead can't cross the barricade while the candles burn. A candle that goes out opens that gate to them.", ...LANTERN },
+  { key: "vigil", name: "The Vigil", trad: "Lantern rite", size: "Major", needs: "A candle in each gatehouse, and 1 Stores of tallow", effect: "Things from the Other Side and the risen dead can't cross the barricade while the candles burn. A candle that goes out opens that gate to them.", ...LANTERN },
   { key: "yard", name: "Hallowing the Yard", trad: "Lantern rite", size: "Major", needs: "Grave-salt and a full mass", effect: "The churchyard can't be raised by the dead for the rest of the siege.", ...LANTERN },
   { key: "confession", name: "Confession", trad: "Lantern rite", size: "Minor", needs: "A private hour with a priest", effect: "Lose 2 Suspicion and 1 Mark. Once a day for each villager. The priest writes it down, and priests' books are where the witchfinder looks first.", ...LANTERN, suspicion: -2, marks: -1, daily: "confessed" },
   { key: "circle", name: "Salt-and-Iron Circle", trad: "Hedge-craft", size: "Minor", needs: "A sack of salt, a horseshoe", effect: "Protection 3 against witchery for everyone inside it, for a night.", ...HEDGE },
@@ -83,7 +83,8 @@ export async function performRite(actor, rite) {
   const best = (rite.lead ?? ["wis"]).reduce((a, k) => statValue(actor, k) > statValue(actor, a) ? k : a, rite.lead?.[0] ?? "wis");
   const leadOpts = leads.map(k => `<option value="${k}" ${k === best ? "selected" : ""}>${statLabel(k)} (${statValue(actor, k)})</option>`).join("");
   const power = actor.system.power?.value ?? 0;
-  const drainOpts = [1, 3, 5].filter(d => d <= power).map(d => `<option value="${d}">Drain ${d} Power${d === 1 ? " (gently)" : d === 3 ? " (strongly)" : " (all-in)"}</option>`).join("");
+  // A night rite drains by its size: Minor 1, Major 3, Great 5.
+  const cost = { Minor: 1, Major: 3, Great: 5 }[rite.size] ?? 3, canPay = power >= cost;
   const content = `<div class="hm-dialog hm-rite">
     <p class="hm-rite-tag">${esc(rite.trad)} · <b>${esc(rite.size)}</b></p>
     <p>${esc(rite.effect)}</p>
@@ -94,7 +95,7 @@ export async function performRite(actor, rite) {
     <div class="form-group"><label>Led on</label><div class="form-fields"><select name="lead">${leadOpts}</select></div></div>
     <div class="form-group"><label>Helpers in the circle</label><div class="form-fields"><input type="number" name="helpers" value="0" min="0" max="5"></div></div>
     ${rite.lantern ? `<div class="form-group"><label>On holy ground</label><div class="form-fields"><input type="checkbox" name="holy"></div><p class="hint">Lantern rites get +2 on holy ground. They don't work at all on ground that has been desecrated.</p></div>` : ""}
-    ${rite.drain ? (drainOpts ? `<div class="form-group"><label>Push it</label><div class="form-fields"><select name="drain">${drainOpts}</select></div><p class="hint">Drained Power comes back at dawn.</p></div>` : `<p class="hm-warn">${esc(actor.name)} has no Power left to drain. It comes back at dawn.</p>`) : ""}
+    ${rite.drain ? (canPay ? `<p>This one drains <b>${cost} Power</b>. It comes back at dawn.</p>` : `<p class="hm-warn">${esc(actor.name)} needs ${cost} Power for this and has ${power}. It comes back at dawn.</p>`) : ""}
     <div class="form-group"><label>Have what it needs</label><div class="form-fields"><input type="checkbox" name="have" checked></div></div>
   </div>`;
   const res = await DialogV2().wait({
@@ -105,12 +106,12 @@ export async function performRite(actor, rite) {
     buttons: [{ action: "go", label: "Begin the rite", icon: "fa-solid fa-dice-d20", default: true, callback: (e, b) => {
       const f = b.form.elements;
       return { lead: f.lead.value, helpers: Math.max(0, Math.min(5, Number(f.helpers.value) || 0)), holy: !!f.holy?.checked,
-        drain: f.drain ? Number(f.drain.value) : 0, have: f.have.checked };
+        drain: rite.drain ? cost : 0, have: f.have.checked };
     } }, { action: "cancel", label: "Not now" }]
   });
   if (!res || res === "cancel") return;
   if (!res.have) return ui.notifications.warn(`Without what it needs, ${rite.name} can't be done. Find it first.`);
-  if (rite.drain && !drainOpts) return;
+  if (rite.drain && !canPay) return;
 
   const mod = size.mod + res.helpers + (res.holy ? 2 : 0);
   const r = await rollCheck({ actor, label: `${rite.name} (${statLabel(res.lead)}, ${rite.size} rite)`, target: statValue(actor, res.lead), mod,

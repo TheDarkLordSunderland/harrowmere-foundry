@@ -1,4 +1,4 @@
-import { LOCALS, OUTSIDERS, BOONS, BURDENS, QUIRKS, fromPack } from "./quickstart.mjs";
+import { LOCALS, MORE_LOCALS, OUTSIDERS, BOONS, BURDENS, QUIRKS, fromPack } from "./quickstart.mjs";
 import { professionArt } from "./art.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -7,7 +7,7 @@ export const OTHER = "__other";
 /** Dropdown lists for the villager sheet. Groups are [label, values[]]. */
 export const CHOICES = {
   origin: { label: "Origin", groups: [["", ["Local", "Outsider"]]] },
-  profession: { label: "Profession", groups: [["Locals", LOCALS.map(p => p.name)], ["Outsiders", OUTSIDERS.map(p => p.name)]] },
+  profession: { label: "Profession", groups: [["Locals", [...LOCALS, ...MORE_LOCALS].map(p => p.name).sort()], ["Outsiders", OUTSIDERS.map(p => p.name)]] },
   boon: { label: "Boon", groups: [["", BOONS]] },
   burden: { label: "Burden", groups: [["", BURDENS]] },
   quirk: { label: "Quirk", groups: [["", QUIRKS]] }

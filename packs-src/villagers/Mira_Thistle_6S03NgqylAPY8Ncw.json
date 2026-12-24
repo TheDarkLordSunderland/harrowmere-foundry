@@ -217,7 +217,7 @@
     "drain": 1,
     "tiers": true,
     "roll": "power",
-    "description": "<p>Cunning-craft. Mend: heal 1 step (strong 2, all-in all). Fog-Call: fog over a street (all-in: the town). Overhear: read one visible person&#x27;s surface thoughts. Gentle drain 1, strong 3, all-in 5. 18-20 = backlash.</p>"
+    "description": "<p>Cunning-craft. Mend: heal 1 step (strong 2, all-in all). Fog-Call: fog over a street (all-in: the town). Gentle drain 1, strong 3, all-in 5. 18-20 = backlash.</p>"
    },
    "effects": [],
    "flags": {},

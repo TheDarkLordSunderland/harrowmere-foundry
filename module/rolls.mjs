@@ -1,6 +1,6 @@
 import { HM, damageStep, parseDamage, resolveHit } from "./config.mjs";
 import { reloadRounds } from "./reload.mjs";
-import { hitAgainst, canHurt, hurtOnlyBy, asKind, isFire, HIT_KINDS, blessSelected } from "./tags.mjs";
+import { hitAgainst, defencesAgainst, natureOf, canHurt, hurtOnlyBy, asKind, isFire, HIT_KINDS, blessSelected } from "./tags.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const DialogV2 = () => foundry.applications.api.DialogV2;
@@ -97,7 +97,7 @@ export async function rollCheck(o) {
     const extra = mods.extra + (o.cursed ? 1 : 0);
     const s = damageStep(o.damage, margin, extra);
     if (s) {
-      hit = { step: s, ap: !!o.ap, label: o.label, code: o.damage, margin, extra, blessed: !!o.blessed, cursed: !!o.cursed, fire: !!o.fire, holy: !!o.gift?.holy, kind: o.gift ? "witchery" : "weapon" };
+      hit = { step: s, ap: !!o.ap, label: o.label, code: o.damage, margin, extra, blessed: !!o.blessed, cursed: !!o.cursed, fire: !!o.fire, holy: !!o.gift?.holy, otherSide: !o.gift && natureOf(actor) === "other", kind: o.gift && !o.gift.blow ? "witchery" : "weapon" };
       const d = parseDamage(o.damage);
       lines.push(`<div class="hm-damage"><span class="hm-dmg-step s${s}">${HM.steps[s]}</span>
         <span class="hm-dmg-math">${esc(o.damage.toUpperCase())}: ${HM.steps[d.min]} +${Math.floor(Math.max(0, margin) / d.boost)} for margin${mods.extra ? ` +${mods.extra} extra` : ""}${o.cursed ? " +1 cursed" : ""}${o.ap ? " · armour-piercing" : ""}${o.blessed ? " · blessed" : ""}</span></div>`);
@@ -304,6 +304,7 @@ export function rollGift(actor, item) {
       damageBy: dmg.by,
       holy: s.kind === "path" && /lantern/i.test(item.name),
       name: item.name,
+      blow: /^push\b/i.test(item.name), // Push hits like a blow, so ordinary armour stops it
       free,
       drain: drainOptions.includes(drain) ? drain : (drainOptions[0] ?? 0),
       drainOptions,
@@ -357,8 +358,9 @@ export async function applyHit(hit, actors, opts = {}) {
     const s = actor.system;
     const felt = hitAgainst(hit, actor);
     if (felt.immune) { rows.push(`<li><b>${esc(actor.name)}</b>: ${esc(felt.note)}</li>`); continue; }
+    const wall = opts.ignoreArmour ? { armour: 0, protection: 0, word: "armour" } : defencesAgainst(hit, actor);
     const r = resolveHit({
-      step: felt.step, ap: hit.ap, armour: opts.ignoreArmour ? 0 : (s.armour ?? 0), protection: opts.ignoreArmour ? 0 : (s.protection ?? 0),
+      step: felt.step, ap: hit.ap, armour: wall.armour, protection: wall.protection,
       current: s.wounds.value, ignore: s.ignore ?? 0, lives: s.lives ?? 1, killsTaken: s.killsTaken ?? 0,
       extraArmour: opts.extraArmour ?? 0, flesh: opts.flesh ?? 0
     });
@@ -368,7 +370,7 @@ export async function applyHit(hit, actors, opts = {}) {
     let tail = "";
     if (actor.type === "npc" && s.breaksAt < 6 && r.after >= s.breaksAt && r.after < 5 && r.before < s.breaksAt) tail = " <b>It breaks and runs!</b>";
     if (r.after === 5) tail = actor.type === "villager" ? " <b>Killed.</b> Their kin take over." : " <b>Killed.</b>";
-    rows.push(`<li><b>${esc(actor.name)}</b>: ${HM.steps[felt.step]} − ${r.reduced} armour → ${r.landed >= 1 ? HM.steps[r.landed] : "nothing"}.
+    rows.push(`<li><b>${esc(actor.name)}</b>: ${HM.steps[felt.step]} − ${r.reduced} ${wall.word} → ${r.landed >= 1 ? HM.steps[r.landed] : "nothing"}.
       ${HM.steps[r.before]} → <b>${HM.steps[r.after]}</b>. ${esc(felt.note)} ${esc(r.note)}${r.landed >= 1 ? esc(felt.lasting) : ""}${tail}</li>`);
   }
   if (opts.flesh && opts.payer) {

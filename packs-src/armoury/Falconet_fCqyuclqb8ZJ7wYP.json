@@ -7,12 +7,12 @@
   "damage": "D2K",
   "skill": "Gunnery",
   "ability": "str",
-  "ap": false,
+  "ap": true,
   "powder": "none",
   "attack": 0,
   "reload": "4 rounds to reload",
   "price": "the town's",
-  "description": "<p>Specialty: Gunnery.</p><p>Wall cannon. Hits a whole mob; crew of two; 4 rounds to reload</p>"
+  "description": "<p>Specialty: Gunnery.</p><p>Wall cannon. Armour-piercing. Hits a whole mob; crew of two; 4 rounds to reload</p>"
  },
  "effects": [],
  "flags": {},

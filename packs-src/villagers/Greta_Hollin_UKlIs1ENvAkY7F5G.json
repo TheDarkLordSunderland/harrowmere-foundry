@@ -221,7 +221,7 @@
     "protection": 0,
     "equipped": true,
     "price": "",
-    "description": "<p>Leather apron, Impact 1</p>"
+    "description": "<p>Leather apron, armour 1</p>"
    },
    "effects": [],
    "flags": {},
@@ -247,7 +247,7 @@
     "drain": 1,
     "tiers": false,
     "roll": "power",
-    "description": "<p>Iron Skin: Impact armour +2 for a scene; your skin turns dull grey.</p>"
+    "description": "<p>Iron Skin: armour +2 for a scene; your skin turns dull grey.</p>"
    },
    "effects": [],
    "flags": {},

@@ -64,10 +64,22 @@ export function hitAgainst(hit, actor) {
   return { step, immune: false, note, lasting };
 }
 
+/**
+ * What stands between this hit and this target.
+ * Armour stops blows, shot and blades, but not witchery. Protection stops witchery, and is never halved.
+ * Both count against a cursed weapon, or against the claws of a thing from the Other Side.
+ */
+export function defencesAgainst(hit, actor) {
+  const s = actor?.system ?? {}, armour = s.armour ?? 0, protection = s.protection ?? 0;
+  if (hit.cursed || hit.otherSide) return { armour, protection, word: "armour and protection" };
+  if (hit.kind === "witchery") return { armour: 0, protection, word: "protection" };
+  return { armour, protection: 0, word: "armour" };
+}
+
 /** Change what kind of hit it was, from the Apply window. */
 export function asKind(hit, kind) {
   if (!kind) return hit;
-  return { ...hit, kind: kind === "witchery" ? "witchery" : "weapon", fire: kind === "fire", blessed: kind === "blessed", holy: false };
+  return { ...hit, kind: kind === "witchery" ? "witchery" : "weapon", fire: kind === "fire", blessed: kind === "blessed", holy: false, cursed: false, otherSide: false };
 }
 
 /** Weapons named for fire (a torch, a firebomb) hurt what fire hurts. "Firearm" doesn't count. */

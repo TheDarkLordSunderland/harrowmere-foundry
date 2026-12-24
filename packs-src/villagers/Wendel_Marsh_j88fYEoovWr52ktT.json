@@ -30,7 +30,7 @@
    "value": 8,
    "max": 8
   },
-  "standing": 4,
+  "standing": 1,
   "suspicion": 1,
   "marks": 0,
   "grit": 15,
@@ -245,7 +245,7 @@
     "protection": 0,
     "equipped": true,
     "price": "",
-    "description": "<p>Buff coat, Impact 2</p>"
+    "description": "<p>Buff coat, armour 2</p>"
    },
    "effects": [],
    "flags": {},

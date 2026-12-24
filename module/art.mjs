@@ -4,7 +4,8 @@ export const TOKEN_DIR = "systems/harrowmere/assets/tokens/";
 const ART_VERSION = 2;  // 1: game-icons tokens (1.4.0); 2: engravings for people (1.6.0)
 
 export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-export const professionArt = prof => `${TOKEN_DIR}engravings/${slug(`prof: ${prof}`)}.webp`;
+const NO_ENGRAVING = ["Clerk or schoolmaster", "Boatman"];
+export const professionArt = prof => NO_ENGRAVING.includes(prof) ? NEW_VILLAGER_ART : `${TOKEN_DIR}engravings/${slug(`prof: ${prof}`)}.webp`;
 export const NEW_VILLAGER_ART = `${TOKEN_DIR}engravings/prof-a-new-villager.webp`;
 
 const isDefault = src => !src || /mystery-man|icons\/svg\//.test(src);

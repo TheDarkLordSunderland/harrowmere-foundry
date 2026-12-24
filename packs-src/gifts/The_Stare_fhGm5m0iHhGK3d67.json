@@ -9,7 +9,7 @@
   "drain": 1,
   "tiers": false,
   "roll": "power",
-  "description": "<p><b>7.</b> One person, or a whole mob if you go all out, resists or cowers and backs away for a round</p><p><i>Tell: Your teeth look longer than they are</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
+  "description": "<p><b>7.</b> One person, or a whole mob on a margin of 5+, resists or cowers and backs away for a round</p><p><i>Tell: Your teeth look longer than they are</i></p><p>Old blood: you may bleed for it instead of draining Power (+1 Suspicion each time).</p>"
  },
  "effects": [],
  "flags": {},

@@ -6,8 +6,8 @@
  "system": {
   "faction": "The Grenn",
   "attack": 10,
-  "damage": "M3K",
-  "ap": true,
+  "damage": "W2K",
+  "ap": false,
   "armour": 2,
   "protection": 0,
   "breaksAt": 4,
@@ -31,7 +31,7 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Damage:</b> Looted muskets M3K</p><p>On a miss, roll again against the nearest ally</p>"
+  "notes": "<p><b>Damage:</b> Looted muskets M3K, but they shoot at 6. Choppas W2K at 10</p><p>On a miss, roll again against the nearest ally</p>"
  },
  "items": [
   {

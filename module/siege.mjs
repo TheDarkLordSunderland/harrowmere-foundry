@@ -443,7 +443,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       content: `<div class="hm-roll hm-schemes"><header><h3>${dawn ? "Dawn" : "Nightfall"}: ${to}</h3><span class="hm-target">next phase</span></header>
         ${notes.map(n => `<p>${n}</p>`).join("")}
         <p><b>The schemes</b></p><ul>${pub.join("") || "<li>No clocks in play.</li>"}</ul>
-        <p class="hm-parts">1-2: +1 · 3-5: +2 · 6: +3. Push a clock back one segment for each scheme you hinder.</p></div>`
+        <p class="hm-parts">1-2: +1 · 3-5: +2 · 6: +3. Push a clock back one segment for each scheme you hinder, or two on a margin of 5+.</p></div>`
     });
     if (gm.length) await ChatMessage.create({
       speaker: { alias: "The schemes" }, whisper: ChatMessage.getWhisperRecipients("GM"),

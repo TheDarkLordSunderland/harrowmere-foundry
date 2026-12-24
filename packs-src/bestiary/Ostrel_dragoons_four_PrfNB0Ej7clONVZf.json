@@ -31,7 +31,7 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Damage:</b> Lever rifles M3K, two shots a round</p><p>Mounted. Cartridges: never misfire.</p>"
+  "notes": "<p><b>Damage:</b> Lever rifles M3K, two shots a round</p><p>Mounted. Cartridges: misfire only on a 20.</p>"
  },
  "items": [],
  "effects": [],

@@ -11,7 +11,7 @@
   "armour": 3,
   "protection": 0,
   "breaksAt": 5,
-  "ignore": 0,
+  "ignore": 1,
   "lives": 1,
   "killsTaken": 0,
   "mob": false,

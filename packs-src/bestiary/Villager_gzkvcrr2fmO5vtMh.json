@@ -6,7 +6,7 @@
  "system": {
   "faction": "Your own people",
   "attack": 8,
-  "damage": "W4M",
+  "damage": "W4K",
   "ap": false,
   "armour": 0,
   "protection": 0,
@@ -31,16 +31,16 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Damage:</b> By tool: cleaver W4M, pitchfork or axe W3K</p><p>All abilities 8. Fights only to protect home or kin (then breaks at Down).</p>"
+  "notes": "<p><b>Damage:</b> Cleaver W4K, pitchfork W3K</p><p>All abilities 8. Fights only to protect home or kin (then breaks at Down).</p>"
  },
  "items": [
   {
    "_id": "Z0x97GCuLyo4B4cu",
-   "name": "Cleaver W4M",
+   "name": "Cleaver W4K",
    "type": "weapon",
    "img": "icons/svg/sword.svg",
    "system": {
-    "damage": "W4M",
+    "damage": "W4K",
     "skill": "",
     "ability": "str",
     "ap": false,
@@ -48,7 +48,7 @@
     "attack": 0,
     "reload": "",
     "price": "",
-    "description": "pitchfork"
+    "description": ""
    },
    "effects": [],
    "flags": {},
@@ -65,7 +65,7 @@
   },
   {
    "_id": "MuQkVhVhSAcTBMSj",
-   "name": "Axe W3K",
+   "name": "Pitchfork W3K",
    "type": "weapon",
    "img": "icons/svg/sword.svg",
    "system": {

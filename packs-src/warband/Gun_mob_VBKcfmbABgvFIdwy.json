@@ -6,8 +6,8 @@
  "system": {
   "faction": "The Grenn",
   "attack": 10,
-  "damage": "M3K",
-  "ap": true,
+  "damage": "W2K",
+  "ap": false,
   "armour": 2,
   "protection": 0,
   "breaksAt": 4,
@@ -31,9 +31,39 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Costs 3 plunder.</b> On a miss, roll again at the nearest Grenn.</p><p><b>Damage:</b> Looted muskets M3K</p>"
+  "notes": "<p><b>Costs 3 plunder.</b> On a miss, roll again at the nearest Grenn.</p><p><b>Damage:</b> Looted muskets M3K, but they shoot at 6. Choppas W2K at 10</p>"
  },
- "items": [],
+ "items": [
+  {
+   "_id": "a9818801717cb70c",
+   "name": "Looted muskets M3K",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "M3K",
+    "skill": "",
+    "ability": "str",
+    "ap": true,
+    "powder": "none",
+    "attack": 6,
+    "reload": "",
+    "price": "",
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!VBKcfmbABgvFIdwy.a9818801717cb70c"
+  }
+ ],
  "effects": [],
  "folder": "Im3DA61yxYD4RT1s",
  "sort": 50,

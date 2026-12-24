@@ -8,7 +8,7 @@
   "attack": 13,
   "damage": "M3K",
   "ap": false,
-  "armour": 0,
+  "armour": 2,
   "protection": 0,
   "breaksAt": 4,
   "ignore": 0,
