@@ -17,6 +17,7 @@ import { Muster, Warband, registerWarbandSettings } from "./module/warband.mjs";
 import { TownDay, Town, registerTownSettings } from "./module/town.mjs";
 import { DefencePalette, Defences, registerDefenceHooks } from "./module/defences.mjs";
 import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
+import { lootTheFallen, giveForbidden, registerLootSocket } from "./module/loot.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
 const MAP = "systems/harrowmere/assets/harrowmere-map.webp";
@@ -75,7 +76,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id) };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -87,6 +88,7 @@ Hooks.once("init", () => {
 Hooks.once("ready", async () => {
   registerSocket();
   registerPathSocket();
+  registerLootSocket();
   migrateArtIfNeeded();
   // Worlds set up before the battle map existed get it once, next to their old scene.
   if (game.user.isGM && game.users.activeGM?.id === game.user.id && game.settings.get(HM.id, "setupDone") && !game.settings.get(HM.id, "battleMap")) {
@@ -129,11 +131,19 @@ Hooks.on("getSceneControlButtons", controls => {
     name: "hmAttune", title: "Attune the selected villager to a path", icon: "fa-solid fa-book-skull", button: true,
     visible: game.user.isGM, order: 100, onChange: () => attuneSelected(), onClick: () => attuneSelected()
   };
+  const lootTool = {
+    name: "hmLoot", title: "Loot the fallen (selected enemies, or everyone Down or worse)", icon: "fa-solid fa-sack-dollar", button: true,
+    visible: game.user.isGM, order: 103, onChange: () => lootTheFallen(), onClick: () => lootTheFallen()
+  };
+  const forbidTool = {
+    name: "hmForbidden", title: "Give a villager a forbidden thing, in secret", icon: "fa-solid fa-hand-holding", button: true,
+    visible: game.user.isGM, order: 104, onChange: () => giveForbidden(), onClick: () => giveForbidden()
+  };
   try {
-    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool, townTool);
+    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool, townTool, lootTool, forbidTool);
     else {
       const t = controls.tokens ?? controls.token;
-      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; t.tools.hmTown = townTool; }
+      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; t.tools.hmTown = townTool; t.tools.hmLoot = lootTool; t.tools.hmForbidden = forbidTool; }
     }
   } catch (err) { console.warn("Harrowmere | could not add the siege board button", err); }
 });

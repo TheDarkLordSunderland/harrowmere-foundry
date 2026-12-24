@@ -155,6 +155,8 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       areaHit: () => areaHit(),
       ledger: () => Ledger.open(),
       town: () => game.harrowmere.openTown(),
+      loot: () => game.harrowmere.lootTheFallen(),
+      forbidden: () => game.harrowmere.giveForbidden(),
       seatWarboss: () => seatWarboss(),
       muster: () => Muster.open(),
       reset: SiegeBoard.#onReset,
