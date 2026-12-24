@@ -20,6 +20,7 @@ import { DefencePalette, Defences, registerDefenceHooks } from "./module/defence
 import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
 import { registerRulesWording, updateRulesWording } from "./module/rules-wording.mjs";
 import { registerMarkHooks, registerMarkSocket, registerPathWording, updatePathWording } from "./module/marks.mjs";
+import { campaignButton, CampaignGuide, beginAdventure, resetAdventure, registerCampaignSettings, registerCampaignSocket } from "./module/campaign.mjs";
 import { lootTheFallen, giveForbidden, registerLootSocket } from "./module/loot.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
@@ -63,6 +64,7 @@ Hooks.once("init", () => {
   registerArtSettings();
   registerDefenceHooks();
   registerTownSettings();
+  registerCampaignSettings();
   game.settings.register(HM.id, "battleMap", { scope: "world", config: false, type: Boolean, default: false });
   registerChatListeners();
   registerLedgerHooks();
@@ -83,7 +85,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected, campaign: campaignButton, openCampaign: () => CampaignGuide.open(), beginAdventure, resetAdventure };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -96,6 +98,7 @@ Hooks.once("ready", async () => {
   registerSocket();
   registerPathSocket();
   registerLootSocket();
+  registerCampaignSocket();
   registerMarkSocket();
   migrateArtIfNeeded();
   // Worlds set up before the battle map existed get it once, next to their old scene.
@@ -142,6 +145,10 @@ Hooks.on("getSceneControlButtons", controls => {
     name: "hmAttune", title: "Attune the selected villager to a path", icon: "fa-solid fa-book-skull", button: true,
     visible: game.user.isGM, order: 100, onChange: () => attuneSelected(), onClick: () => attuneSelected()
   };
+  const campTool = {
+    name: "hmCampaign", title: "The campaign: begin the adventure, follow it scene by scene, or reset it", icon: "fa-solid fa-book-open", button: true,
+    visible: game.user.isGM, order: 99, onChange: () => campaignButton(), onClick: () => campaignButton()
+  };
   const lootTool = {
     name: "hmLoot", title: "Loot the fallen (selected enemies, or everyone Down or worse)", icon: "fa-solid fa-sack-dollar", button: true,
     visible: game.user.isGM, order: 103, onChange: () => lootTheFallen(), onClick: () => lootTheFallen()
@@ -151,10 +158,10 @@ Hooks.on("getSceneControlButtons", controls => {
     visible: game.user.isGM, order: 104, onChange: () => giveForbidden(), onClick: () => giveForbidden()
   };
   try {
-    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool, townTool, lootTool, forbidTool);
+    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool, townTool, lootTool, forbidTool, campTool);
     else {
       const t = controls.tokens ?? controls.token;
-      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; t.tools.hmTown = townTool; t.tools.hmLoot = lootTool; t.tools.hmForbidden = forbidTool; }
+      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; t.tools.hmTown = townTool; t.tools.hmLoot = lootTool; t.tools.hmForbidden = forbidTool; t.tools.hmCampaign = campTool; }
     }
   } catch (err) { console.warn("Harrowmere | could not add the siege board button", err); }
 });

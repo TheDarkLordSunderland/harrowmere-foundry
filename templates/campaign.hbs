@@ -1,0 +1,53 @@
+<div class="hm-camp-body">
+  {{#unless started}}
+  <section class="hm-camp-start">
+    {{#if blank}}
+    <h2>Hold the Line at Harrowmere</h2>
+    <p>This world hasn't begun. Begin the adventure to set up the siege board, show every player the opening, and follow the campaign scene by scene from Session 0 to the aftermath.</p>
+    <button type="button" class="hm-big" data-action="begin"><i class="fa-solid fa-book-open"></i> Begin the adventure</button>
+    {{else}}
+    <h2>This world is already in play</h2>
+    <p>The siege board shows {{boardPhase}}. You can pick up the guide at any scene below without changing anything, or reset the adventure to start again from Session 0.</p>
+    <p><label>Pick up at <select data-hm-jump>{{#each list}}<option value="{{k}}" {{#if cur}}selected{{/if}}>{{part}}: {{title}}</option>{{/each}}</select></label></p>
+    {{/if}}
+  </section>
+  {{/unless}}
+
+  <section class="hm-camp-step">
+    <header class="hm-camp-head">
+      <a data-action="go" data-delta="-1" {{#if first}}class="off"{{/if}} title="Previous scene"><i class="fa-solid fa-chevron-left"></i></a>
+      <div><small>{{step.part}} · scene {{n}} of {{total}} · {{phaseName}}</small><h2>{{step.title}}</h2><small><i class="fa-solid fa-location-dot"></i> {{step.where}}</small></div>
+      <a data-action="go" data-delta="1" {{#if last}}class="off"{{/if}} title="Next scene"><i class="fa-solid fa-chevron-right"></i></a>
+    </header>
+    {{#if started}}
+    {{#if behind}}<p class="hm-warn">The siege board is still on {{boardPhase}}; this scene is {{phaseName}}. <button type="button" data-action="nextPhase"><i class="fa-solid fa-forward-step"></i> Next phase</button></p>{{/if}}
+    {{#if ahead}}<p class="hm-hint">The siege board is already on {{boardPhase}}.</p>{{/if}}
+    {{/if}}
+    {{#if step.optional}}<p class="hm-warn">Only if it applies (see your notes).</p>{{/if}}
+
+    <h3 class="hm-h">Read aloud <small>the players see only this</small></h3>
+    <div class="hm-read">{{#each step.read}}<p>{{this}}</p>{{/each}}</div>
+    <button type="button" data-action="show"><i class="fa-solid fa-eye"></i> Show the players</button>
+
+    <h3 class="hm-h">For you <small>never shown to the players</small></h3>
+    <ul class="hm-gmnotes">{{#each step.gm}}<li>{{this}}</li>{{/each}}</ul>
+    <p class="hm-hint"><b>What it tests:</b> {{step.tests}}</p>
+
+    <div class="hm-camp-tools">
+      {{#if step.battle}}<button type="button" data-action="battle"><i class="fa-solid fa-map"></i> Battle map</button>{{/if}}
+      {{#if waveName}}<button type="button" data-action="wave" title="Places the tokens hidden; reveal them when the players see them"><i class="fa-solid fa-skull"></i> Send in: {{waveName}}</button>{{/if}}
+      {{#if step.warboss}}<button type="button" data-action="seat"><i class="fa-solid fa-crown"></i> Warboss seat</button>{{/if}}
+      {{#if step.town}}<button type="button" data-action="town"><i class="fa-solid fa-sun"></i> Harrowmere by day</button>{{/if}}
+      {{#if step.courage}}<button type="button" data-action="courage"><i class="fa-solid fa-heart-crack"></i> Courage {{step.courage}}</button>{{/if}}
+      {{#if step.ledger}}<button type="button" data-action="ledger"><i class="fa-solid fa-book-skull"></i> Rook's ledger</button>{{/if}}
+      {{#if step.ballad}}<button type="button" data-action="ballad"><i class="fa-solid fa-music"></i> Post the Ballad</button>{{/if}}
+      <button type="button" data-action="board"><i class="fa-solid fa-chess-rook"></i> Siege board</button>
+    </div>
+    <p class="hm-hint">Walls {{walls}} · Stores {{stores}} · Courage {{courage}} · Tower fire {{#if fire}}lit{{else}}<b>out</b>{{/if}}</p>
+  </section>
+
+  <footer class="hm-camp-foot">
+    {{#if started}}<label>Jump to <select data-hm-jump>{{#each list}}<option value="{{k}}" {{#if cur}}selected{{/if}}>{{#if done}}✓ {{/if}}{{part}}: {{title}}</option>{{/each}}</select></label>{{/if}}
+    <button type="button" class="hm-danger" data-action="reset"><i class="fa-solid fa-rotate-left"></i> Reset the adventure</button>
+  </footer>
+</div>

@@ -20,7 +20,7 @@ const SPOTS = {
   F: { label: "The fields to the north", x: 2200, y: 560 }
 };
 
-const WAVES = [
+export const WAVES = [
   { night: "Night 1", name: "Dusk: the risen dead", units: [["Risen dead, mob", "N"], ["Risen dead, mob", "S"], ["Risen dead, mob", "R"], ["Grave-bats, swarm", "C"]] },
   { night: "Night 1", name: "Midnight: the Hornkin", units: [["Hornkin mob", "N"], ["Hornkin mob", "S"], ["Horned hounds, pack", "N"], ["Bloodhorn champion", "N"]] },
   { night: "Night 1", name: "Before dawn: Snivs under a nob", units: [["Snivs, mob", "S"], ["Snivs, mob", "R"], ["Snivs, sneak party", "R"], ["Grenn nob", "S"], ["Grenn mob", "S"]] },
@@ -105,6 +105,16 @@ async function dropTokens(entries, { hidden = true, wounded = false } = {}) {
   if (tokens.length) await scene.createEmbeddedDocuments("Token", tokens);
   if (missing.length) ui.notifications.warn(`Couldn't find: ${missing.join(", ")}`);
   return tokens.length;
+}
+
+/** Send in one of the planned waves (the campaign guide's buttons). */
+export async function sendWave(i, { hidden = true } = {}) {
+  if (!game.user.isGM) return;
+  const w = WAVES[i];
+  if (!w) return;
+  const n = await dropTokens(w.units, { hidden, wounded: !!w.wounded });
+  if (n) ui.notifications.info(`${w.name}: ${n} token${n === 1 ? "" : "s"} placed${hidden ? " (hidden)" : ""}.`);
+  return n;
 }
 
 export async function spawnWave() {

@@ -156,6 +156,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       areaHit: () => areaHit(),
       ledger: () => Ledger.open(),
       town: () => game.harrowmere.openTown(),
+      campaign: () => game.harrowmere.campaign(),
       loot: () => game.harrowmere.lootTheFallen(),
       forbidden: () => game.harrowmere.giveForbidden(),
       seatWarboss: () => seatWarboss(),
@@ -365,6 +366,9 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
     });
     if (ok) return Siege.set(which === "fresh" ? freshSiege() : campaignSiege());
   }
+
+  /** For the campaign guide: the same Next phase as the button. */
+  static nextPhase() { return SiegeBoard.#onSchemes(); }
 
   /** Next phase: everything that changes when Day turns to Night or Night to Day, then the schemes. */
   static async #onSchemes() {
