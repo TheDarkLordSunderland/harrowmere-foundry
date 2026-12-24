@@ -11,7 +11,7 @@ import { Siege, SiegeBoard, registerSiegeSettings } from "./module/siege.mjs";
 import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss } from "./module/tools.mjs";
 import { registerMoneyWording, updateMoneyWording } from "./module/money.mjs";
 import { registerReloadWording, updateReloadWording } from "./module/reload.mjs";
-import { registerExpeditionSettings, importExpeditionJournals, startExpedition, openMineMap } from "./module/expeditions.mjs";
+import { registerExpeditionSettings, importExpeditionJournals, updateExpeditionPages, startExpedition, openMineMap } from "./module/expeditions.mjs";
 import { registerArtSettings, migrateArtIfNeeded, applyTokenArt } from "./module/art.mjs";
 import { Muster, Warband, registerWarbandSettings } from "./module/warband.mjs";
 import { DefencePalette, Defences, registerDefenceHooks } from "./module/defences.mjs";
@@ -106,6 +106,7 @@ Hooks.once("ready", async () => {
   await updateMoneyWording();
   await updateReloadWording();
   await importExpeditionJournals();
+  await updateExpeditionPages();
 });
 
 /* Siege board buttons: token controls and the Actors sidebar. */

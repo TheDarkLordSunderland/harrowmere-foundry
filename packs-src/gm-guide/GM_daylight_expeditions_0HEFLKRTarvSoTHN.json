@@ -99,8 +99,8 @@
    }
   },
   {
-   "_id": "OjxHqEMTMmraTExQ",
-   "name": "Five more places",
+   "_id": "VCbJGnGqMfPsXeFv",
+   "name": "Four more places",
    "type": "text",
    "sort": 500,
    "title": {
@@ -111,20 +111,20 @@
    "ownership": {
     "default": -1
    },
-   "_key": "!journal.pages!0HEFLKRTarvSoTHN.OjxHqEMTMmraTExQ",
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.VCbJGnGqMfPsXeFv",
    "_stats": {
     "systemId": "harrowmere",
     "systemVersion": "1.0.0",
     "coreVersion": "14.371"
    },
    "text": {
-    "content": "<header><p class=\"tag\">Expeditions</p><h1 class=\"sm\">Five more places</h1><p class=want>Trouble is listed per squad.</p></header><div class=\"site\"><h2>Reapers' Barn <small>Near · 2 food · easy</small></h2><p class=\"read\">The scythes are still standing in the last row. Crows lift off the barn roof, and something inside knocks over a pail.</p><p><b>Trouble:</b> One wolf pack per squad, feeding. They bolt from fire.</p><p><b>Noise 3:</b> A pack of horned hounds that has been following the wolves.</p><p><b>Another way:</b> Bar the doors and smoke them out: Intelligence, and no fight.</p><p><b>Also:</b> Six reapers are hiding in the hayloft. Talk them down (Charisma) and they come home as a raw band.</p></div><div class=\"site\"><h2>The raiders' camp <small>Near · 3 mixed · hard</small></h2><p class=\"read\">You smell it first: burnt pork and lamp oil. They've made a bonfire of somebody's cart, and most of them are asleep on top of your grain.</p><p><b>Trouble:</b> First squad: a mob of Snivs. Second: a Grenn mob. Third: a biter pack. With two or more squads, a Grenn nob is in charge. If your guest warboss is there, he plays them.</p><p><b>Noise 3:</b> A second Grenn mob comes back from the woods, delighted.</p><p><b>Another way:</b> Challenge the nob in front of his boys. One villager fights him alone, and the winner's side keeps the lot.</p><p><b>Also:</b> Win here and Take the Bell drops 1, or 2 if the nob dies. If Mogrub is building something, one haul action burns it. The warboss gets half its cost back.</p></div><div class=\"site\"><h2>The charcoal burners <small>Near · 2 powder · talk first</small></h2><p class=\"read\">Blue smoke, stacked cordwood, and three people who stopped talking when you stepped off the path. One of them is holding a very good bow.</p><p><b>Trouble:</b> None, unless you start it: one rebel band per squad, and Mags Thorley leads. They're Freeholders, and the powder is for a rising.</p><p><b>Noise 3:</b> Hornkin skirmishers, drawn by the voices. The rebels will fight beside you.</p><p><b>Another way:</b> Clear out the Hornkin skirmishers that have been taking her people (one group per squad) and she gives you the powder free.</p><p><b>Also:</b> A Charisma roll buys it for a promise: Raise the Valley +1, and +1 Suspicion for whoever swore. Take it by force and it's Raise the Valley +2 and Standing -1 for everyone who went.</p></div>",
+    "content": "<header><p class=\"tag\">Expeditions</p><h1 class=\"sm\">Four more places</h1><p class=want>Trouble is listed per squad.</p></header><div class=\"site\"><h2>Reapers' Barn <small>Near · 2 food · easy</small></h2><p class=\"read\">The scythes are still standing in the last row. Crows lift off the barn roof, and something inside knocks over a pail.</p><p><b>Trouble:</b> One wolf pack per squad, feeding. They bolt from fire.</p><p><b>Noise 3:</b> A pack of horned hounds that has been following the wolves.</p><p><b>Another way:</b> Bar the doors and smoke them out: Intelligence, and no fight.</p><p><b>Also:</b> Six reapers are hiding in the hayloft. Talk them down (Charisma) and they come home as a raw band.</p></div><div class=\"site\"><h2>The raiders' camp <small>Near · 3 mixed · hard</small></h2><p class=\"read\">You smell it first: burnt pork and lamp oil. They've made a bonfire of somebody's cart, and most of them are asleep on top of your grain.</p><p><b>Trouble:</b> First squad: a mob of Snivs. Second: a Grenn mob. Third: a biter pack. With two or more squads, a Grenn nob is in charge. If your guest warboss is there, he plays them.</p><p><b>Noise 3:</b> A second Grenn mob comes back from the woods, delighted.</p><p><b>Another way:</b> Challenge the nob in front of his boys. One villager fights him alone, and the winner's side keeps the lot.</p><p><b>Also:</b> Win here and Take the Bell drops 1, or 2 if the nob dies. If Mogrub is building something, one haul action burns it. The warboss gets half its cost back.</p></div><div class=\"site\"><h2>The charcoal burners <small>Near · 2 powder · talk first</small></h2><p class=\"read\">Blue smoke, stacked cordwood, and three people who stopped talking when you stepped off the path. One of them is holding a very good bow.</p><p><b>Trouble:</b> None, unless you start it: one rebel band per squad, and Mags Thorley leads. They're Freeholders, and the powder is for a rising.</p><p><b>Noise 3:</b> Hornkin skirmishers, drawn by the voices. The rebels will fight beside you.</p><p><b>Another way:</b> Clear out the Hornkin skirmishers that have been taking her people (one group per squad) and she gives you the powder free.</p><p><b>Also:</b> A Charisma roll buys it for a promise: Raise the Valley +1, and +1 Suspicion for whoever swore. Take it by force and it's Raise the Valley +2 and Standing -1 for everyone who went.</p></div>",
     "format": 1
    }
   },
   {
-   "_id": "h3Xgi4iaGfMmpdf0",
-   "name": "Five more places, continued",
+   "_id": "8lCz2OPDt0hIFUV1",
+   "name": "Four more places, continued",
    "type": "text",
    "sort": 600,
    "title": {
@@ -135,14 +135,62 @@
    "ownership": {
     "default": -1
    },
-   "_key": "!journal.pages!0HEFLKRTarvSoTHN.h3Xgi4iaGfMmpdf0",
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.8lCz2OPDt0hIFUV1",
    "_stats": {
     "systemId": "harrowmere",
     "systemVersion": "1.0.0",
     "coreVersion": "14.371"
    },
    "text": {
-    "content": "<header><p class=\"tag\">Expeditions</p><h1 class=\"sm\">Five more places, continued</h1></header><div class=\"site\"><h2>The <i>Patient Margit</i> <small>Far · 3 powder · dark below</small></h2><p class=\"read\">She lies on her side in the reeds with her crew's washing still on the line. The deck is warm in the sun. The hatch is open a hand's width, and it's very cold in there.</p><p><b>Trouble:</b> One mob of risen dead per squad, all of them in the hold. They won't cross the edge of the sunlight. Haulers have to go in.</p><p><b>Noise 3:</b> One of the Countess's get wakes up in the bilge. It can't leave the hold either.</p><p><b>Another way:</b> Chop the deck open (Strength, one box of sun, Noise&nbsp;+1). Daylight floods the hold and everything in it drops.</p><p><b>Also:</b> You can bring a boat in place of the cart: it carries 4 and needs no road. The first failed haul puts a load in the river. Give the crew a proper burial and The Tithe drops 1.</p></div><div class=\"site\"><h2>The strangers' wagon <small>Far · 3 powder · very hard</small></h2><p class=\"read\">Good horses. Clean boots. Four riders playing cards on a barrel, with long guns across their knees. They've already seen you.</p><p><b>Trouble:</b> Four Ostrel dragoons, however many squads come. With three squads, add an Ostrel pike and shot band. In the open they get their shots first.</p><p><b>Noise 3:</b> Two of them ride for help. Four more arrive in two rounds.</p><p><b>Another way:</b> Come in Ostrel colours, or with an Ostrel rider who knows the talk. Or bet the wagon on a duel. They're bored and proud, and they'd love one.</p><p><b>Also:</b> Each squad also finds 6 Ostrel cartridges. Sealed orders in the wagon knock 1 off Bleed the Crown, and prove that Ostrel burned Fort Kessel.</p></div>\n<h2>Where they fit</h2><table><tr><th>Day</th><th>Good choices</th><th>Why</th></tr><tr><td><b>Day&nbsp;2</b></td><td>The Old Delve, Reapers' Barn</td><td>The Gnawkin come tonight, so shutting the tunnel matters now. The barn suits a hurt or nervous party.</td></tr><tr><td><b>Day&nbsp;3</b></td><td>The raiders' camp, the charcoal burners</td><td>The Grenn have just attacked, and their camp is full of loot and hangovers. The cultists strike at home while the squads are away.</td></tr><tr><td><b>Day&nbsp;4</b></td><td>The <i>Patient Margit</i>, the strangers' wagon</td><td>The army is late and the finale will eat powder. These two are the last big hauls, and the longest roads home.</td></tr></table>\n<div class=\"note2\"><b>What a load is worth:</b> a musket band that fires costs 1 Stores per scene. With a musket band at each gate, one wave costs 3, so the Delve's 4 loads pay for a bit more than one wave of full musket fire. Mix in bows and pikes and it lasts longer.</div>\n<p class=\"run\"><b>Running it:</b> cut between the expedition and the squads at home, one scene each. Leave the road at an uneasy moment, and come back to it once the ditch is dug.</p>",
+    "content": "<header><p class=\"tag\">Expeditions</p><h1 class=\"sm\">Four more places, continued</h1></header><div class=\"site\"><h2>The <i>Patient Margit</i> <small>Far · 3 powder · dark below</small></h2><p class=\"read\">She lies on her side in the reeds with her crew's washing still on the line. The deck is warm in the sun. The hatch is open a hand's width, and it's very cold in there.</p><p><b>Trouble:</b> One mob of risen dead per squad, all of them in the hold. They won't cross the edge of the sunlight. Haulers have to go in.</p><p><b>Noise 3:</b> One of the Countess's get wakes up in the bilge. It can't leave the hold either.</p><p><b>Another way:</b> Chop the deck open (Strength, one box of sun, Noise&nbsp;+1). Daylight floods the hold and everything in it drops.</p><p><b>Also:</b> You can bring a boat in place of the cart: it carries 4 and needs no road. The first failed haul puts a load in the river. Give the crew a proper burial and The Tithe drops 1.</p></div>\n<h2>Where they fit</h2><table><tr><th>Day</th><th>Good choices</th><th>Why</th></tr><tr><td><b>Day&nbsp;2</b></td><td>The Old Delve, Reapers' Barn</td><td>The Gnawkin come tonight, so shutting the tunnel matters now. The barn suits a hurt or nervous party.</td></tr><tr><td><b>Day&nbsp;3</b></td><td>The raiders' camp, the charcoal burners</td><td>The Grenn have just attacked, and their camp is full of loot and hangovers. The cultists strike at home while the squads are away.</td></tr><tr><td><b>Day&nbsp;4</b></td><td>The <i>Patient Margit</i>, the strangers' wagon</td><td>The army is late and the finale will eat powder. These two are the last big hauls, and the longest roads home.</td></tr></table>\n<div class=\"note2\"><b>What a load is worth:</b> a musket band that fires costs 1 Stores per scene. With a musket band at each gate, one wave costs 3, so the Delve's 4 loads pay for a bit more than one wave of full musket fire. Mix in bows and pikes and it lasts longer.</div>\n<p class=\"run\"><b>Running it:</b> cut between the expedition and the squads at home, one scene each. Leave the road at an uneasy moment, and come back to it once the ditch is dug.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "7PVsYzC3WccRxAEM",
+   "name": "The strangers' wagon",
+   "type": "text",
+   "sort": 700,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.7PVsYzC3WccRxAEM",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Expedition: Ostrel ammunition</p><h1 class=\"sm\">The strangers' wagon</h1><p class=want>Far. 3 powder, plus Ostrel cartridges. Nobody knows who has it now.</p></header>\n<p>A band of Ostrel dragoons deserted last week. They stole a supply wagon and Captain Brask's sealed orders, and hid beyond Crow Hill to sell what they had. Then something may have found them. <b>Roll a d6 before the players set out, or pick.</b> Don't tell them which it is. If the scout's road roll succeeds, give them the sign.</p><table><tr><th>d6</th><th>What became of them</th><th>The sign</th><th>Trouble</th><th>Noise 3</th><th>Cartridges</th></tr><tr><td><b>1</b></td><td><b>Alive, and open for business.</b> Hungry, jumpy and a long way from home. Fight them or barter.</td><td>Fresh horse dung. Someone is playing a mouth organ, badly.</td><td>One group of Ostrel bandits per squad. Sabine Kael leads with two or more squads.</td><td>Four Ostrel dragoons, sent to bring them back. They shoot at everyone.</td><td>36</td></tr><tr><td><b>2</b></td><td><b>Turned.</b> They prayed for a way home, and something on the Other Side answered.</td><td>Nine hats on nine sticks, all facing you.</td><td>One of the Marked per squad, still in Ostrel coats.</td><td>A lesser thing climbs out of the campfire.</td><td>24, all hexed</td></tr><tr><td><b>3</b></td><td><b>Robbed from below.</b> The Gnawkin want the brass. The riders are dead in their blankets.</td><td>The wagon has sunk to its axles.</td><td>One Gnawkin swarm per squad. Glass-gunners with two or more squads.</td><td>An overseer and another swarm come up under the wheels.</td><td>36, less 6 for each round of the fight</td></tr><tr><td><b>4</b></td><td><b>Hers now.</b> One of the Countess's get lies in the covered wagon, out of the sun. The riders guard it and don't blink.</td><td>No birds. The canvas has been sewn shut from the inside.</td><td>One group of Ostrel bandits per squad, charmed: they don't break. Her get fights anyone who climbs in.</td><td>Cloud covers the sun, and her get comes out for one round.</td><td>36</td></tr><tr><td><b>5</b></td><td><b>Slaughtered.</b> The Thorn Court came down in the night. The horses weren't touched.</td><td>A boot, standing upright in the road. It isn't empty.</td><td>Nobody. The camp is silent.</td><td>The flesh-wrought hound, left behind to see who comes.</td><td>48</td></tr><tr><td><b>6</b></td><td><b>Two at once.</b> Roll twice, and reroll any 6.</td><td>Both signs.</td><td>The first roll's.</td><td>The second roll's trouble arrives, and the two sides fight each other as well.</td><td>The first roll's</td></tr></table>\n<p class=\"run\"><b>Picking instead of rolling:</b> 3 follows on from the Old Delve, 4 suits the day before the Countess comes, and 5 is a warning if the Thorn Court hasn't struck yet. If there's an Ostrel rider in the party, they know at least one of the names on the saddlebags.</p>",
+    "format": 1
+   }
+  },
+  {
+   "_id": "ID2r0WTdxCHoDXW8",
+   "name": "The strangers' wagon, continued",
+   "type": "text",
+   "sort": 800,
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "flags": {},
+   "ownership": {
+    "default": -1
+   },
+   "_key": "!journal.pages!0HEFLKRTarvSoTHN.ID2r0WTdxCHoDXW8",
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.0.0",
+    "coreVersion": "14.371"
+   },
+   "text": {
+    "content": "<header><p class=\"tag\">Expedition: Ostrel ammunition</p><h1 class=\"sm\">The strangers' wagon, continued</h1></header>\n<div class=\"two\"><div>\n<h2>Bartering (roll 1)</h2><p>They'd rather trade than die. Roll Charisma to haggle, as at any stall. A deal takes one box of sun and makes no noise.</p><table><tr><th>You offer</th><th>You get</th></tr><tr><td><b>Silver coins</b></td><td>Six cartridges for 1s, or a powder load for 5s</td></tr><tr><td><b>1 Stores of food</b></td><td>24 cartridges or 2 powder loads</td></tr><tr><td><b>A place on the wall</b></td><td>Everything, and one bandit group fights for the town. +1 Suspicion for whoever vouched. If the army learns of it, they hang</td></tr></table>\n</div><div>\n<h2>New enemy: Ostrel bandits, four</h2><p><b>Attack 11.</b> Six-guns W3K, armour-piercing. Armour 1. Break at Wounded. In the open they get their shot first, like anyone with a loaded gun.</p>\n<h2>Freeing the charmed (roll 4)</h2><p>Rip the canvas off (Strength) and the sun drops her get where it lies. The riders wake up with no idea where they are. Treat them as roll 1, and very grateful.</p>\n</div></div>\n<h2>What's in the wagon</h2><ul>\n<li><b>Cartridges</b> don't take up a load. Share them out and track every shot.</li>\n<li><b>One six-gun</b> that still works. On a 5, the Thorn Court left a <b>lever rifle</b> as well: they thought it was a toy.</li>\n<li><b>Hexed cartridges</b> hit one damage step harder. On a natural 20, the shooter gains a Mark. A priest can clean the lot in one Lantern rite, and then they're ordinary.</li>\n<li><b>The sealed orders.</b> Bleed the Crown -1. They say to let Harrowmere fall and then \"liberate\" it, and they prove Ostrel burned Fort Kessel.</li>\n<li><b>On a 5, a survivor.</b> Sabine Kael is under the wagon with a hand over her own mouth. She'll tell the town what the Thorn Court does with captives, and she owes whoever pulls her out.</li></ul>\n",
     "format": 1
    }
   }

@@ -51,3 +51,13 @@ def actor(name, attack, damage, armour, breaks, notes, img, sort):
     return write('bestiary', d) or d
 actor('Gnawkin overseer', 10, 'Hooked whip W4M', 1, 2, "Swarms near him don't break. Carries a tunnel map: take it for -1 on the Gnawkin clock. He would rather bargain than die.", 'gnawkin-overseer.webp', 500)
 actor('The brood-mother', 14, 'Teeth and claws M3K', 2, 5, "Big as a plough-horse, and blind. She attacks whoever made the most noise this round: guns first, then shouting, then steel. Anyone who stands still and silent can't be her target. While she lives, no swarm near her breaks.", 'the-brood-mother.webp', 510)
+
+dragoons = next(json.load(open(f'{ROOT}/packs-src/bestiary/{f}')) for f in os.listdir(f'{ROOT}/packs-src/bestiary') if f.startswith('Ostrel_dragoons'))
+aid = fid('bestiary', 'npc', 'Ostrel bandits, four')
+dragoons.update({'_id': aid, 'name': 'Ostrel bandits, four', '_key': f'!actors!{aid}', 'sort': dragoons['sort'] + 1})
+for i, it in enumerate(dragoons['items']): it['_id'] = fid(aid, 'item', i); it['_key'] = f"!actors.items!{aid}.{it['_id']}"
+dragoons['img'] = ART + 'tokens/engravings/ostrel-riders-with-lever-rifles.webp'
+dragoons['prototypeToken']['name'] = dragoons['name']; dragoons['prototypeToken']['texture']['src'] = dragoons['img']
+dragoons['system'].update({'attack': 11, 'damage': 'W3K', 'ap': True, 'armour': 1, 'breaksAt': 2, 'mob': True,
+    'notes': '<p><b>Damage:</b> Six-guns W3K</p><p>Deserters with a stolen wagon. Cartridges: misfire only on a 20, and work in the rain. If charmed by the Countess, they don\'t break.</p>'})
+write('bestiary', dragoons)

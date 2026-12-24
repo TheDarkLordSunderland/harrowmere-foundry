@@ -36,7 +36,7 @@ M = {
  'The Ironsides': ('c42', .46, .17, .48, 'army'),
  'Captain Lothar Brask': ('c35', .45, .16, .50, 'ostrel'), 'Ostrel pike and shot, band': ('a7', .48, .32, .45, 'ostrel'),
  'Ostrel pike and shot, band of 8': ('a7', .48, .32, .45, 'ostrel'), 'Ostrel dragoons, four': ('b31', .48, .16, .42, 'ostrel'),
- 'Ostrel riders with lever rifles': ('b28', .48, .19, .45, 'ostrel'), 'Ostrel spy': ('b2', .30, .30, .38, 'ostrel'),
+ 'Ostrel bandits, four': ('b28', .48, .19, .45, 'ostrel'), 'Ostrel riders with lever rifles': ('b28', .48, .19, .45, 'ostrel'), 'Ostrel spy': ('b2', .30, .30, .38, 'ostrel'),
  "Sabine Kael, Brask's lieutenant": ('b12', .42, .27, .40, 'ostrel'), "The Margrave's Daughter": ('a54', .29, .17, .42, 'ostrel'),
  'Rebel band': ('c17', .55, .18, .50, 'league'), 'Rebel band of 8': ('c17', .55, .18, .50, 'league'),
  'Mags Thorley, rebel captain': ('b13', .205, .27, .17, 'league'), 'Old Hob the poacher': ('c5', .50, .48, .72, 'league'),
