@@ -43,6 +43,7 @@ const SENTENCES = [
   ["Armour 4. Takes Killed twice to die.", "Armour 4. Ignores Snafued and Wounded. Takes Killed twice to die."],
   ["every gift roll of 16+ backlashes", "every cunning-craft roll of 16+ backlashes"],
   ["Confession works: -2 Suspicion, but", "Confession works, once a day: -2 Suspicion and -1 Mark, but"],
+  ['<span class="big">10 10 8 8 6 6</span>', '<span class="big">10 8 7 6 5 4</span>'],
   ["<b>Damage:</b> Looted muskets M3K</p>", "<b>Damage:</b> Looted muskets M3K, but they shoot at 6. Choppas W2K at 10</p>"]
 ];
 
@@ -87,13 +88,15 @@ export function actorNumbers(actor) {
   return { update, muskets };
 }
 
+/** Raise this whenever a sentence is added above, so existing worlds pick it up. 2: quick start has 40 ability points. */
+const WORDING = 2;
 export function registerRulesWording() {
   game.settings.register(HM.id, "rulesWording", { scope: "world", config: false, type: Number, default: 0 });
 }
 
 /** Bring a world made before 1.20 up to date, once. Villagers' own numbers are left alone. */
 export async function updateRulesWording() {
-  if (!game.user.isGM || (game.users.activeGM ?? game.user) !== game.user || game.settings.get(HM.id, "rulesWording") >= 1) return;
+  if (!game.user.isGM || (game.users.activeGM ?? game.user) !== game.user || game.settings.get(HM.id, "rulesWording") >= WORDING) return;
   const items = list => [...list].map(i => {
     const text = rewordRules(i.system.description), u = itemNumbers(i) ?? {};
     if (i.system.description && text !== i.system.description) u["system.description"] = text;
@@ -117,6 +120,6 @@ export async function updateRulesWording() {
     const loose = items(game.items);
     if (loose.length) await Item.updateDocuments(loose);
     for (const actor of game.actors) await fixActor(actor);
-    await game.settings.set(HM.id, "rulesWording", 1);
+    await game.settings.set(HM.id, "rulesWording", WORDING);
   } catch (err) { console.warn("Harrowmere | could not finish updating the rules; will try again next time", err); }
 }

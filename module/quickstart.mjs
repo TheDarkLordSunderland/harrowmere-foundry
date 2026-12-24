@@ -83,8 +83,8 @@ export async function quickStart(actor) {
         <option value="roll">Roll it (d12 locals, d10 outsiders)</option>${profOpts(LOCALS, "L")}${profOpts(OUTSIDERS, "O")}</select></div>
         <p class="hint">Picking one here also sets local or outsider.</p></div>
       <div class="form-group"><label>Abilities</label><div class="form-fields"><select name="abil">
-        <option value="array">10 10 8 8 6 6, a 10 in your profession's ability</option>
-        <option value="shuffle">10 10 8 8 6 6 in a random order</option>
+        <option value="array">10 8 7 6 5 4, the 10 in your profession's ability</option>
+        <option value="shuffle">10 8 7 6 5 4 in a random order</option>
         <option value="roll">Roll each: d20 halved, at least 4</option>
         <option value="keep">Keep the numbers already on the sheet</option></select></div></div>
       <div class="form-group"><label>Also roll</label><div class="form-fields hm-checks">
@@ -139,7 +139,7 @@ export async function quickStart(actor) {
     } else {
       let order = shuffle(KEYS);
       if (res.abil === "array") order = [specAb, ...shuffle(KEYS.filter(k => k !== specAb))];
-      [10, 10, 8, 8, 6, 6].forEach((v, i) => vals[order[i]] = v);
+      [10, 8, 7, 6, 5, 4].forEach((v, i) => vals[order[i]] = v);
       log.lines.push(`Abilities: ${KEYS.map(k => `${HM.abilities[k].abbr} ${vals[k]}`).join(", ")}`);
     }
     for (const k of KEYS) upd[`system.abilities.${k}.value`] = vals[k];
