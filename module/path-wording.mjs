@@ -9,6 +9,11 @@ const WRESTLE = "Once each dawn, roll <b>Power</b>, at -1 for each Mark you carr
 const STARVE = "<b>Starve it:</b> no gifts, powers or rites for a full day and night, and you lose 1 Mark. <b>Pass it on:</b> once a day, give 1 Mark to a willing friend, or to someone in town who doesn't know. The second costs +1 Suspicion, and they may turn up again, changed. <b>The price of the book:</b> 1 Mark for each step you've taken stays, whatever you do, until you confess and burn the book.";
 
 export const SENTENCES = [
+  ["Rebuke: one dead or darkened thing resists on its Power or takes W3K.", "Rebuke: once per scene, one dead or darkened thing in sight resists on its Power or takes W3K."],
+  ["Iron Does Not Bend: recite the Litany, and you and your band resist fear at +4 for a scene.", "Iron Does Not Bend: once per scene, recite the Litany, and you and your band resist fear at +4 for the scene."],
+  ["Cold Hands: your touch chills the living (W4M, and Snafued).", "Cold Hands: once per scene, a bare-handed attack chills the living (W4M, and Snafued)."],
+  ["Drain 1/3/5. Every helper gains a Mark", "Drain 1/3/5 by size. Every helper gains a Mark"],
+  ["and the ones who wear ordinary faces start whispering to you", "and voices start whispering to you"],
   ["<b>Great:</b> a whole night and something rare, -4.", "<b>Great:</b> a whole night and something rare, -4 (a path's Great rite takes the day instead, and works that night)."],
   ["Rites use the ritual rules. Every path has a price.", "Rites use the ritual rules, but a path's <b>Great</b> rite takes the day phase and works that night. Every path has a price. <b>You can only walk one path</b>: turn back from it before you start another."],
   ["Lie to a priest or use witchery, and your path powers go dark until you confess again.", "Lie to a priest, or use cunning-craft or a night rite, and your path powers go dark until you confess again. A gift you've confessed is allowed."],

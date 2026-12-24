@@ -109,7 +109,7 @@ export function registerMarkHooks() {
       const f = await pick(FAVOURS);
       return tell(actor, "The Patron's favour", `<p>Suggestion (d6 = ${f.n}): <b>${esc(f.text)}</b></p><p class="hm-hint">Saying yes is accepting a bargain, so it's an act of devotion.</p>`, gms());
     }
-    if (old < RULES.darkened && now >= RULES.darkened) return tell(actor, "Darkened", `<p><b>${now} Marks.</b> Holy water and Lantern rites hurt you now, and the ones who wear ordinary faces start whispering to you.</p>`);
+    if (old < RULES.darkened && now >= RULES.darkened) return tell(actor, "Darkened", `<p><b>${now} Marks.</b> Holy water and Lantern rites hurt you now, and voices start whispering to you.</p>`);
     if (old < RULES.shows && now >= RULES.shows) return tell(actor, "The Marks show", `<p><b>${now} Marks.</b> Your tells can't be hidden any more.</p>`);
   });
 }
@@ -211,7 +211,7 @@ export function registerMarkSocket() {
 /*  Worlds made before 1.18                     */
 /* -------------------------------------------- */
 
-const WORDING = 1;
+const WORDING = 2;
 export function registerPathWording() {
   game.settings.register(HM.id, "pathWording", { scope: "world", config: false, type: Number, default: 0 });
 }

@@ -13,7 +13,7 @@ export const PATHS = {
     cost: { "system.suspicion": -1 }, costText: "-1 Suspicion",
     steps: [
       ["Votary", "Lantern-Light: once per scene, raise a flame and every dead or darkened thing in sight must resist or recoil a step.", "Hallow Ground (Major): one area becomes holy ground for the rest of the siege. Needs grave-salt and a full mass."],
-      ["Warden", "Rebuke: one dead or darkened thing resists on its Power or takes W3K.", "Call the Watchers (Major): the spirits of Harrowmere's old defenders guard one gate for a night. A band, Attack 10, hurt only by witchery and blessed steel. Courage +1 while they stand."],
+      ["Warden", "Rebuke: once per scene, one dead or darkened thing in sight resists on its Power or takes W3K.", "Call the Watchers (Major): the spirits of Harrowmere's old defenders guard one gate for a night. A band, Attack 10, hurt only by witchery and blessed steel. Courage +1 while they stand."],
       ["Saint-in-waiting", "The Undying Flame: once per session, everyone in sight shakes off Frightened and resists the mind at +4.", "The Dawn Vigil (Great): the whole town is holy ground for one night, and Courage +2. The undying will not come that night."]
     ]
   },
@@ -23,7 +23,7 @@ export const PATHS = {
     acts: ["Recite the Litany in battle", "Protect the relic", "Repair iron with your own hands", "Answer the call and response", "Hold a wall that should have fallen"],
     cost: { "system.suspicion": 1 }, costText: "+1 Suspicion",
     steps: [
-      ["Iron-Sworn", "Iron Does Not Bend: recite the Litany, and you and your band resist fear at +4 for a scene.", "Wake the Iron (Minor): for a night, a band's guns misfire only on a 20, and one falconet deals +1 step."],
+      ["Iron-Sworn", "Iron Does Not Bend: once per scene, recite the Litany, and you and your band resist fear at +4 for the scene.", "Wake the Iron (Minor): for a night, a band's guns misfire only on a 20, and one falconet deals +1 step."],
       ["Iron-Warden", "Oath-Iron: iron you wear also protects against witchery, as a blessed medal.", "Bind the Gate (Major): one gate's iron will not break for a night. The first Walls loss at that gate is ignored."],
       ["The Waking", "Voice of the Sleeper: once per session, ask the sleeping king a question. He answers in a dream, truly but strangely.", "Raise the Iron Warden (Great): the old iron figure under the church fights for one scene. Attack 14, D2K, armour 5. Afterwards, +3 Suspicion for everyone present."]
     ]
@@ -35,7 +35,7 @@ export const PATHS = {
     cost: { "system.marks": 1 }, costText: "+1 Mark",
     steps: [
       ["Grave-Speaker", "Ask a corpse three questions, once per scene. It must answer.", "Foul the Ground (Major): one area becomes fouled ground. Needed before you can raise the dead outside the churchyard."],
-      ["Bone-Caller", "Cold Hands: your touch chills the living (W4M, and Snafued).", "Raise the Fallen (Major): up to six corpses rise as a band for one night. Attack 8, never break, feel nothing, then collapse. Courage -1 if townsfolk see; -2 and Standing -3 if they're the town's own dead."],
+      ["Bone-Caller", "Cold Hands: once per scene, a bare-handed attack chills the living (W4M, and Snafued).", "Raise the Fallen (Major): up to six corpses rise as a band for one night. Attack 8, never break, feel nothing, then collapse. Courage -1 if townsfolk see; -2 and Standing -3 if they're the town's own dead."],
       ["Lord of the Barrow", "Death Can Wait: once per session, an ally who would be Killed is Down instead.", "The Grey Host (Great): the churchyard rises for a night, a whole mob of the dead at your command. The marsh castle will want you, or want you dead."]
     ]
   },

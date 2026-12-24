@@ -9,7 +9,7 @@
   "drain": 0,
   "tiers": false,
   "roll": "wis",
-  "description": "<p><b>Power.</b> Iron Does Not Bend: recite the Litany, and you and your band resist fear at +4 for a scene.</p><p><b>Rite.</b> Wake the Iron (Minor): for a night, a band&#x27;s guns misfire only on a 20, and one falconet deals +1 step.</p><p><i>Led on Intelligence or Wisdom. The iron book of the old rite, hidden for centuries.</i></p><p><b>Price:</b> +1 Suspicion at each step, because the Iron Rite is heresy. Lantern priests know its words when they hear them.</p>"
+  "description": "<p><b>Power.</b> Iron Does Not Bend: once per scene, recite the Litany, and you and your band resist fear at +4 for the scene.</p><p><b>Rite.</b> Wake the Iron (Minor): for a night, a band&#x27;s guns misfire only on a 20, and one falconet deals +1 step.</p><p><i>Led on Intelligence or Wisdom. The iron book of the old rite, hidden for centuries.</i></p><p><b>Price:</b> +1 Suspicion at each step, because the Iron Rite is heresy. Lantern priests know its words when they hear them.</p>"
  },
  "effects": [],
  "flags": {},
