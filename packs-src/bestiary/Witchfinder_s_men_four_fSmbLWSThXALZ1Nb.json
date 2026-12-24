@@ -31,7 +31,9 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Damage:</b> Crossbows, maces W3K</p><p>Blessed weapons. Carry chains and kindling.</p>"
+  "notes": "<p><b>Damage:</b> Crossbows, maces W3K</p><p>Blessed weapons. Carry chains and kindling.</p>",
+  "blessed": true,
+  "cursed": false
  },
  "items": [],
  "effects": [],

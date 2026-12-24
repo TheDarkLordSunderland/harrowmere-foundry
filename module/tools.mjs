@@ -1,4 +1,5 @@
 import { HM, damageStep } from "./config.mjs";
+import { HIT_KINDS, asKind } from "./tags.mjs";
 import { applyHit, rollWeapon, rollSpecialty, rollGift } from "./rolls.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -161,20 +162,21 @@ export async function areaHit() {
         <p class="hint">A clay grenado is W2K, a firebomb W3M, burning pitch W3K. Leave empty to pick a step below.</p></div>
       <div class="form-group"><label>Margin of the throw</label><div class="form-fields"><input type="number" name="margin" value="0"></div></div>
       <div class="form-group"><label>Or a fixed step</label><div class="form-fields"><select name="step"><option value="">Use the code</option>${stepOpts}</select></div></div>
+      <div class="form-group"><label>What it is</label><div class="form-fields"><select name="kind">${Object.entries(HIT_KINDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div></div>
       <div class="form-group"><label>Armour-piercing</label><div class="form-fields"><input type="checkbox" name="ap"></div></div>
       <div class="form-group"><label>Ignore armour</label><div class="form-fields"><input type="checkbox" name="noarmour"></div>
         <p class="hint">Burning pitch from above, gas without a wet cloth.</p></div></div>`,
     rejectClose: false,
     buttons: [{ action: "go", label: "Apply to all", default: true, callback: (e, b) => {
       const f = b.form.elements;
-      return { code: f.namedItem("code").value.trim(), margin: Number(f.namedItem("margin").value) || 0, step: f.namedItem("step").value,
+      return { code: f.namedItem("code").value.trim(), margin: Number(f.namedItem("margin").value) || 0, step: f.namedItem("step").value, kind: f.namedItem("kind").value,
         ap: f.namedItem("ap").checked, noarmour: f.namedItem("noarmour").checked };
     } }, { action: "cancel", label: "Cancel" }]
   });
   if (!res) return;
   const step = res.step ? Number(res.step) : damageStep(res.code, res.margin);
   if (!step) return ui.notifications.warn("That damage code didn't read. Try something like W2K.");
-  const hit = { step, ap: res.ap, label: `Area hit${res.code && !res.step ? ` (${res.code.toUpperCase()})` : ""}` };
+  const hit = { ...asKind({}, res.kind), step, code: res.step ? "" : res.code, margin: res.margin, ap: res.ap, label: `Area hit${res.code && !res.step ? ` (${res.code.toUpperCase()})` : ""}` };
   const opts = res.noarmour ? { ignoreArmour: true } : {};
   const mine = actors.filter(a => a.isOwner), others = actors.filter(a => !a.isOwner);
   if (mine.length) await applyHit(hit, mine, opts);

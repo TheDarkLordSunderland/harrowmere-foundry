@@ -1,3 +1,4 @@
+import { pickWeaponToBless, blessItem } from "./tags.mjs";
 import { HM } from "./config.mjs";
 import { rollCheck } from "./rolls.mjs";
 import { SITES } from "./expeditions.mjs";
@@ -156,7 +157,8 @@ async function market() {
   if (!pack) return [];
   const docs = await pack.getDocuments();
   const folderName = d => d.folder?.name ?? (d.folder ? pack.folders?.get?.(d.folder)?.name : "") ?? "";
-  marketCache = docs.map(d => {
+  // Scavenged weapons are found, not sold, and shouldn't be spoiled in the shop.
+  marketCache = docs.filter(d => d.system.price !== "loot").map(d => {
     const price = parsePrice(d.system.price);
     const group = SERVICES.has(d.name) ? "Services" : folderName(d) || ({ weapon: "Weapons", armour: "Armour" }[d.type] ?? "Items");
     return { id: d.id, uuid: d.uuid, name: d.name, type: d.type, img: d.img, priceText: d.system.price, price, group,
@@ -194,7 +196,11 @@ async function buy(actor, entry, { haggle = false } = {}) {
     else lines.push("The haggling got nowhere.");
   }
   if (cost > purse) return ui.notifications.warn(`${entry.name} costs ${short(cost)}. ${actor.name} has ${formatMoney(purse)}.`);
+  // The priest blesses one weapon, so ask which before any money changes hands.
+  const blessed = entry.name === "Lantern blessing" ? await pickWeaponToBless(actor) : null;
+  if (entry.name === "Lantern blessing" && !blessed) return;
   await actor.update({ "system.silver": formatMoney(purse - cost) });
+  if (blessed) { await blessItem(blessed); lines.push(`<b>${esc(blessed.name)}</b> counts as blessed until dawn.`); }
   if (entry.group !== "Services") {
     const owned = entry.type === "gear" && actor.items.find(i => i.type === "gear" && i.name === entry.name);
     if (owned) await owned.update({ "system.quantity": (owned.system.quantity ?? 0) + 1 });
@@ -209,7 +215,7 @@ async function buy(actor, entry, { haggle = false } = {}) {
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `<div class="hm-roll hm-card"><header><h3>${esc(actor.name)} buys ${esc(entry.name)}</h3><span class="hm-target">${short(cost)}${esc(base.per)}</span></header>
-      ${lines.map(l => `<p>${l}</p>`).join("")}<p class="hm-parts">${formatMoney(purse - cost)} left.${entry.group === "Services" ? " A service: nothing goes on the sheet." : ""}</p></div>`
+      ${lines.map(l => `<p>${l}</p>`).join("")}<p class="hm-parts">${formatMoney(purse - cost)} left.${entry.group === "Services" && !blessed ? " A service: nothing goes on the sheet." : ""}</p></div>`
   });
 }
 

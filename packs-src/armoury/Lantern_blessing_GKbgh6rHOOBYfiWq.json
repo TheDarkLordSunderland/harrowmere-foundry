@@ -6,7 +6,7 @@
  "system": {
   "quantity": 1,
   "price": "4p",
-  "description": "<p>One weapon counts as blessed for a day</p>"
+  "description": "<p>One weapon counts as Blessed until the next dawn. It won't take on a cursed weapon</p>"
  },
  "effects": [],
  "flags": {},

@@ -31,7 +31,9 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Damage:</b> Blessed greatswords M2K</p><p>Hesper Vane's escort. Immune to fear. Their swords count as holy fire against the dead and darkened</p><p><b>Secret:</b> Vane has read the Liber Ferrum. She doesn't want the relic destroyed. She wants the sleepers under the church awake, and on her side.</p>"
+  "notes": "<p><b>Damage:</b> Blessed greatswords M2K</p><p>Hesper Vane's escort. Immune to fear. Their swords count as holy fire against the dead and darkened</p><p><b>Secret:</b> Vane has read the Liber Ferrum. She doesn't want the relic destroyed. She wants the sleepers under the church awake, and on her side.</p>",
+  "blessed": true,
+  "cursed": false
  },
  "items": [],
  "effects": [],

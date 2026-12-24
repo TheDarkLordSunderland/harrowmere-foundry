@@ -291,3 +291,7 @@
 .hm-acts { border-top: 1px solid var(--hm-line); padding: 4px 0; }
 .hm-acts button { width: auto; display: inline-block; line-height: 1.4; min-height: 0; height: auto; padding: 1px 6px; margin: 2px 2px 0 0; font-size: 12px; white-space: normal; text-align: left; }
 .hm-turn-back { margin: 6px 0 0; text-align: right; font-size: 12px; }
+
+/* Weapon tags */
+.harrowmere .hm-blessed { color: #8a6100; }
+.harrowmere .hm-cursed { color: #a3151b; }

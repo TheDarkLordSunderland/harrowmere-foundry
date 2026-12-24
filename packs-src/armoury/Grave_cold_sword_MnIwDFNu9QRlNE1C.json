@@ -1,0 +1,33 @@
+{
+ "_id": "MnIwDFNu9QRlNE1C",
+ "name": "Grave-cold sword",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3K",
+  "skill": "Blades",
+  "ability": "str",
+  "ap": false,
+  "blessed": false,
+  "blessedDawns": 0,
+  "cursed": true,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "loot",
+  "description": "<p>Cursed. Found on: The Countess's dead. Specialty: Blades.</p><p>Frost on the blade, even by the fire.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 30,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.19.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!MnIwDFNu9QRlNE1C",
+ "folder": "NKL0ZfxgRONzwuJr"
+}

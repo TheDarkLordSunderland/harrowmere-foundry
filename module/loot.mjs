@@ -31,12 +31,13 @@ export const LOOT = {
   cult: { name: "Ninefold cultists", catch: "Spending their silver or wearing the cord is +1 Suspicion. The cord marks you as one of them to other cultists.", finds: [
     f("Good boots"), f("Wheellock pistol", { pack: true }), f("Ordinary clothes that fit you"), f("Cultist silver", { coin: "1d6" }),
     f("A nine-knotted cord"), f("Silver coins with nine notches", { coin: "1d6" })] },
-  gnawkin: { name: "Gnawkin", catch: "A tunnel map takes 1 off the Gnawkin clock. Carrying witchglass makes the Gnawkin hunt you.", finds: [
+  gnawkin: { name: "Gnawkin", catch: "A tunnel map takes 1 off the Gnawkin clock. Carrying witchglass, or a weapon made with it, makes the Gnawkin hunt you.", finds: [
     f("Strange Gnawkin tools"), f("Poison-blade (W4M, poison)", { weapon: { damage: "W4M", skill: "Blades", ability: "str" } }), f("A grubby map of the tunnels"),
-    f("Strange Gnawkin tools"), f("A grubby map of the tunnels"), f("Witchglass shard", { pack: true })] },
-  dead: { name: "The Countess's dead", catch: "The coins are cursed: whoever spends them gains a Mark at the next new moon, unless a Lantern priest blesses them first.", finds: [
+    f("Witchglass dagger", { pack: true }), f("Overseer's hook-whip", { pack: true }), f("Witchglass pistol", { pack: true }), f("Witchglass shard", { pack: true })] },
+  dead: { name: "The Countess's dead", catch: "The coins are cursed: whoever spends them gains a Mark at the next new moon, unless a Lantern priest blesses them first. Most of their blades are cursed too.", finds: [
     f("An old ring"), f("A rotted sword (W4M, breaks on a 20)", { weapon: { damage: "W4M", skill: "Blades", ability: "str" } }), f("Coins from a reign no one remembers", { coin: "1d6" }),
-    f("Coins from a reign no one remembers", { coin: "1d6" }), f("A burial locket with someone's hair"), f("An old ring")] },
+    f("Coins from a reign no one remembers", { coin: "1d6" }), f("A burial locket with someone's hair"), f("An old ring"),
+    f("Grave-cold sword", { pack: true }), f("Fang-knife", { pack: true }), f("Court rapier", { pack: true }), f("Barrow warden's sword", { pack: true })] },
   ostrel: { name: "Ostrel soldiers", catch: "Wearing Ostrel colours on the barricade is asking to get shot by your own side. Ostrel coin makes a priest notice: +1 Suspicion if spent openly.", finds: [
     f("Matchlock musket", { pack: true }), f("Breastplate and helmet", { pack: true }), f("Ostrel coin", { coin: "2d6" }),
     f("Orders in a sealed letter"), f("Ostrel cartridges", { pack: true }), f("Ostrel coin", { coin: "2d6" })] },

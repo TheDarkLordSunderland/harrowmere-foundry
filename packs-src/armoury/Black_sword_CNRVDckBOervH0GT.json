@@ -1,0 +1,33 @@
+{
+ "_id": "CNRVDckBOervH0GT",
+ "name": "Black sword",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "M2K",
+  "skill": "Blades",
+  "ability": "str",
+  "ap": false,
+  "blessed": false,
+  "blessedDawns": 0,
+  "cursed": true,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "loot",
+  "description": "<p>Cursed. Found on: The Pale Cavalier. Specialty: Blades.</p><p>-2 unless Strength 9+. There is only one: take it from the Pale Cavalier.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 70,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.19.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!CNRVDckBOervH0GT",
+ "folder": "NKL0ZfxgRONzwuJr"
+}

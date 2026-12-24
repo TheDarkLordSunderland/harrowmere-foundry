@@ -1,5 +1,6 @@
 import { HM, damageStep, parseDamage, resolveHit } from "./config.mjs";
 import { reloadRounds } from "./reload.mjs";
+import { hitAgainst, canHurt, hurtOnlyBy, asKind, isFire, HIT_KINDS, blessSelected } from "./tags.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const DialogV2 = () => foundry.applications.api.DialogV2;
@@ -13,6 +14,9 @@ const DialogV2 = () => foundry.applications.api.DialogV2;
  * @param {boolean} [o.physical]     Apply the wound penalty
  * @param {string} [o.damage]        Damage code for attacks
  * @param {boolean} [o.ap]           Armour-piercing
+ * @param {boolean} [o.blessed]     Blessed: a step harder against the dead, Hornkin and the Other Side
+ * @param {boolean} [o.cursed]      Cursed: a step harder against everyone; a natural 20 gives the wielder a Mark
+ * @param {boolean} [o.fire]        The attack is fire
  * @param {number} [o.misfireOn]     Natural roll at or above which a gun misfires
  * @param {object} [o.gift]          {drainOptions:number[], drain:number, backlashOn:number, item}
  * @param {number} [o.reload]        Rounds the gun takes to reload, shown on the card
@@ -84,20 +88,28 @@ export async function rollCheck(o) {
     if (complication && isVillager) lines.push(`<p class="hm-warn"><b>Backfire!</b> The gift goes wrong, and ${foundry.utils.escapeHTML(actor.name)} gains a Mark.</p>`);
   }
 
+  if (o.cursed && n === 20 && isVillager) lines.push(`<p class="hm-warn"><b>The curse bites.</b> ${esc(actor.name)} gains a Mark.</p>`);
+
   // Damage (a gift's damage can depend on how hard it was pushed)
   if (!o.damage && o.gift?.damageBy) o = { ...o, damage: o.gift.damageBy[mods.drain] ?? o.gift.damageBy.any ?? null };
   let hit = null;
   if (o.damage && success && !misfire) {
-    const s = damageStep(o.damage, margin, mods.extra);
+    const extra = mods.extra + (o.cursed ? 1 : 0);
+    const s = damageStep(o.damage, margin, extra);
     if (s) {
-      hit = { step: s, ap: !!o.ap, label: o.label };
+      hit = { step: s, ap: !!o.ap, label: o.label, code: o.damage, margin, extra, blessed: !!o.blessed, cursed: !!o.cursed, fire: !!o.fire, holy: !!o.gift?.holy, kind: o.gift ? "witchery" : "weapon" };
       const d = parseDamage(o.damage);
       lines.push(`<div class="hm-damage"><span class="hm-dmg-step s${s}">${HM.steps[s]}</span>
-        <span class="hm-dmg-math">${esc(o.damage.toUpperCase())}: ${HM.steps[d.min]} +${Math.floor(Math.max(0, margin) / d.boost)} for margin${mods.extra ? ` +${mods.extra} extra` : ""}${o.ap ? " · armour-piercing" : ""}</span></div>`);
+        <span class="hm-dmg-math">${esc(o.damage.toUpperCase())}: ${HM.steps[d.min]} +${Math.floor(Math.max(0, margin) / d.boost)} for margin${mods.extra ? ` +${mods.extra} extra` : ""}${o.cursed ? " +1 cursed" : ""}${o.ap ? " · armour-piercing" : ""}${o.blessed ? " · blessed" : ""}</span></div>`);
+      if (o.blessed) lines.push(`<p class="hm-hint">Blessed: one step harder against the dead, Hornkin and things from the Other Side. Apply adds it for you.</p>`);
     }
   }
 
   const targets = Array.from(game.user.targets ?? []).map(t => ({ uuid: t.document.uuid, name: t.name }));
+  if (hit) {
+    const safe = Array.from(game.user.targets ?? []).filter(t => t.actor && !canHurt(hit, t.actor));
+    if (safe.length) lines.push(`<p class="hm-warn"><b>It does ${safe.map(t => esc(t.name)).join(", ")} no harm.</b> ${safe.some(t => hurtOnlyBy(t.actor) === "holy") ? "Only fire and blessed weapons will." : "Only fire, blessed weapons and witchery will."}</p>`);
+  }
   let buttons = "";
   if (hit) {
     const tnames = targets.length ? ` to ${targets.map(t => esc(t.name)).join(", ")}` : " to your target";
@@ -135,6 +147,7 @@ export async function rollCheck(o) {
     if (o.gift && mods.drain && o.gift.free) upd["flags.harrowmere.freeGift"] = false;
     else if (o.gift && mods.drain) upd["system.power.value"] = Math.max(0, (actor.system.power?.value ?? 0) - mods.drain);
     if (o.gift && complication && isVillager) upd["system.marks"] = Math.min(10, actor.system.marks + 1);
+    if (o.cursed && n === 20 && isVillager) upd["system.marks"] = Math.min(10, (upd["system.marks"] ?? actor.system.marks) + 1);
     if (!foundry.utils.isEmpty(upd)) await actor.update(upd);
   }
   return { roll, total, margin, success, stylish, complication, hit };
@@ -253,13 +266,13 @@ export function rollWeapon(actor, item) {
   const { target, via } = weaponTarget(actor, item);
   return rollCheck({
     actor, label: `${item.name} (${via})`, target, physical: true,
-    damage: s.damage, ap: s.ap, misfireOn: HM.misfireOn[s.powder] ?? null, reload: reloadRounds(actor, item)
+    damage: s.damage, ap: s.ap, blessed: s.blessed, cursed: s.cursed, fire: isFire(item.name), misfireOn: HM.misfireOn[s.powder] ?? null, reload: reloadRounds(actor, item)
   });
 }
 
 export function rollNpcAttack(actor) {
   const s = actor.system;
-  return rollCheck({ actor, label: `${actor.name}: Attack`, target: s.attack, physical: true, damage: s.damage, ap: s.ap });
+  return rollCheck({ actor, label: `${actor.name}: Attack`, target: s.attack, physical: true, damage: s.damage, ap: s.ap, blessed: s.blessed, cursed: s.cursed });
 }
 
 export function rollGift(actor, item) {
@@ -289,6 +302,7 @@ export function rollGift(actor, item) {
     actor, label, target, resist: dmg.resist,
     gift: {
       damageBy: dmg.by,
+      holy: s.kind === "path" && /lantern/i.test(item.name),
       name: item.name,
       free,
       drain: drainOptions.includes(drain) ? drain : (drainOptions[0] ?? 0),
@@ -341,8 +355,10 @@ export async function applyHit(hit, actors, opts = {}) {
   const rows = [];
   for (const actor of actors) {
     const s = actor.system;
+    const felt = hitAgainst(hit, actor);
+    if (felt.immune) { rows.push(`<li><b>${esc(actor.name)}</b>: ${esc(felt.note)}</li>`); continue; }
     const r = resolveHit({
-      step: hit.step, ap: hit.ap, armour: opts.ignoreArmour ? 0 : (s.armour ?? 0), protection: opts.ignoreArmour ? 0 : (s.protection ?? 0),
+      step: felt.step, ap: hit.ap, armour: opts.ignoreArmour ? 0 : (s.armour ?? 0), protection: opts.ignoreArmour ? 0 : (s.protection ?? 0),
       current: s.wounds.value, ignore: s.ignore ?? 0, lives: s.lives ?? 1, killsTaken: s.killsTaken ?? 0,
       extraArmour: opts.extraArmour ?? 0, flesh: opts.flesh ?? 0
     });
@@ -352,8 +368,8 @@ export async function applyHit(hit, actors, opts = {}) {
     let tail = "";
     if (actor.type === "npc" && s.breaksAt < 6 && r.after >= s.breaksAt && r.after < 5 && r.before < s.breaksAt) tail = " <b>It breaks and runs!</b>";
     if (r.after === 5) tail = actor.type === "villager" ? " <b>Killed.</b> Their kin take over." : " <b>Killed.</b>";
-    rows.push(`<li><b>${esc(actor.name)}</b>: ${HM.steps[hit.step]} − ${r.reduced} armour → ${r.landed >= 1 ? HM.steps[r.landed] : "nothing"}.
-      ${HM.steps[r.before]} → <b>${HM.steps[r.after]}</b>. ${esc(r.note)}${tail}</li>`);
+    rows.push(`<li><b>${esc(actor.name)}</b>: ${HM.steps[felt.step]} − ${r.reduced} armour → ${r.landed >= 1 ? HM.steps[r.landed] : "nothing"}.
+      ${HM.steps[r.before]} → <b>${HM.steps[r.after]}</b>. ${esc(felt.note)} ${esc(r.note)}${r.landed >= 1 ? esc(felt.lasting) : ""}${tail}</li>`);
   }
   if (opts.flesh && opts.payer) {
     const payer = game.actors.get(opts.payer);
@@ -427,16 +443,17 @@ async function onApplyClick(message, withOptions, choose = false) {
         <div class="form-group"><label>Flesh wound (steps)</label><div class="form-fields"><input type="number" name="flesh" value="0" min="0" max="5"></div><p class="hint">5 Grit each: one less step.</p></div>
         <div class="form-group"><label>Who pays the Grit</label><div class="form-fields"><select name="payer">${payerOpts}</select></div></div>
         <div class="form-group"><label>Extra armour or cover</label><div class="form-fields"><input type="number" name="extraArmour" value="0"></div><p class="hint">Shield wall +1, a wet cloth against gas +2.</p></div>
+        <div class="form-group"><label>What hit them</label><div class="form-fields"><select name="kind"><option value="">As rolled</option>${Object.entries(HIT_KINDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div><p class="hint">Some things are hurt only by fire, blessed weapons or witchery. On fouled ground a blessed weapon is ordinary steel.</p></div>
         <div class="form-group"><label>Armour-piercing</label><div class="form-fields"><input type="checkbox" name="ap" ${hit.ap ? "checked" : ""}></div></div></div>`,
       rejectClose: false,
       buttons: [{ action: "ok", label: "Apply", default: true, callback: (e, b) => {
         const f = b.form.elements;
-        return { flesh: Number(f.flesh.value) || 0, payer: f.payer.value, extraArmour: Number(f.extraArmour.value) || 0, ap: f.ap.checked };
+        return { flesh: Number(f.flesh.value) || 0, payer: f.payer.value, extraArmour: Number(f.extraArmour.value) || 0, ap: f.ap.checked, kind: f.kind.value };
       } }, { action: "cancel", label: "Cancel" }]
     });
     if (!opts) return;
   }
-  const h = { ...hit, ap: opts.ap ?? hit.ap };
+  const h = { ...asKind(hit, opts.kind), ap: opts.ap ?? hit.ap };
   const mine = actors.filter(a => a.isOwner);
   const others = actors.filter(a => !a.isOwner);
   if (mine.length) await applyHit(h, mine, opts);
@@ -453,6 +470,7 @@ export function registerChatListeners() {
       btn.addEventListener("click", ev => {
         ev.preventDefault();
         const a = btn.dataset.hmAction;
+        if (a === "bless") return blessSelected(Number(btn.dataset.dawns) || 1);
         if (a === "apply" || a === "apply-options" || a === "apply-choose") onApplyClick(message, a === "apply-options", a === "apply-choose");
       });
     });

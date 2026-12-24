@@ -11,6 +11,7 @@ import { Siege, SiegeBoard, registerSiegeSettings } from "./module/siege.mjs";
 import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss } from "./module/tools.mjs";
 import { registerMoneyWording, updateMoneyWording } from "./module/money.mjs";
 import { registerReloadWording, updateReloadWording } from "./module/reload.mjs";
+import { registerTagHooks, tagExistingWorld, blessSelected } from "./module/tags.mjs";
 import { registerExpeditionSettings, importExpeditionJournals, updateExpeditionPages, startExpedition, openMineMap } from "./module/expeditions.mjs";
 import { registerArtSettings, migrateArtIfNeeded, applyTokenArt } from "./module/art.mjs";
 import { Muster, Warband, registerWarbandSettings } from "./module/warband.mjs";
@@ -55,6 +56,7 @@ Hooks.once("init", () => {
   registerMoneyWording();
   registerReloadWording();
   registerPathWording();
+  registerTagHooks();
   registerExpeditionSettings();
   registerArtSettings();
   registerDefenceHooks();
@@ -79,7 +81,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -114,6 +116,7 @@ Hooks.once("ready", async () => {
   await updateMoneyWording();
   await updateReloadWording();
   await updatePathWording();
+  await tagExistingWorld();
   await importExpeditionJournals();
   await updateExpeditionPages();
 });

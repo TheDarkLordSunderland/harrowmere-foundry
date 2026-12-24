@@ -1,0 +1,33 @@
+{
+ "_id": "iDX6vy3GVF876Bqm",
+ "name": "Witchglass dagger",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W4K",
+  "skill": "Blades",
+  "ability": "str",
+  "ap": false,
+  "blessed": false,
+  "blessedDawns": 0,
+  "cursed": true,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "loot",
+  "description": "<p>Cursed. Found on: Gnawkin. Specialty: Blades.</p><p>Easy to hide. It hums when Gnawkin are near, and they can hear it too.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.19.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!iDX6vy3GVF876Bqm",
+ "folder": "NKL0ZfxgRONzwuJr"
+}

@@ -1,0 +1,33 @@
+{
+ "_id": "qByzImr9aPCe38mm",
+ "name": "Court rapier",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3K",
+  "skill": "Fencing",
+  "ability": "dex",
+  "ap": false,
+  "blessed": false,
+  "blessedDawns": 0,
+  "cursed": true,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "loot",
+  "description": "<p>Cursed. Found on: The Countess's dead. Specialty: Fencing.</p><p>+2 against a single opponent in a duel. Worn by her get, and older than the kingdom.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 50,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.19.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!qByzImr9aPCe38mm",
+ "folder": "NKL0ZfxgRONzwuJr"
+}

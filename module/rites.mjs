@@ -26,7 +26,7 @@ const NIGHT = { lead: ["power"], who: "Led on Power by cunning-folk.", cost: "Dr
 
 /** The rites on the players' rules card. Anyone can try them, if they have what it needs. */
 export const RITES = [
-  { key: "blessing", name: "Blessing of Arms", trad: "Lantern rite", size: "Minor", needs: "Lamp oil from the undying flame", effect: "One band's weapons count as blessed for a night: +1 damage step against things from the Other Side, Hornkin and the dead.", ...LANTERN },
+  { key: "blessing", name: "Blessing of Arms", trad: "Lantern rite", size: "Minor", needs: "Lamp oil from the undying flame", effect: "One band's weapons count as Blessed for a night: +1 damage step against things from the Other Side, Hornkin and the dead. Cursed weapons they carry are cleaned instead, and become ordinary.", ...LANTERN },
   { key: "vigil", name: "The Vigil", trad: "Lantern rite", size: "Major", needs: "A candle in each gatehouse, and tallow from the Stores", effect: "Things from the Other Side and the risen dead can't cross the barricade while the candles burn. A candle that goes out opens that gate to them.", ...LANTERN },
   { key: "yard", name: "Hallowing the Yard", trad: "Lantern rite", size: "Major", needs: "Grave-salt and a full mass", effect: "The churchyard can't be raised by the dead for the rest of the siege.", ...LANTERN },
   { key: "confession", name: "Confession", trad: "Lantern rite", size: "Minor", needs: "A private hour with a priest", effect: "Lose 2 Suspicion and 1 Mark. Once a day for each villager. The priest writes it down, and priests' books are where the witchfinder looks first.", ...LANTERN, suspicion: -2, marks: -1, daily: "confessed" },
@@ -131,6 +131,7 @@ export async function performRite(actor, rite) {
     else if (had) lines.push(`<p>The Marks that are left are the price of the book, and stay.</p>`);
   }
   if (rite.daily && r.success && actor.isOwner) await doneToday(actor, rite.daily);
+  if (rite.key === "blessing" && r.success) lines.push(`<div class="hm-buttons"><button type="button" data-hm-action="bless" data-dawns="${r.margin >= 5 ? 2 : 1}"><i class="fa-solid fa-sun"></i> GM: bless the selected tokens' weapons</button></div>`);
   if (!rite.lantern && !rite.path && !rite.drain) lines.push(`<p class="hm-hint">Hedge-craft: +1 Suspicion if the witchfinder sees.</p>`);
   if (!foundry.utils.isEmpty(upd) && actor.isOwner) await actor.update(upd);
   const msg = {

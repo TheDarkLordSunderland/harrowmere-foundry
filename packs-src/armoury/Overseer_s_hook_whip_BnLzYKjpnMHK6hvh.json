@@ -1,0 +1,33 @@
+{
+ "_id": "BnLzYKjpnMHK6hvh",
+ "name": "Overseer's hook-whip",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W4M",
+  "skill": "Brawling",
+  "ability": "str",
+  "ap": false,
+  "blessed": false,
+  "blessedDawns": 0,
+  "cursed": true,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "loot",
+  "description": "<p>Cursed. Found on: Gnawkin. Specialty: Brawling.</p><p>Reaches over the front rank. Margin 5+: drag whoever you hit to your feet.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 10,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.19.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!BnLzYKjpnMHK6hvh",
+ "folder": "NKL0ZfxgRONzwuJr"
+}

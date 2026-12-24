@@ -7,6 +7,7 @@ import { marksContext, wrestle, starve, passOn, doAct } from "./marks.mjs";
 import { openRites, performRite, pathRite, usePathPower } from "./rites.mjs";
 import { TownDay } from "./town.mjs";
 import { CHOICES, choiceOptions, applyChoice, scarContext, addScar, removeScar, rankFor } from "./choices.mjs";
+import { NATURES, HURT_BY, LASTS, natureOf, hurtOnlyBy } from "./tags.mjs";
 import { rollDying, rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -271,6 +272,11 @@ export class VillagerSheet extends HarrowmereActorSheet {
 /*  NPC                                         */
 /* -------------------------------------------- */
 
+function tagNote(actor) {
+  const n = natureOf(actor), h = hurtOnlyBy(actor);
+  return [n !== "none" ? `${NATURES[n]}: blessed weapons hit it one step harder.` : "", h !== "none" ? `${HURT_BY[h]} can hurt it.` : ""].filter(Boolean).join(" ");
+}
+
 export class NpcSheet extends HarrowmereActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["npc"],
@@ -293,7 +299,7 @@ export class NpcSheet extends HarrowmereActorSheet {
     const pen = HM.stepPenalty[s.wounds.value] ?? 0;
     Object.assign(ctx, {
       actor, system: s, editable: this.isEditable, editNotes: this._editNotes && this.isEditable,
-      breaks: HM.breaksAt, ignores: HM.ignoreOptions, livesOpts: { 1: "Once", 2: "Twice", 3: "Three times" },
+      breaks: HM.breaksAt, ignores: HM.ignoreOptions, natures: NATURES, hurtBy: HURT_BY, tagNote: tagNote(actor), livesOpts: { 1: "Once", 2: "Twice", 3: "Three times" },
       others: Object.entries(labels).map(([key, label]) => ({ key, label, value: s.stats[key] })),
       attacks: actor.items.filter(i => i.type === "weapon").sort(sortByName).map(i => ({
         id: i.id, name: i.name, system: i.system, target: i.system.attack || s.attack,
@@ -336,7 +342,7 @@ export class HarrowmereItemSheet extends HandlebarsApplicationMixin(ItemSheetV2)
     const item = this.document;
     const types = { weapon: "Weapon", armour: "Armour", specialty: "Specialty", gift: "Gift", gear: "Gear", trait: "Trait or card" };
     Object.assign(ctx, {
-      item, system: item.system, editable: this.isEditable,
+      item, system: item.system, editable: this.isEditable, lasts: LASTS,
       editNotes: this._editNotes && this.isEditable,
       typeLabel: types[item.type] ?? item.type,
       abilityOpts: Object.fromEntries(Object.entries(HM.abilities).map(([k, a]) => [k, a.label])),

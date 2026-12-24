@@ -42,7 +42,7 @@ export const FATES = {
   2: { name: "Turned", sign: "Nine hats on nine sticks, all facing you.",
     trouble: ["The Marked", "The Marked", "The Marked"],
     noise: ["Lesser thing"], noiseText: "A lesser thing climbs out of the campfire.", cartridges: 24, hexed: true,
-    note: "The cartridges are hexed: one damage step harder, and on a natural 20 the shooter gains a Mark. One Lantern rite cleans the lot." },
+    note: "The cartridges are hexed: a gun loaded with them counts as a Cursed weapon (tick Cursed on it). One damage step harder, and on a natural 20 the shooter gains a Mark. One Lantern rite cleans the lot." },
   3: { name: "Robbed from below", sign: "The wagon has sunk to its axles.",
     trouble: ["Gnawkin swarm", "Gnawkin swarm", "Gnawkin swarm"], leader: ["Glass-gunners, pair"],
     noise: ["Gnawkin overseer", "Gnawkin swarm"], noiseText: "An overseer and another swarm come up under the wheels.", cartridges: 36,

@@ -1,3 +1,4 @@
+import { fadeBlessings } from "./tags.mjs";
 import { HM } from "./config.mjs";
 import { Warband, Muster } from "./warband.mjs";
 import { rankFor } from "./choices.mjs";
@@ -404,6 +405,8 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       if (!foundry.utils.isEmpty(upd)) await a.update(upd);
     }
     if (dawn) {
+      const faded = await fadeBlessings();
+      if (faded) notes.push(`${faded} borrowed blessing${faded === 1 ? " wears" : "s wear"} off with the dawn.`);
       notes.push("Dawn: every villager's Power is back. One knack each for surviving the night (or a path step).");
       if (ranked.length) notes.push(ranked.join(". ") + ".");
       if (improve.length) notes.push(`Three deeds, so an improvement now: ${improve.join(", ")}.`);

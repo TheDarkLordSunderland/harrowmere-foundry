@@ -23,10 +23,17 @@
     </div>
     <div class="hm-row hm-npc-row2">
       <label class="hm-check"><input type="checkbox" name="system.ap" {{checked system.ap}}> Armour-piercing</label>
+      <label class="hm-check" title="A step harder against the dead, Hornkin and the Other Side"><input type="checkbox" name="system.blessed" {{checked system.blessed}}> Blessed</label>
+      <label class="hm-check" title="A step harder against everyone, and counts as witchery"><input type="checkbox" name="system.cursed" {{checked system.cursed}}> Cursed</label>
       <label>Breaks at <select name="system.breaksAt" data-dtype="Number">{{selectOptions breaks selected=system.breaksAt}}</select></label>
       <label>Ignores <select name="system.ignore" data-dtype="Number">{{selectOptions ignores selected=system.ignore}}</select></label>
       <label>Must be Killed <select name="system.lives" data-dtype="Number">{{selectOptions livesOpts selected=system.lives}}</select></label>
     </div>
+    <div class="hm-row hm-npc-row2">
+      <label>It is <select name="system.nature">{{selectOptions natures selected=system.nature}}</select></label>
+      <label>Hurt by <select name="system.hurtBy">{{selectOptions hurtBy selected=system.hurtBy}}</select></label>
+    </div>
+    {{#if tagNote}}<p class="hm-hint">{{tagNote}}</p>{{/if}}
     {{#if attackNote}}<p class="hm-hint">{{attackNote}}</p>{{/if}}
 
     <h3 class="hm-h">Wounds {{#if system.broken}}<small class="hm-broken">broken and running</small>{{/if}}{{#if system.killsTaken}}<small class="hm-broken">Killed {{system.killsTaken}}×</small>{{/if}}</h3>
@@ -48,7 +55,7 @@
       {{#each attacks}}
       <li class="hm-item" data-item-id="{{id}}">
         <a class="hm-item-name" data-action="rollItem">{{name}}</a>
-        <span class="hm-item-sub">{{system.damage}}{{#if system.ap}} · armour-piercing{{/if}}{{#if system.description}} · {{{plain}}}{{/if}}</span>
+        <span class="hm-item-sub">{{system.damage}}{{#if system.ap}} · armour-piercing{{/if}}{{#if system.blessed}} · <b class="hm-blessed">blessed</b>{{/if}}{{#if system.cursed}} · <b class="hm-cursed">cursed</b>{{/if}}{{#if system.description}} · {{{plain}}}{{/if}}</span>
         <span class="hm-item-num">{{target}}</span>
         <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
       </li>

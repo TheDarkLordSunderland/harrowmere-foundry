@@ -1,0 +1,33 @@
+{
+ "_id": "7x7xL6foPBrWYinu",
+ "name": "Barrow warden's sword",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W3K",
+  "skill": "Blades",
+  "ability": "str",
+  "ap": false,
+  "blessed": true,
+  "blessedDawns": 0,
+  "cursed": false,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "loot",
+  "description": "<p>Blessed. Found on: The Countess's dead. Specialty: Blades.</p><p>Buried with a Lantern knight who never rose. It has never rusted, and its blessing never fades.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 60,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.19.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!7x7xL6foPBrWYinu",
+ "folder": "NKL0ZfxgRONzwuJr"
+}

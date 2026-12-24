@@ -33,7 +33,40 @@
   },
   "notes": "<p>Attack 13, Charisma 15, Intelligence 14, Wisdom 10. Wheellock pistols W3K, blessed sword W3K. Armour 2, protection 2.</p><p>Shuttered Mind: resists the mind at +4. Fights the darkness alongside the villagers, then questions them. Can be reasoned with by someone who saved his life.</p><p><i>The Church&#x27;s inquisition.</i> <b>Wants:</b> Every witch in Harrowmere found, and the relic secured.</p><p><b>Clock: The Pyre</b> (6). Fills: Rook arrives early, names one accused and puts them under guard. The stake waits for the siege to end. Hinder: Hide gifts, keep Sister Agathe on side, destroy evidence.</p><p><b>Tricks</b></p><ul><li>The ledger: Rook writes down every gift seen. Players should see him writing.</li><li>Witch-Sense: his leashed witch smells any gift used in the last day within a street.</li><li>Confession works: -2 Suspicion, but the priest&#x27;s book is where Rook looks first.</li></ul><p><b>Running them:</b> Never cartoon villains. Rook is brave and right more often than not. The horror is that he's useful.</p>"
  },
- "items": [],
+ "items": [
+  {
+   "_id": "DByNwomQdwpPqfG6",
+   "name": "Blessed sword W3K",
+   "type": "weapon",
+   "img": "icons/svg/sword.svg",
+   "system": {
+    "damage": "W3K",
+    "skill": "",
+    "ability": "str",
+    "ap": false,
+    "blessed": true,
+    "blessedDawns": 0,
+    "cursed": false,
+    "powder": "none",
+    "attack": 0,
+    "reload": "",
+    "price": "",
+    "description": ""
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_stats": {
+    "systemId": "harrowmere",
+    "systemVersion": "1.19.0",
+    "coreVersion": "14.371"
+   },
+   "_key": "!actors.items!Zdp3dDNsbSlUtyCv.DByNwomQdwpPqfG6"
+  }
+ ],
  "effects": [],
  "folder": "DiHxUorkX0437ilC",
  "sort": 0,

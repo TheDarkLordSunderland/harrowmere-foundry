@@ -1,0 +1,33 @@
+{
+ "_id": "59tFgDBsHSDWWeJp",
+ "name": "Fang-knife",
+ "type": "weapon",
+ "img": "icons/svg/sword.svg",
+ "system": {
+  "damage": "W4M",
+  "skill": "Blades",
+  "ability": "str",
+  "ap": false,
+  "blessed": false,
+  "blessedDawns": 0,
+  "cursed": true,
+  "powder": "none",
+  "attack": 0,
+  "reload": "",
+  "price": "loot",
+  "description": "<p>Cursed. Found on: The Countess's dead. Specialty: Blades.</p><p>Easy to hide. Can be thrown.</p>"
+ },
+ "effects": [],
+ "flags": {},
+ "sort": 40,
+ "ownership": {
+  "default": 0
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.19.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!items!59tFgDBsHSDWWeJp",
+ "folder": "NKL0ZfxgRONzwuJr"
+}
