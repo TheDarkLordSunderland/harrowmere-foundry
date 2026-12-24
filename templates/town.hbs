@@ -2,6 +2,7 @@
   <nav class="hm-town-tabs">
     <a class="{{#if (hmEq tab "plans")}}active{{/if}}" data-action="tab" data-tab="plans"><i class="fa-solid fa-sun"></i> The day's plans</a>
     <a class="{{#if (hmEq tab "market")}}active{{/if}}" data-action="tab" data-tab="market"><i class="fa-solid fa-scale-balanced"></i> The market</a>
+    <a class="{{#if (hmEq tab "sell")}}active{{/if}}" data-action="tab" data-tab="sell"><i class="fa-solid fa-sack-dollar"></i> Sell or hand in</a>
     <span class="hm-town-phase">{{#if night}}<i class="fa-solid fa-moon"></i> {{phase}}: planning for {{day}}{{else}}<i class="fa-solid fa-sun"></i> {{day}}{{/if}} · Stores {{stores}}</span>
   </nav>
 
@@ -39,6 +40,32 @@
       <button type="button" data-action="announceAll"><i class="fa-solid fa-bullhorn"></i> Read out everyone's plans</button>
       {{#if gm}}<button type="button" data-action="clearPlans"><i class="fa-solid fa-broom"></i> Clear the day</button>{{/if}}
     </footer>
+  </section>
+  {{else if (hmEq tab "sell")}}
+  <section class="hm-town-sell">
+    <div class="hm-market-top">
+      <label>Whose things <select data-hm-buyer>{{#each mine}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+      {{#if buyer}}<span>Purse: <b>{{buyer.purse}}</b> · Standing {{buyer.standing}}</span>{{/if}}
+    </div>
+    <p class="hm-hint">Drag something onto whoever you'll take it to, or use the buttons. One at a time from a stack.</p>
+    <div class="hm-buyers">
+      {{#each salvage.buyers}}
+      <div class="hm-buyer" data-buyer-drop="{{k}}"><i class="fa-solid {{icon}}"></i> <b>{{name}}</b><p>{{hint}}</p>
+        {{#if (hmEq k "church")}}{{#if ../salvage.handedIn}}<p class="hm-warn">Already earned Standing this phase.</p>{{/if}}{{/if}}</div>
+      {{/each}}
+    </div>
+    {{#if salvage.items.length}}
+    <div class="hm-sell-list">
+      {{#each salvage.items}}
+      <div class="hm-sell-item {{#if dirty}}dirty{{/if}}" draggable="true" data-sell-item="{{uuid}}" data-id="{{id}}">
+        <img src="{{img}}" alt=""><span class="hm-ware-name">{{name}}{{#if qty}} ×{{qty}}{{/if}}{{#if dirty}} <span class="hm-pill">forbidden or cursed</span>{{/if}}</span>
+        <button type="button" data-action="sell" data-to="honest" {{#if (hmEq honest "won't buy")}}disabled{{/if}} title="Honest buyer">{{honest}}</button>
+        <button type="button" data-action="sell" data-to="shady" title="Shady dealer: +1 Suspicion"><i class="fa-solid fa-mask"></i> {{shady}}</button>
+        <button type="button" data-action="sell" data-to="church" title="Hand it to the priest or the witchfinders"><i class="fa-solid fa-fire"></i></button>
+      </div>
+      {{/each}}
+    </div>
+    {{else}}<p class="hm-hint">Nothing to sell.</p>{{/if}}
   </section>
   {{else}}
   <section class="hm-town-market">

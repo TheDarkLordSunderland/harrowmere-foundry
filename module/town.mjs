@@ -4,6 +4,7 @@ import { rollCheck } from "./rolls.mjs";
 import { SITES } from "./expeditions.mjs";
 import { RITES, performRite, pathRite } from "./rites.mjs";
 import { PATHS } from "./paths.mjs";
+import { salvageContext, sellItem } from "./salvage.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -106,6 +107,7 @@ export function registerTownSettings() {
     scope: "world", config: false, type: Object, default: { day: 0, plans: {} },
     onChange: () => TownDay.instance?.render()
   });
+  for (const h of ["updateActor", "createItem", "updateItem", "deleteItem"]) Hooks.on(h, () => { if (TownDay.instance?.tab === "sell") TownDay.instance.render(); });
   Hooks.on("updateSetting", s => { if (s.key === `${HM.id}.siege`) TownDay.instance?.render(); });
 }
 
@@ -239,7 +241,7 @@ export class TownDay extends HandlebarsApplicationMixin(ApplicationV2) {
     position: { width: 760, height: 760 },
     actions: {
       tab: TownDay.#onTab, buy: TownDay.#onBuy, rollPlan: TownDay.#onRollPlan, announce: TownDay.#onAnnounce,
-      announceAll: TownDay.#onAnnounceAll, clearPlans: TownDay.#onClear, resolve: TownDay.#onResolve, clearPlan: TownDay.#onClearPlan
+      announceAll: TownDay.#onAnnounceAll, sell: TownDay.#onSell, clearPlans: TownDay.#onClear, resolve: TownDay.#onResolve, clearPlan: TownDay.#onClearPlan
     }
   };
   static PARTS = { body: { template: "systems/harrowmere/templates/town.hbs" } };
@@ -292,7 +294,8 @@ export class TownDay extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       gm: game.user.isGM, tab: this.tab, night, phase: HM.phases[p], day: HM.phases[dayIndex()] ?? "the day",
       inflated: inflated(), mine: mine.map(a => ({ id: a.id, name: a.name, sel: a.id === this.buyerId })), buyer: buyer ? { name: buyer.name, purse: purse === null ? `"${buyer.system.silver}" (can't read it)` : formatMoney(purse), standing: buyer.system.standing } : null,
-      market: market_, rows, filter: this.filter, stores: s.stores, marketShut: night && !game.user.isGM
+      market: market_, rows, filter: this.filter, stores: s.stores, marketShut: night && !game.user.isGM,
+      salvage: this.tab === "sell" ? salvageContext(buyer) : null
     };
   }
 
@@ -302,6 +305,22 @@ export class TownDay extends HandlebarsApplicationMixin(ApplicationV2) {
     el.querySelector("[data-hm-buyer]")?.addEventListener("change", ev => { this.buyerId = ev.target.value; this.render(); });
     const f = el.querySelector("[data-hm-filter]");
     f?.addEventListener("input", foundry.utils.debounce(ev => { this.filter = ev.target.value; this.render().then(() => { const n = this.element.querySelector("[data-hm-filter]"); n?.focus(); n?.setSelectionRange(n.value.length, n.value.length); }); }, 300));
+    // Selling: drag a thing from the list (or an item from a sheet) onto a buyer, or use the buttons.
+    el.querySelectorAll("[data-sell-item]").forEach(chip => chip.addEventListener("dragstart", ev => {
+      ev.dataTransfer.setData("text/plain", JSON.stringify({ type: "Item", uuid: chip.dataset.sellItem }));
+    }));
+    el.querySelectorAll("[data-buyer-drop]").forEach(zone => {
+      zone.addEventListener("dragover", ev => { ev.preventDefault(); zone.classList.add("over"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+      zone.addEventListener("drop", async ev => {
+        ev.preventDefault(); zone.classList.remove("over");
+        let data; try { data = JSON.parse(ev.dataTransfer.getData("text/plain")); } catch (e) { return; }
+        const item = data?.uuid ? await fromUuid(data.uuid) : null;
+        if (!item?.parent || item.parent.type !== "villager") return ui.notifications.warn("Drag something a villager is carrying.");
+        await sellItem(item.parent, item, zone.dataset.buyerDrop);
+        this.render();
+      });
+    });
     el.querySelectorAll("[data-plan-field]").forEach(input => input.addEventListener("change", ev => {
       const row = ev.target.closest("[data-actor]");
       const field = ev.target.dataset.planField;
@@ -311,6 +330,12 @@ export class TownDay extends HandlebarsApplicationMixin(ApplicationV2) {
     }));
   }
 
+  static async #onSell(event, target) {
+    const actor = game.actors.get(this.buyerId);
+    const item = actor?.items.get(target.closest("[data-sell-item]")?.dataset.id);
+    await sellItem(actor, item, target.dataset.to);
+    this.render();
+  }
   static #onTab(event, target) { this.tab = target.dataset.tab; this.render(); }
   static async #onBuy(event, target) {
     const actor = game.actors.get(this.buyerId);
