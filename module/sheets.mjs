@@ -3,6 +3,8 @@ import { reloadRounds, reloadLabel } from "./reload.mjs";
 import { quickStart } from "./quickstart.mjs";
 import { openKnacks } from "./knacks.mjs";
 import { pathContext, takeStep } from "./paths.mjs";
+import { openRites, performRite, pathRite, usePathPower } from "./rites.mjs";
+import { TownDay } from "./town.mjs";
 import { CHOICES, choiceOptions, applyChoice, scarContext, addScar, removeScar, rankFor } from "./choices.mjs";
 import { rollDying, rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
 
@@ -171,7 +173,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["villager"],
     position: { width: 720, height: 860 },
-    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep, removeScar: VillagerSheet.#onRemoveScar, nights: VillagerSheet.#onNights, dying: VillagerSheet.#onDying, stabilise: VillagerSheet.#onStabilise }
+    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep, removeScar: VillagerSheet.#onRemoveScar, nights: VillagerSheet.#onNights, dying: VillagerSheet.#onDying, stabilise: VillagerSheet.#onStabilise, rites: VillagerSheet.#onRites, pathRite: VillagerSheet.#onPathRite, pathPower: VillagerSheet.#onPathPower, town: VillagerSheet.#onTown }
   };
 
   static PARTS = { sheet: { template: "systems/harrowmere/templates/villager.hbs", scrollable: [".hm-body"] } };
@@ -198,6 +200,10 @@ export class VillagerSheet extends HarrowmereActorSheet {
     if (on) await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }),
       content: `<div class="hm-roll hm-card"><header><h3>${foundry.utils.escapeHTML(a.name)} is stabilised</h3></header><p>No longer dying. Still Down until they heal: rest through a whole phase to heal one step.</p></div>` });
   }
+  static #onRites() { return openRites(this.document); }
+  static #onPathRite(event, target) { return performRite(this.document, pathRite(this.document.system.path, Number(target.dataset.step))); }
+  static #onPathPower(event, target) { return usePathPower(this.document, this.document.system.path, Number(target.dataset.step)); }
+  static #onTown() { return TownDay.open(this.document.id); }
   static #onKnacks() { if (this.isEditable) return openKnacks(this.document); }
   static async #onTakeStep(event, target) {
     if (!this.isEditable) return;

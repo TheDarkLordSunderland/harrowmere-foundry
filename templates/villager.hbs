@@ -155,13 +155,14 @@
           <div class="hm-deeds"><a data-action="adjust" data-field="system.deeds" data-delta="-1" data-max="3" title="Take one off">−</a>
             <input type="number" name="system.deeds" value="{{system.deeds}}" min="0" max="3">
             <a data-action="adjust" data-field="system.deeds" data-delta="1" data-max="3" title="A deed done">+</a>
-            {{#if editable}}<button type="button" data-action="knacks" title="Open the knacks: buy one for 3 deeds, or take your free dawn knack"><i class="fa-solid fa-star"></i> Knacks</button>{{/if}}</div></div>
+            {{#if editable}}<button type="button" data-action="knacks" title="Open the knacks: buy one for 3 deeds, or take your free dawn knack"><i class="fa-solid fa-star"></i> Knacks</button>{{/if}}
+            <button type="button" data-action="town" title="The market, and how you spend the day"><i class="fa-solid fa-sun"></i> Town</button></div></div>
       </div>
       <div class="hm-block">Scars <small>(take one when a Maimed wound heals)</small>
         <div class="hm-scars">{{#each scars.list}}<span class="hm-chip">{{s}}{{#if ../editable}} <a data-action="removeScar" data-i="{{i}}" title="Remove"><i class="fa-solid fa-xmark"></i></a>{{/if}}</span>{{/each}}
           {{#if editable}}<select data-hm-scar>{{{scars.opts}}}</select>{{/if}}</div></div>
 
-      <h3 class="hm-h">Path and devotion</h3>
+      <h3 class="hm-h">Path and devotion <button type="button" class="hm-h-btn" data-action="rites" title="Every rite you can try, with when and how"><i class="fa-solid fa-hand-sparkles"></i> Rites</button></h3>
       <div class="hm-grid2">
         <label class="hm-block">Path <select name="system.path">{{selectOptions paths selected=system.path}}</select></label>
         <div class="hm-block">Devotion 0-10 <small>(step 2 at 3, step 3 at 6, taken at 10)</small>
@@ -179,7 +180,8 @@
           <header><b>Step {{n}}: {{title}}</b>
             {{#if owned}}<span class="hm-pill">yours</span>{{else}}{{#if open}}<span class="hm-pill">unlocked</span>{{else}}<span class="hm-pill">at Devotion {{at}}</span>{{/if}}{{/if}}
             {{#if canTake}}{{#if ../editable}}<button type="button" data-action="takeStep" data-step="{{i}}">Take it at dawn ({{../pathInfo.costText}})</button>{{/if}}{{/if}}</header>
-          {{#if open}}<p><b>Power.</b> {{power}}</p><p><b>Rite.</b> {{rite}}</p>{{else}}{{#if owned}}<p><b>Power.</b> {{power}}</p><p><b>Rite.</b> {{rite}}</p>{{else}}<p class="hm-hint">Locked until Devotion {{at}}.</p>{{/if}}{{/if}}
+          {{#if owned}}<a class="hm-clicky" data-action="pathPower" data-step="{{i}}" title="Use this power: tells the GM"><i class="fa-solid fa-bolt"></i> <b>Power.</b> {{power}}</a>
+          <a class="hm-clicky" data-action="pathRite" data-step="{{i}}" title="When and how to do this rite, then roll it"><i class="fa-solid fa-hand-sparkles"></i> <b>Rite.</b> {{rite}}</a>{{else}}{{#if open}}<p><b>Power.</b> {{power}}</p><p><b>Rite.</b> {{rite}}</p>{{else}}<p class="hm-hint">Locked until Devotion {{at}}.</p>{{/if}}{{/if}}
         </div>
         {{/each}}
       </div>

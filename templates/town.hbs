@@ -1,0 +1,69 @@
+<div class="hm-town-body">
+  <nav class="hm-town-tabs">
+    <a class="{{#if (hmEq tab "plans")}}active{{/if}}" data-action="tab" data-tab="plans"><i class="fa-solid fa-sun"></i> The day's plans</a>
+    <a class="{{#if (hmEq tab "market")}}active{{/if}}" data-action="tab" data-tab="market"><i class="fa-solid fa-scale-balanced"></i> The market</a>
+    <span class="hm-town-phase">{{#if night}}<i class="fa-solid fa-moon"></i> {{phase}}: planning for {{day}}{{else}}<i class="fa-solid fa-sun"></i> {{day}}{{/if}} · Stores {{stores}}</span>
+  </nav>
+
+  {{#if (hmEq tab "plans")}}
+  <section class="hm-town-plans">
+    <p class="hm-hint">Say how each villager spends {{day}}. Everyone sees the plans as they change. Defence works and expeditions take the whole day.</p>
+    {{#each rows}}
+    <div class="hm-plan-row {{#if mine}}mine{{/if}}" data-actor="{{id}}">
+      <img src="{{img}}" alt="">
+      <div class="hm-plan-main">
+        <header><b>{{name}}</b>{{#if hurt}} <span class="hm-pill">{{step}}</span>{{/if}}</header>
+        {{#if mine}}
+        <div class="hm-plan-fields">
+          <select data-plan-field="activity"><option value="">How do they spend the day?</option>{{#each acts}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          {{#if hasDetails}}<select data-plan-field="detail"><option value="">Which?</option>{{#each details}}<option value="{{d}}" {{#if sel}}selected{{/if}}>{{d}}</option>{{/each}}</select>{{/if}}
+          {{#if gates}}<select data-plan-field="gate"><option value="">Where?</option>{{#each gates}}<option value="{{g}}" {{#if sel}}selected{{/if}}>{{g}}</option>{{/each}}</select>{{/if}}
+          <input type="text" data-plan-field="note" value="{{plan.note}}" placeholder="Note (which band, who's helping...)">
+        </div>
+        {{else}}
+        <p>{{#if act}}<i class="fa-solid {{act.icon}}"></i> {{act.label}}{{#if plan.detail}}: {{plan.detail}}{{/if}}{{#if plan.gate}} at the {{plan.gate}}{{/if}}{{#if plan.note}}. <i>{{plan.note}}</i>{{/if}}{{else}}<span class="hm-hint">Hasn't said yet.</span>{{/if}}</p>
+        {{/if}}
+        {{#if hint}}<p class="hm-hint">{{hint}}</p>{{/if}}
+        {{#if work}}<p class="hm-hint"><b>{{work.name}}:</b> {{work.does}} Roll {{work.roll.via}} ({{work.roll.target}}){{#if work.stores}}, costs {{work.stores}} Stores{{/if}}.</p>{{/if}}
+      </div>
+      <div class="hm-plan-btns">
+        {{#if mine}}{{#if canRoll}}<button type="button" data-action="rollPlan" title="Roll for it"><i class="fa-solid fa-dice-d20"></i></button>{{/if}}
+        <button type="button" data-action="announce" title="Tell the table"><i class="fa-solid fa-bullhorn"></i></button>
+        <button type="button" data-action="clearPlan" title="Clear"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+        {{#if ../gm}}{{#if (hmEq plan.activity "repair")}}<button type="button" data-action="resolve" title="Repaired: one state better on the siege board"><i class="fa-solid fa-check"></i></button>{{/if}}
+        {{#if (hmEq plan.activity "heal")}}<button type="button" data-action="resolve" title="Rested the day: heal one step"><i class="fa-solid fa-heart-pulse"></i></button>{{/if}}{{/if}}
+      </div>
+    </div>
+    {{else}}<p class="hm-hint">No villagers with players yet.</p>{{/each}}
+    <footer class="hm-town-foot">
+      <button type="button" data-action="announceAll"><i class="fa-solid fa-bullhorn"></i> Read out everyone's plans</button>
+      {{#if gm}}<button type="button" data-action="clearPlans"><i class="fa-solid fa-broom"></i> Clear the day</button>{{/if}}
+    </footer>
+  </section>
+  {{else}}
+  <section class="hm-town-market">
+    {{#if marketShut}}<p class="hm-warn">It's night. The stalls are shut and the shutters are barred. Come back at dawn.</p>
+    {{else}}
+    <div class="hm-market-top">
+      <label>Whose money <select data-hm-buyer>{{#each mine}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+      {{#if buyer}}<span>Purse: <b>{{buyer.purse}}</b></span>{{/if}}
+      <label title="Roll Charisma (or Haggling) first: success knocks a quarter off"><input type="checkbox" data-hm-haggle> Haggle</label>
+      <input type="search" data-hm-filter value="{{filter}}" placeholder="Search">
+    </div>
+    <p class="hm-hint">12p = 1 silver coin. {{#if inflated}}<b>Prices have doubled since the first night</b>, and buying arms, powder or food also costs the town 1 Stores.{{else}}From the first night, prices double.{{/if}} Rare things (20 silver coins and up) need a Standing roll to find.</p>
+    {{#each market}}
+    <h3 class="hm-h">{{name}}</h3>
+    <div class="hm-market-grid">
+      {{#each list}}
+      <div class="hm-ware {{#unless afford}}poor{{/unless}}">
+        <img src="{{img}}" alt=""><span class="hm-ware-name">{{name}}{{#if rare}} <span class="hm-pill">rare</span>{{/if}}</span>
+        <span class="hm-ware-cost">{{{cost}}}</span>
+        {{#if buyable}}<button type="button" data-action="buy" data-id="{{id}}" {{#unless ../../buyer}}disabled{{/unless}}>Buy</button>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+    {{/each}}
+    {{/if}}
+  </section>
+  {{/if}}
+</div>

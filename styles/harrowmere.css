@@ -250,3 +250,41 @@
 .hm-def span { font-size: 11px; color: #fff; text-shadow: 0 1px 2px #000; line-height: 1.1; }
 .hm-def-foot { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
 .hm-def-foot button { flex: 1 1 45%; line-height: 1.4; }
+
+/* Clickable path powers and rites */
+.hm-clicky { display: block; padding: 3px 6px; margin: 3px 0; border-left: 3px solid #7a5230; background: rgba(122, 82, 48, .08); cursor: pointer; }
+.hm-clicky:hover { background: rgba(122, 82, 48, .2); }
+.hm-h-btn { float: right; font-size: 11px; line-height: 1.4; padding: 0 6px; width: auto; }
+.hm-rite-tag { font-variant: small-caps; color: #7a5230; margin: 0 0 4px; }
+.hm-rites .hm-rite-row { display: block; padding: 4px 6px; border-bottom: 1px solid rgba(0,0,0,.12); cursor: pointer; }
+.hm-rites .hm-rite-row:hover { background: rgba(122, 82, 48, .15); }
+.hm-rites .hm-rite-row span { font-size: 12px; opacity: .85; }
+.hm-picklist .hm-pick { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.hm-picklist .hm-pick img { width: 28px; height: 28px; border: none; object-fit: cover; }
+.hm-picklist .hm-pick small { margin-left: auto; opacity: .7; }
+
+/* Harrowmere by day */
+.hm-town-body { padding: 6px 10px; display: flex; flex-direction: column; gap: 6px; }
+.hm-town-tabs { display: flex; gap: 10px; align-items: center; border-bottom: 1px solid rgba(0,0,0,.2); padding-bottom: 4px; }
+.hm-town-tabs a { padding: 2px 8px; border-radius: 3px; }
+.hm-town-tabs a.active { background: #7a5230; color: #fff; }
+.hm-town-phase { margin-left: auto; font-size: 12px; opacity: .8; }
+.hm-plan-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,.1); }
+.hm-plan-row > img { width: 44px; height: 44px; object-fit: cover; border: none; flex: none; }
+.hm-plan-row.mine { background: rgba(122, 82, 48, .06); }
+.hm-plan-main { flex: 1; min-width: 0; }
+.hm-plan-main p { margin: 2px 0; }
+.hm-plan-fields { display: flex; flex-wrap: wrap; gap: 4px; }
+.hm-plan-fields select, .hm-plan-fields input { flex: 1 1 30%; min-width: 140px; }
+.hm-plan-btns { display: flex; flex-direction: column; gap: 2px; }
+.hm-plan-btns button { width: 30px; line-height: 1.4; padding: 0; }
+.hm-town-foot { display: flex; gap: 6px; margin-top: 6px; }
+.hm-market-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hm-market-top input[type=search] { flex: 1; min-width: 120px; }
+.hm-market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px; }
+.hm-ware { display: flex; align-items: center; gap: 6px; padding: 3px; border: 1px solid rgba(0,0,0,.12); }
+.hm-ware img { width: 28px; height: 28px; border: none; }
+.hm-ware-name { flex: 1; font-size: 12px; }
+.hm-ware-cost { font-size: 12px; white-space: nowrap; }
+.hm-ware button { width: auto; line-height: 1.3; padding: 0 6px; flex: none; }
+.hm-ware.poor { opacity: .55; }

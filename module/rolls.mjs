@@ -27,7 +27,7 @@ export async function rollCheck(o) {
   const grit = isVillager ? actor.system.grit : 0;
   const maxOwnGrit = Math.min(5, grit);
 
-  let mods = { mod: woundMod, ownGrit: 0, friendGrit: 0, friends: 0, dread: 0, extra: 0, drain: o.gift?.drain === "bleed" ? 0 : (o.gift?.drain ?? 0), bleed: o.gift?.drain === "bleed" };
+  let mods = { mod: woundMod + (o.mod ?? 0), ownGrit: 0, friendGrit: 0, friends: 0, dread: 0, extra: 0, drain: o.gift?.drain === "bleed" ? 0 : (o.gift?.drain ?? 0), bleed: o.gift?.drain === "bleed" };
   if (!o.fast) {
     const res = await rollDialog(o, { woundMod, maxOwnGrit, step, isVillager });
     if (!res) return null;
@@ -82,7 +82,8 @@ export async function rollCheck(o) {
     if (complication && isVillager) lines.push(`<p class="hm-warn"><b>Backfire!</b> The gift goes wrong, and ${foundry.utils.escapeHTML(actor.name)} gains a Mark.</p>`);
   }
 
-  // Damage
+  // Damage (a gift's damage can depend on how hard it was pushed)
+  if (!o.damage && o.gift?.damageBy) o = { ...o, damage: o.gift.damageBy[mods.drain] ?? o.gift.damageBy.any ?? null };
   let hit = null;
   if (o.damage && success && !misfire) {
     const s = damageStep(o.damage, margin, mods.extra);
@@ -97,10 +98,12 @@ export async function rollCheck(o) {
   const targets = Array.from(game.user.targets ?? []).map(t => ({ uuid: t.document.uuid, name: t.name }));
   let buttons = "";
   if (hit) {
-    const tnames = targets.length ? ` to ${targets.map(t => esc(t.name)).join(", ")}` : " to selected tokens";
+    const tnames = targets.length ? ` to ${targets.map(t => esc(t.name)).join(", ")}` : " to your target";
     buttons = `<div class="hm-buttons">
-      <button type="button" data-hm-action="apply">Apply${tnames}</button>
-      <button type="button" data-hm-action="apply-options" title="Flesh wound, extra cover or armour">Apply with options…</button></div>`;
+      <button type="button" data-hm-action="apply" title="Uses whoever you target now; if nobody, whoever was targeted when rolled; if nobody, asks">Apply${tnames}</button>
+      <button type="button" data-hm-action="apply-choose" title="Pick who was hit from the tokens on the map"><i class="fa-solid fa-crosshairs"></i> Choose who was hit…</button>
+      <button type="button" data-hm-action="apply-options" title="Flesh wound, extra cover or armour">Apply with options…</button></div>
+      ${o.gift && o.resist ? `<p class="hm-hint">They resist first: apply it only if they fail.</p>` : ""}`;
   }
 
   const content = `<div class="hm-roll ${success ? "ok" : "fail"}">
@@ -152,13 +155,13 @@ async function rollDialog(o, { woundMod, maxOwnGrit, step, isVillager }) {
   let content = `<div class="hm-dialog"><p class="hm-dialog-target">${esc(o.label)}: <b>${o.target}</b></p>`;
   content += `<div class="form-group hm-table-roll"><label>Rolled at the table</label><div class="form-fields"><input type="number" name="table" min="1" max="20" step="1" placeholder="laptop rolls"></div>
     <p class="hint">Rolled a real d20? Type the number. Leave it blank and the laptop rolls.</p></div>`;
-  content += num("mod", "Situation modifier", woundMod, "step=1",
-    woundMod ? `Includes ${woundMod} for being ${HM.steps[step]}. Cover: -2 behind carts, -4 behind stone.` : "Cover: -2 behind carts or hedges, -4 behind stone. Point-blank: +2.");
+  content += num("mod", "Situation modifier", woundMod + (o.mod ?? 0), "step=1",
+    o.modHint ? `${esc(o.modHint)}${woundMod ? ` ${woundMod} for being ${HM.steps[step]}.` : ""}` : woundMod ? `Includes ${woundMod} for being ${HM.steps[step]}. Cover: -2 behind carts, -4 behind stone.` : "Cover: -2 behind carts or hedges, -4 behind stone. Point-blank: +2.");
   if (isVillager) content += num("ownGrit", "Your Grit to spend", 0, `min=0 max=${maxOwnGrit}`, `+1 each, up to 5. You have ${o.actor.system.grit}.`);
   content += num("friendGrit", "Grit from friends", 0, "min=0", "Friends take it off their own sheets.");
   content += num("friends", "How many friends helped", 0, "min=0");
   content += num("dread", "Dread the GM spends", 0, "min=0 max=5", "-1 each. Every helper gets +1 free when Dread is on the roll.");
-  if (o.damage) content += num("extra", "Extra damage steps", 0, "min=0", "Volley +1, hold your fire +1, charge +1.");
+  if (o.damage || o.gift?.damageBy) content += num("extra", "Extra damage steps", 0, "min=0", "Volley +1, hold your fire +1, charge +1.");
   if (o.gift?.drainOptions?.length) {
     const opts = o.gift.drainOptions.map(d => `<option value="${d}" ${d === o.gift.drain ? "selected" : ""}>${d === "bleed" ? "Bleed for it (no Power, +1 Suspicion)" : d === 0 ? "Gift-Wise: no drain (once a night)" : `Drain ${d} Power`}${o.gift.tierLabels?.[d] ? ` (${o.gift.tierLabels[d]})` : ""}</option>`).join("");
     content += `<div class="form-group"><label>Push it</label><div class="form-fields"><select name="drain">${opts}</select></div>
@@ -274,9 +277,11 @@ export function rollGift(actor, item) {
   if (actor.type === "villager" && (s.tiers || drain) && actor.items.some(i => i.type === "trait" && i.name === "Gift-Wise")) drainOptions.push(0);
   if (!drainOptions.length && (s.tiers || drain) && actor.type === "villager")
     return ui.notifications.warn(`${actor.name} has no Power left for ${item.name}. Drained Power comes back at dawn.`);
+  const dmg = giftDamage(item);
   return rollCheck({
-    actor, label, target,
+    actor, label, target, resist: dmg.resist,
     gift: {
+      damageBy: dmg.by,
       name: item.name,
       drain: drainOptions.includes(drain) ? drain : (drainOptions[0] ?? 0),
       drainOptions,
@@ -284,6 +289,31 @@ export function rollGift(actor, item) {
       backlashOn: s.kind === "cunning" ? 18 : null
     }
   });
+}
+
+/**
+ * Gifts that hurt someone carry a damage code in their text (W4M, W3K, D2K...).
+ * Cunning-craft has one per push (gently, strongly, all-in); a path card's is in its Power, not its Rite.
+ * An explicit system.damage on the item wins.
+ */
+export function giftDamage(item) {
+  const s = item.system;
+  const CODE = /\b([SWMDK][1-9][SWMDK])\b/;
+  if (s.damage) return { by: { any: s.damage }, resist: false };
+  let text = String(s.description ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  if (s.kind === "path") text = text.split(/\bRite\./)[0];
+  const resist = /\bresists?\b/i.test(text);
+  if (s.tiers) {
+    const by = {};
+    const parts = text.split(/(?=Gently|Strongly|All-in)/);
+    for (const [k, word] of [[1, "Gently"], [3, "Strongly"], [5, "All-in"]]) {
+      const m = parts.find(p => p.startsWith(word))?.match(CODE);
+      if (m) by[k] = m[1].toUpperCase();
+    }
+    return { by: Object.keys(by).length ? by : null, resist };
+  }
+  const m = text.match(CODE);
+  return { by: m ? { any: m[1].toUpperCase() } : null, resist };
 }
 
 /* -------------------------------------------- */
@@ -329,24 +359,56 @@ export async function applyHit(hit, actors, opts = {}) {
   });
 }
 
-async function actorsFromMessage(message) {
+const isDefence = t => !!(t?.document ?? t)?.getFlag?.("harrowmere", "defence");
+
+/** Who the hit lands on: whoever you target now, else whoever was targeted at the roll, else selected tokens, else ask. */
+async function actorsFromMessage(message, { choose = false } = {}) {
   const f = message.flags.harrowmere ?? {};
-  let docs = [];
-  if (f.targets?.length) {
-    for (const t of f.targets) {
+  if (!choose) {
+    const now = Array.from(game.user.targets ?? []).filter(t => !isDefence(t)).map(t => t.actor).filter(Boolean);
+    if (now.length) return now;
+    const docs = [];
+    for (const t of f.targets ?? []) {
       const tok = await fromUuid(t.uuid);
       if (tok?.actor) docs.push(tok.actor);
     }
+    if (docs.length) return docs;
+    const sel = (canvas.tokens?.controlled ?? []).filter(t => !isDefence(t) && t.actor?.id !== message.speaker?.actor).map(t => t.actor).filter(Boolean);
+    if (sel.length) return sel;
   }
-  if (!docs.length) docs = canvas.tokens?.controlled.map(t => t.actor).filter(Boolean) ?? [];
-  return docs;
+  return chooseTargets(message, f.targets ?? []);
 }
 
-async function onApplyClick(message, withOptions) {
+/** A list of the tokens on the map, nearest the attacker first, to tick who was hit. */
+export async function chooseTargets(message, preset = []) {
+  const toks = (canvas.tokens?.placeables ?? []).filter(t => t.actor && !isDefence(t) && (game.user.isGM || t.visible));
+  if (!toks.length) { ui.notifications.warn("There are no tokens on this map to hit."); return []; }
+  const from = canvas.tokens.get(message?.speaker?.token) ?? toks.find(t => t.actor?.id === message?.speaker?.actor);
+  const dist = t => from ? Math.hypot(t.center.x - from.center.x, t.center.y - from.center.y) : 0;
+  const sq = canvas.dimensions.size, ft = canvas.dimensions.distance;
+  const list = toks.filter(t => t !== from).sort((a, b) => dist(a) - dist(b)).slice(0, 40);
+  const pre = new Set(preset.map(p => p.uuid));
+  const rows = list.map(t => `<label class="hm-pick"><input type="checkbox" name="t" value="${t.document.uuid}" ${pre.has(t.document.uuid) ? "checked" : ""}>
+    <img src="${esc(t.document.texture.src)}" alt=""> <span>${esc(t.name)}</span>${from ? `<small>${Math.round(dist(t) / sq * ft)} ${esc(canvas.dimensions.units || "ft")}</small>` : ""}</label>`).join("");
+  const res = await DialogV2().wait({
+    window: { title: "Who was hit?", icon: "fa-solid fa-crosshairs" },
+    position: { width: 380 },
+    content: `<div class="hm-dialog hm-picklist"><p class="hint">Nearest ${from ? `to ${esc(from.name)} ` : ""}first. Tick everyone the hit lands on.</p>${rows}</div>`,
+    rejectClose: false,
+    buttons: [{ action: "ok", label: "Hit them", icon: "fa-solid fa-crosshairs", default: true,
+      callback: (e, b) => [...b.form.querySelectorAll('input[name="t"]:checked')].map(i => i.value) }, { action: "cancel", label: "Cancel" }]
+  });
+  if (!Array.isArray(res)) return [];
+  const out = [];
+  for (const u of res) { const d = await fromUuid(u); if (d?.actor) out.push(d.actor); }
+  return out;
+}
+
+async function onApplyClick(message, withOptions, choose = false) {
   const hit = message.flags.harrowmere?.hit;
   if (!hit) return;
-  const actors = await actorsFromMessage(message);
-  if (!actors.length) return ui.notifications.warn("Target or select the tokens that were hit first.");
+  const actors = await actorsFromMessage(message, { choose });
+  if (!actors.length) return;
   let opts = {};
   if (withOptions) {
     const villagers = game.actors.filter(a => a.type === "villager" && a.isOwner);
@@ -382,7 +444,8 @@ export function registerChatListeners() {
     html.querySelectorAll("[data-hm-action]").forEach(btn => {
       btn.addEventListener("click", ev => {
         ev.preventDefault();
-        onApplyClick(message, btn.dataset.hmAction === "apply-options");
+        const a = btn.dataset.hmAction;
+        if (a === "apply" || a === "apply-options" || a === "apply-choose") onApplyClick(message, a === "apply-options", a === "apply-choose");
       });
     });
   });
@@ -404,6 +467,7 @@ export function registerSocket() {
       if (game.settings.get(HM.id, "warbossUser") !== data.userId) return;
       return game.harrowmere.siege.warbossOp(data.op, data.delta);
     }
+    if (data.type === "town") return game.harrowmere.town.apply(data.op, data.args ?? {}, data.userId);
     if (data.type === "defence") return game.harrowmere.defences.apply(data.op, data.args ?? {}, data.userId);
     if (data.type === "warband") {
       if (game.settings.get(HM.id, "warbossUser") !== data.userId) return;

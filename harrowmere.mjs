@@ -14,6 +14,7 @@ import { registerReloadWording, updateReloadWording } from "./module/reload.mjs"
 import { registerExpeditionSettings, importExpeditionJournals, updateExpeditionPages, startExpedition, openMineMap } from "./module/expeditions.mjs";
 import { registerArtSettings, migrateArtIfNeeded, applyTokenArt } from "./module/art.mjs";
 import { Muster, Warband, registerWarbandSettings } from "./module/warband.mjs";
+import { TownDay, Town, registerTownSettings } from "./module/town.mjs";
 import { DefencePalette, Defences, registerDefenceHooks } from "./module/defences.mjs";
 import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
@@ -54,6 +55,7 @@ Hooks.once("init", () => {
   registerExpeditionSettings();
   registerArtSettings();
   registerDefenceHooks();
+  registerTownSettings();
   game.settings.register(HM.id, "battleMap", { scope: "world", config: false, type: Boolean, default: false });
   registerChatListeners();
   registerLedgerHooks();
@@ -73,7 +75,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id) };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -115,6 +117,10 @@ Hooks.on("getSceneControlButtons", controls => {
     name: "hmSiege", title: "Siege board", icon: "fa-solid fa-chess-rook", button: true, visible: true, order: 99,
     onChange: () => SiegeBoard.open(), onClick: () => SiegeBoard.open()
   };
+  const townTool = {
+    name: "hmTown", title: "Harrowmere by day: the market and the day's plans", icon: "fa-solid fa-sun", button: true,
+    visible: true, order: 102, onChange: () => TownDay.open(), onClick: () => TownDay.open()
+  };
   const defTool = {
     name: "hmDefences", title: "Build defences (wooden blocks, carts, stakes)", icon: "fa-solid fa-hammer", button: true,
     visible: true, order: 101, onChange: () => DefencePalette.open(), onClick: () => DefencePalette.open()
@@ -124,10 +130,10 @@ Hooks.on("getSceneControlButtons", controls => {
     visible: game.user.isGM, order: 100, onChange: () => attuneSelected(), onClick: () => attuneSelected()
   };
   try {
-    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool);
+    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool, townTool);
     else {
       const t = controls.tokens ?? controls.token;
-      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; }
+      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; t.tools.hmTown = townTool; }
     }
   } catch (err) { console.warn("Harrowmere | could not add the siege board button", err); }
 });
