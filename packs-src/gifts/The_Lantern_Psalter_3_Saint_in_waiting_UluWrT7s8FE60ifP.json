@@ -9,7 +9,7 @@
   "drain": 0,
   "tiers": false,
   "roll": "wis",
-  "description": "<p><b>Power.</b> The Undying Flame: once per session, everyone in sight shakes off Frightened and resists the mind at +4.</p><p><b>Rite.</b> The Dawn Vigil (Great): the whole town is holy ground for one night, and Courage +2. The undying will not come that night.</p><p><i>Led on Wisdom. The Church&#x27;s own book, kept by the priest.</i></p><p><b>Price:</b> to take step 1, confess everything to a priest, gift and all (the priest writes it down). Lie to a priest or use witchery, and your path powers go dark until you confess again. The witchfinder approves: -1 Suspicion at each step while your vows hold.</p>"
+  "description": "<p><b>Power.</b> The Undying Flame: once per session, everyone in sight shakes off Frightened and resists the mind at +4.</p><p><b>Rite.</b> The Dawn Vigil (Great): the whole town is holy ground for one night, and Courage +2. The undying will not come that night.</p><p><i>Led on Wisdom. The Church&#x27;s own book, kept by the priest.</i></p><p><b>Price:</b> to take step 1, confess everything to a priest, gift and all (the priest writes it down). Lie to a priest, or use cunning-craft or a night rite, and your path powers go dark until you confess again. A gift you&#x27;ve confessed is allowed. The witchfinder approves: -1 Suspicion at each step while your vows hold.</p>"
  },
  "effects": [],
  "flags": {},

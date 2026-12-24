@@ -9,7 +9,7 @@
   "drain": 0,
   "tiers": false,
   "roll": "power",
-  "description": "<p><b>Power.</b> A second gift: roll on the Stranger gifts table, and gain a Mark.</p><p><b>Rite.</b> Desecrate (Major): one area becomes fouled ground, and blessed things don&#x27;t work there: no medals, no holy water, no Lantern rites.</p><p><i>Led on Power. The book of the Other Side, passed hand to hand by those who wear ordinary faces.</i></p><p><b>Price:</b> +1 Mark at each step. At step 3, the GM gets one free complication against you each session. The ones who wear ordinary faces will think you're one of them.</p>"
+  "description": "<p><b>Power.</b> A second gift: roll on the Stranger gifts table, and gain a Mark.</p><p><b>Rite.</b> Desecrate (Major): one area becomes fouled ground, and blessed things don&#x27;t work there: no medals, no holy water, no Lantern rites.</p><p><i>Led on Power. The book of the Other Side, passed hand to hand by those who wear ordinary faces.</i></p><p><b>Price:</b> +1 Mark at each step, but you can carry more of them than others (see The Patron's Hand). At step 3, the GM gets one free complication against you each session. The ones who wear ordinary faces will think you're one of them.</p>"
  },
  "effects": [],
  "flags": {},

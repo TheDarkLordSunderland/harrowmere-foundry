@@ -1,12 +1,15 @@
 import { HM } from "./config.mjs";
+import { RULES, actsThisPhase, chaoticaSteps } from "./marks.mjs";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 
-/** The four paths of devotion, from the play cards. Steps open at Devotion 0 (on attuning), 3 and 6; at 10 the path takes you. */
+/** The four paths of devotion, from the play cards. Steps open at Devotion 0 (on attuning), 3 and 6; at 10 the path takes you.
+ * Each act of devotion on a path's list counts once per phase, up to two a phase. A villager walks one path at a time. */
 export const PATHS = {
   lantern: {
     name: "The Lantern Psalter", lead: "Led on Wisdom. The Church's own book, kept by the priest.",
-    price: "To take step 1, confess everything to a priest, gift and all (the priest writes it down). Lie to a priest or use witchery, and your path powers go dark until you confess again. The witchfinder approves: -1 Suspicion at each step while your vows hold.",
+    price: "To take step 1, confess everything to a priest, gift and all (the priest writes it down). Lie to a priest, or use cunning-craft or a night rite, and your path powers go dark until you confess again. A gift you've confessed is allowed. The witchfinder approves: -1 Suspicion at each step while your vows hold.",
+    acts: ["Keep a vigil all night", "Confess", "Spare an enemy who begs", "Carry the flame into danger", "Bury the dead properly"],
     cost: { "system.suspicion": -1 }, costText: "-1 Suspicion",
     steps: [
       ["Votary", "Lantern-Light: once per scene, raise a flame and every dead or darkened thing in sight must resist or recoil a step.", "Hallow Ground (Major): one area becomes holy ground for the rest of the siege. Needs grave-salt and a full mass."],
@@ -17,6 +20,7 @@ export const PATHS = {
   ferrum: {
     name: "Liber Ferrum", lead: "Led on Intelligence or Wisdom. The iron book of the old rite, hidden for centuries.",
     price: "+1 Suspicion at each step, because the Iron Rite is heresy. Lantern priests know its words when they hear them.",
+    acts: ["Recite the Litany in battle", "Protect the relic", "Repair iron with your own hands", "Answer the call and response", "Hold a wall that should have fallen"],
     cost: { "system.suspicion": 1 }, costText: "+1 Suspicion",
     steps: [
       ["Iron-Sworn", "Iron Does Not Bend: recite the Litany, and you and your band resist fear at +4 for a scene.", "Wake the Iron (Minor): for a night, a band's guns misfire only on a 20, and one falconet deals +1 step."],
@@ -27,6 +31,7 @@ export const PATHS = {
   mortis: {
     name: "Liber Mortis", lead: "Led on Wisdom or Power. A book of the grave, from the marsh castle's library.",
     price: "+1 Mark at each step. Dogs and horses won't go near you. Something old in the marsh hears every rite you work.",
+    acts: ["Speak with the dead", "Take something from a grave", "Raise a corpse", "Let a wounded friend die when you could have saved them", "Drink from the marsh"],
     cost: { "system.marks": 1 }, costText: "+1 Mark",
     steps: [
       ["Grave-Speaker", "Ask a corpse three questions, once per scene. It must answer.", "Foul the Ground (Major): one area becomes fouled ground. Needed before you can raise the dead outside the churchyard."],
@@ -36,7 +41,8 @@ export const PATHS = {
   },
   chaotica: {
     name: "Liber Chaotica", lead: "Led on Power. The book of the Other Side, passed hand to hand by those who wear ordinary faces.",
-    price: "+1 Mark at each step. At step 3, the GM gets one free complication against you each session. The ones who wear ordinary faces will think you're one of them.",
+    price: "+1 Mark at each step, but you can carry more of them than others: you're taken at 8, 9 then 10 Marks, not 7. At step 3, the GM gets one free complication against you each session. The ones who wear ordinary faces will think you're one of them.",
+    acts: ["Accept a bargain", "Use a gift where all can see", "Flaunt a Mark in front of someone it frightens", "Spill blood on a rite", "Answer the Whispers' questions"],
     cost: { "system.marks": 1 }, costText: "+1 Mark",
     steps: [
       ["Seeker", "Whispers: once per scene, ask the Other Side a question. It answers truly, then asks you one, and you must answer too.", "Open the Veil (Minor): your next gift can't backfire and works as if you rolled a margin of 10, but you gain a Mark."],
@@ -59,8 +65,11 @@ export function pathContext(actor) {
   const dev = actor.system.devotion ?? 0;
   const owned = p.steps.map((s, i) => hasStep(actor, key, i));
   const next = owned.findIndex(o => !o);
+  const done = actsThisPhase(actor);
   return {
     key, name: p.name, lead: p.lead, price: p.price, costText: p.costText, taken: dev >= 10,
+    actsLeft: Math.max(0, RULES.actsPerPhase - done.length), actsMax: RULES.actsPerPhase, turnBack: key === "lantern" ? "Renounce your vows" : "Burn the book",
+    acts: p.acts.map((name, i) => ({ i, name, done: done.includes(i) })),
     steps: p.steps.map(([title, power, rite], i) => ({
       i, n: i + 1, title, power, rite, at: STEP_AT[i], owned: owned[i],
       open: !owned[i] && dev >= STEP_AT[i], canTake: !owned[i] && dev >= STEP_AT[i] && i === next
@@ -95,6 +104,33 @@ export async function takeStep(actor, key, i, { why = "" } = {}) {
   });
 }
 
+/** Leave a path: the book burns (or the vows are renounced), and its powers and Devotion go. True if they left it. */
+export async function turnBack(actor) {
+  const key = actor.system.path, p = PATHS[key];
+  if (!p) return false;
+  const steps = key === "chaotica" ? chaoticaSteps(actor) : 0, marks = actor.system.marks ?? 0;
+  const taken = steps > 0 && marks >= RULES.taken;
+  const how = key === "lantern" ? "renounce their vows in front of the priest" : "confess, and burn the book";
+  const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: `Turn back from ${p.name}` },
+    content: `<p>${esc(actor.name)} must ${how}. They lose all their Devotion and their path powers.</p>
+      ${taken ? `<p class="hm-warn"><b>Nothing holds them up any more.</b> With ${marks} Marks, they're taken on the spot. Get below ${RULES.taken} first.</p>`
+        : steps ? `<p>The price of the book goes with it: ${steps} Mark${steps === 1 ? "" : "s"}.</p>` : ""}<p>Do it?</p>`, rejectClose: false });
+  if (!ok) return false;
+  const cards = actor.items.filter(i => i.type === "gift" && p.steps.some((s, n) => i.name === stepItemName(key, n))).map(i => i.id);
+  const upd = { "system.path": "", "system.devotion": 0 };
+  if (steps && !taken) upd["system.marks"] = Math.max(0, marks - steps);
+  await actor.update(upd);
+  if (cards.length) await actor.deleteEmbeddedDocuments("Item", cards);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    whisper: game.users.filter(u => u.isGM || actor.testUserPermission(u, "OWNER")).map(u => u.id),
+    content: `<div class="hm-roll hm-card"><header><h3>${esc(actor.name)} turns back from ${esc(p.name)}</h3></header>
+      ${taken ? `<p class="hm-warn"><b>${marks} Marks and nothing to hold them up: the Other Side takes ${esc(actor.name)} on the spot.</b></p>`
+        : `<p>Their Devotion and path powers are gone.${steps ? ` ${steps} Mark${steps === 1 ? " goes" : "s go"} with the book.` : ""}</p>`}</div>`
+  });
+  return true;
+}
+
 /* -------------------------------------------- */
 /*  The GM attunes a villager                   */
 /* -------------------------------------------- */
@@ -125,6 +161,8 @@ export async function attuneSelected() {
 
 export async function attune(actor, key, { why = "", step = true } = {}) {
   if (!game.user.isGM || !PATHS[key]) return;
+  // One path each: they have to turn back from the old one first.
+  if (PATHS[actor.system.path] && actor.system.path !== key && !(await turnBack(actor))) return;
   const upd = { "system.path": key };
   if (actor.system.path !== key) upd["system.devotion"] = 0;
   await actor.update(upd);
@@ -152,7 +190,7 @@ export function registerPathSocket() {
         <p>${esc(p.lead)}</p>
         <p><b>Step 1, ${esc(title)}.</b> ${esc(power)}</p><p><b>Rite.</b> ${esc(rite)}</p>
         <p class="hint"><b>The price:</b> ${esc(p.price)}</p>
-        <p class="hint">Your sheet's Story tab shows the path. Steps 2 and 3 open at Devotion 3 and 6. At 10, the path takes you. Keep it to yourself if you like: nobody else saw this.</p></div>`,
+        <p class="hint">Your sheet's Story tab shows the path. Each act of devotion listed there is worth 1 Devotion a phase, up to ${RULES.actsPerPhase} a phase. Steps 2 and 3 open at Devotion 3 and 6. At 10, the path takes you. Keep it to yourself if you like: nobody else saw this.</p></div>`,
       ok: { label: "So be it" },
       rejectClose: false
     }).then(() => actor.sheet?.render(true));

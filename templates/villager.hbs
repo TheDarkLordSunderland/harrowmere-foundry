@@ -11,7 +11,7 @@
       <div class="hm-pills">
         <div class="hm-pill"><a data-action="roll" data-roll="standing" title="Roll Standing">Standing</a><input type="number" name="system.standing" value="{{system.standing}}"></div>
         <div class="hm-pill"><span>Suspicion</span><input type="number" name="system.suspicion" value="{{system.suspicion}}"></div>
-        <div class="hm-pill"><span title="At 3 your tells show, at 5 you're darkened, at 7 you're taken">Marks</span><input type="number" name="system.marks" value="{{system.marks}}"></div>
+        <div class="hm-pill"><span title="{{marks.hint}}">Marks</span><input type="number" name="system.marks" value="{{system.marks}}" min="0" max="10" title="{{marks.hint}}"><small title="Taken at {{marks.limit}}">/{{marks.limit}}</small></div>
         <div class="hm-pill hm-grit"><span title="+1 to anyone's roll per point. 5 points: one less damage step.">Grit</span>
           <a data-action="adjust" data-field="system.grit" data-delta="-1" title="Spend 1">−</a>
           <input type="number" name="system.grit" value="{{system.grit}}">
@@ -164,8 +164,8 @@
 
       <h3 class="hm-h">Path and devotion <button type="button" class="hm-h-btn" data-action="rites" title="Every rite you can try, with when and how"><i class="fa-solid fa-hand-sparkles"></i> Rites</button></h3>
       <div class="hm-grid2">
-        <label class="hm-block">Path <select name="system.path">{{selectOptions paths selected=system.path}}</select></label>
-        <div class="hm-block">Devotion 0-10 <small>(step 2 at 3, step 3 at 6, taken at 10)</small>
+        <label class="hm-block">Path <select name="system.path" {{#if pathLocked}}disabled title="One path each. Turn back from this one first."{{/if}}>{{selectOptions paths selected=system.path}}</select></label>
+        <div class="hm-block">Devotion 0-10 <small>(step 2 at 3, step 3 at 6, taken at 10; up to 2 a phase from acts)</small>
           <div class="hm-deeds"><a data-action="adjust" data-field="system.devotion" data-delta="-1" data-max="10">−</a>
             <input type="number" name="system.devotion" value="{{system.devotion}}" min="0" max="10">
             <a data-action="adjust" data-field="system.devotion" data-delta="1" data-max="10" title="An act of devotion">+</a></div></div>
@@ -175,6 +175,14 @@
         <p><b>{{pathInfo.name}}.</b> {{pathInfo.lead}}</p>
         <p class="hm-hint"><b>The price:</b> {{pathInfo.price}}</p>
         {{#if pathInfo.taken}}<p class="hm-warn"><b>Devotion 10: the path takes you.</b> Your villager belongs to it now; the GM says what that means.</p>{{/if}}
+        <div class="hm-acts"><b>Acts of devotion.</b> <small>Each counts once a phase. {{pathInfo.actsLeft}} of {{pathInfo.actsMax}} left this phase.</small>
+          {{#each pathInfo.acts}}<button type="button" data-action="act" data-act="{{i}}" {{#if done}}disabled title="Already counted this phase"{{else}}title="Done it: +1 Devotion"{{/if}}>{{#if done}}<i class="fa-solid fa-check"></i> {{/if}}{{name}}</button>{{/each}}</div>
+        {{#if marks.chaotica}}
+        <div class="hm-acts"><b>Marks: {{system.marks}}, taken at {{marks.limit}}.</b> <small>{{marks.state}}{{#if marks.floor}} {{marks.floor}} can't be shed while you hold the book.{{/if}}{{#if marks.free}} <b>Your next gift drains no Power.</b>{{/if}}</small>
+          <button type="button" data-action="wrestle" title="Once each dawn: roll Power at -1 for each Mark">Wrestle the Voice</button>
+          <button type="button" data-action="starve" title="No gifts, powers or rites for a full day and night">Starved it: lose 1</button>
+          <button type="button" data-action="passOn" title="Once a day: give 1 Mark to someone else">Pass it on</button></div>
+        {{/if}}
         {{#each pathInfo.steps}}
         <div class="hm-path-step {{#if owned}}owned{{else}}{{#if open}}open{{else}}locked{{/if}}{{/if}}">
           <header><b>Step {{n}}: {{title}}</b>
@@ -184,6 +192,7 @@
           <a class="hm-clicky" data-action="pathRite" data-step="{{i}}" title="When and how to do this rite, then roll it"><i class="fa-solid fa-hand-sparkles"></i> <b>Rite.</b> {{rite}}</a>{{else}}{{#if open}}<p><b>Power.</b> {{power}}</p><p><b>Rite.</b> {{rite}}</p>{{else}}<p class="hm-hint">Locked until Devotion {{at}}.</p>{{/if}}{{/if}}
         </div>
         {{/each}}
+        {{#if editable}}<p class="hm-turn-back"><a data-action="turnBack" title="Lose all Devotion and path powers">Turn back: {{pathInfo.turnBack}}</a></p>{{/if}}
       </div>
       {{/if}}
 

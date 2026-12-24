@@ -6,7 +6,7 @@
  "system": {
   "kind": "rite",
   "cost": "Lantern rite · Minor",
-  "description": "<p><i>Lantern rite · Minor</i></p><p><b>Needs:</b> A private hour with a priest</p><p>Lose 2 Suspicion. The priest writes it down, and priests&#x27; books are where the witchfinder looks first.</p>"
+  "description": "<p><i>Lantern rite · Minor</i></p><p><b>Needs:</b> A private hour with a priest</p><p>Lose 2 Suspicion and 1 Mark. Once a day for each villager. The priest writes it down, and priests&#x27; books are where the witchfinder looks first.</p>"
  },
  "effects": [],
  "flags": {},

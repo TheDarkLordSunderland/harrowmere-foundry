@@ -16,6 +16,7 @@ const DialogV2 = () => foundry.applications.api.DialogV2;
  * @param {number} [o.misfireOn]     Natural roll at or above which a gun misfires
  * @param {object} [o.gift]          {drainOptions:number[], drain:number, backlashOn:number, item}
  * @param {number} [o.reload]        Rounds the gun takes to reload, shown on the card
+ * @param {string[]} [o.whisper]    Only these users see the card
  * @param {boolean} [o.fast]         Skip the dialog
  * @param {number}  [o.table]        A d20 result rolled on real dice at the table
  */
@@ -77,7 +78,8 @@ export async function rollCheck(o) {
   // Gifts
   if (o.gift) {
     if (o.gift.backlashOn && n >= o.gift.backlashOn) lines.push(`<p class="hm-warn"><b>Backlash!</b> The gift turns on its user (${o.gift.backlashOn}-20).</p>`);
-    if (mods.drain > 0) lines.push(`<p>Power drained: <b>${mods.drain}</b>. It comes back at dawn.</p>`);
+    if (mods.drain > 0 && o.gift.free) lines.push(`<p><b>No Power drained</b>: you won the wrestle with the voice.</p>`);
+    else if (mods.drain > 0) lines.push(`<p>Power drained: <b>${mods.drain}</b>. It comes back at dawn.</p>`);
     if (mods.bleed) lines.push(`<p class="hm-warn">Bled for it instead of draining Power: <b>+1 Suspicion</b>, seen or not.</p>`);
     if (complication && isVillager) lines.push(`<p class="hm-warn"><b>Backfire!</b> The gift goes wrong, and ${foundry.utils.escapeHTML(actor.name)} gains a Mark.</p>`);
   }
@@ -122,6 +124,7 @@ export async function rollCheck(o) {
       gift: o.gift && actor ? { actorId: actor.id, name: o.gift.name ?? o.label, backfire: complication } : null } }
   };
   ChatMessage.applyRollMode(msgData, game.settings.get("core", "rollMode"));
+  if (o.whisper) msgData.whisper = o.whisper;
   await ChatMessage.create(msgData);
 
   // Spend Grit and Power
@@ -129,7 +132,8 @@ export async function rollCheck(o) {
     const upd = {};
     if (mods.ownGrit) upd["system.grit"] = Math.max(0, grit - mods.ownGrit);
     if (o.gift && mods.bleed && isVillager) upd["system.suspicion"] = (actor.system.suspicion ?? 0) + 1;
-    if (o.gift && mods.drain) upd["system.power.value"] = Math.max(0, (actor.system.power?.value ?? 0) - mods.drain);
+    if (o.gift && mods.drain && o.gift.free) upd["flags.harrowmere.freeGift"] = false;
+    else if (o.gift && mods.drain) upd["system.power.value"] = Math.max(0, (actor.system.power?.value ?? 0) - mods.drain);
     if (o.gift && complication && isVillager) upd["system.marks"] = Math.min(10, actor.system.marks + 1);
     if (!foundry.utils.isEmpty(upd)) await actor.update(upd);
   }
@@ -165,7 +169,7 @@ async function rollDialog(o, { woundMod, maxOwnGrit, step, isVillager }) {
   if (o.gift?.drainOptions?.length) {
     const opts = o.gift.drainOptions.map(d => `<option value="${d}" ${d === o.gift.drain ? "selected" : ""}>${d === "bleed" ? "Bleed for it (no Power, +1 Suspicion)" : d === 0 ? "Gift-Wise: no drain (once a night)" : `Drain ${d} Power`}${o.gift.tierLabels?.[d] ? ` (${o.gift.tierLabels[d]})` : ""}</option>`).join("");
     content += `<div class="form-group"><label>Push it</label><div class="form-fields"><select name="drain">${opts}</select></div>
-      <p class="hint">You can't push harder than your remaining Power (${o.actor?.system.power?.value ?? 0}).</p></div>`;
+      <p class="hint">You can't push harder than your remaining Power (${o.actor?.system.power?.value ?? 0}).${o.gift.free ? " <b>This one drains nothing</b>: you won the wrestle with the voice." : ""}</p></div>`;
   }
   content += `</div>`;
   return DialogV2().wait({
@@ -275,6 +279,9 @@ export function rollGift(actor, item) {
   if (s.kind === "oldblood" && actor.type === "villager") drainOptions.push("bleed");
   // The Gift-Wise knack: once per night, use your gift without draining Power.
   if (actor.type === "villager" && (s.tiers || drain) && actor.items.some(i => i.type === "trait" && i.name === "Gift-Wise")) drainOptions.push(0);
+  // Wrestling the voice by 5+ makes the next gift free, even with no Power left to drain.
+  const free = actor.type === "villager" && !!(s.tiers || drain) && !!actor.getFlag("harrowmere", "freeGift");
+  if (free && !drainOptions.some(d => d > 0)) drainOptions.unshift(1);
   if (!drainOptions.length && (s.tiers || drain) && actor.type === "villager")
     return ui.notifications.warn(`${actor.name} has no Power left for ${item.name}. Drained Power comes back at dawn.`);
   const dmg = giftDamage(item);
@@ -283,6 +290,7 @@ export function rollGift(actor, item) {
     gift: {
       damageBy: dmg.by,
       name: item.name,
+      free,
       drain: drainOptions.includes(drain) ? drain : (drainOptions[0] ?? 0),
       drainOptions,
       tierLabels: s.tiers ? { 1: "gently", 3: "strongly", 5: "all-in" } : null,

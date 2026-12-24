@@ -1,11 +1,13 @@
 import { HM } from "./config.mjs";
 import { PATHS } from "./paths.mjs";
 import { rollCheck, rollGift } from "./rolls.mjs";
+import { afterShedding, mayToday, doneToday } from "./marks.mjs";
 
 /*
  * Rites (rituals) and path powers you can click.
  * A rite opens a card that says when and how to do it, then rolls it with the ritual rules:
  * one leads, each helper +1 (up to +5); Minor an hour, Major a phase at -2, Great a night at -4.
+ * A path's Great rite takes the day phase instead, and works that night.
  * Margin 5+: it lasts to the next dawn too. Fail: ingredients spent. Fail by 5+ or a 20: it goes wrong.
  */
 
@@ -27,7 +29,7 @@ export const RITES = [
   { key: "blessing", name: "Blessing of Arms", trad: "Lantern rite", size: "Minor", needs: "Lamp oil from the undying flame", effect: "One band's weapons count as blessed for a night: +1 damage step against things from the Other Side, Hornkin and the dead.", ...LANTERN },
   { key: "vigil", name: "The Vigil", trad: "Lantern rite", size: "Major", needs: "A candle in each gatehouse, and tallow from the Stores", effect: "Things from the Other Side and the risen dead can't cross the barricade while the candles burn. A candle that goes out opens that gate to them.", ...LANTERN },
   { key: "yard", name: "Hallowing the Yard", trad: "Lantern rite", size: "Major", needs: "Grave-salt and a full mass", effect: "The churchyard can't be raised by the dead for the rest of the siege.", ...LANTERN },
-  { key: "confession", name: "Confession", trad: "Lantern rite", size: "Minor", needs: "A private hour with a priest", effect: "Lose 2 Suspicion. The priest writes it down, and priests' books are where the witchfinder looks first.", ...LANTERN, suspicion: -2 },
+  { key: "confession", name: "Confession", trad: "Lantern rite", size: "Minor", needs: "A private hour with a priest", effect: "Lose 2 Suspicion and 1 Mark. Once a day for each villager. The priest writes it down, and priests' books are where the witchfinder looks first.", ...LANTERN, suspicion: -2, marks: -1, daily: "confessed" },
   { key: "circle", name: "Salt-and-Iron Circle", trad: "Hedge-craft", size: "Minor", needs: "A sack of salt, a horseshoe", effect: "Protection 3 against witchery for everyone inside it, for a night.", ...HEDGE },
   { key: "bottle", name: "Witch-Bottle", trad: "Hedge-craft", size: "Minor", needs: "A bottle, pins, and the target's hair or piss", effect: "The next curse, charm or command against that person bounces back on whoever cast it.", ...HEDGE },
   { key: "rowan", name: "Rowan at the Door", trad: "Hedge-craft", size: "Minor", needs: "Rowan twigs and red thread", effect: "Nothing that walks by night can enter that house without being asked in.", ...HEDGE },
@@ -75,6 +77,8 @@ const ownersAndGM = actor => game.users.filter(u => u.isGM || actor.testUserPerm
 export async function performRite(actor, rite) {
   if (!actor || !rite) return;
   const size = SIZES[rite.size] ?? SIZES.Major;
+  const time = rite.path && rite.size === "Great" ? "the whole day phase, and it works that night. It needs something rare too" : size.time;
+  if (rite.daily && !(await mayToday(actor, rite.daily, rite.daily))) return;
   const leads = [...new Set([...(rite.lead ?? ["wis"]), "wis", "int", "cha", "power"])];
   const best = (rite.lead ?? ["wis"]).reduce((a, k) => statValue(actor, k) > statValue(actor, a) ? k : a, rite.lead?.[0] ?? "wis");
   const leadOpts = leads.map(k => `<option value="${k}" ${k === best ? "selected" : ""}>${statLabel(k)} (${statValue(actor, k)})</option>`).join("");
@@ -84,7 +88,7 @@ export async function performRite(actor, rite) {
     <p class="hm-rite-tag">${esc(rite.trad)} · <b>${esc(rite.size)}</b></p>
     <p>${esc(rite.effect)}</p>
     <p><b>Needs:</b> ${esc(rite.needs)}</p>
-    <p><b>When and how:</b> it takes ${size.time}${size.mod ? `, at ${size.mod}` : ", with no penalty"}. ${esc(rite.who)} One person leads and rolls; everyone helping adds +1 (up to +5) and must stay in the circle. ${esc(rite.cost)}</p>
+    <p><b>When and how:</b> it takes ${time}${size.mod ? `, at ${size.mod}` : ", with no penalty"}. ${esc(rite.who)} One person leads and rolls; everyone helping adds +1 (up to +5) and must stay in the circle. ${esc(rite.cost)}</p>
     <p class="hint">Margin 5 or more: it lasts to the next dawn too. Fail: the ingredients are spent. Fail by 5+ or roll a 20: it goes wrong. Break the circle and it fails, which is also how you stop an enemy's rite.</p>
     <hr>
     <div class="form-group"><label>Led on</label><div class="form-fields"><select name="lead">${leadOpts}</select></div></div>
@@ -121,6 +125,12 @@ export async function performRite(actor, rite) {
   if (r.complication) lines.push(`<p class="hm-warn"><b>It goes wrong.</b> The GM says how.</p>`);
   if (rite.drain && res.drain) { upd["system.power.value"] = Math.max(0, (actor.system.power?.value ?? 0) - res.drain); lines.push(`<p>Power drained: <b>${res.drain}</b>. Every helper gains a Mark.</p>`); }
   if (rite.suspicion && r.success) { upd["system.suspicion"] = Math.max(0, (actor.system.suspicion ?? 0) + rite.suspicion); lines.push(`<p>Suspicion ${rite.suspicion}. The priest writes it down.</p>`); }
+  if (rite.marks && r.success) {
+    const now = afterShedding(actor, -rite.marks), had = actor.system.marks ?? 0;
+    if (now < had) { upd["system.marks"] = now; lines.push(`<p>Marks ${now - had}.</p>`); }
+    else if (had) lines.push(`<p>The Marks that are left are the price of the book, and stay.</p>`);
+  }
+  if (rite.daily && r.success && actor.isOwner) await doneToday(actor, rite.daily);
   if (!rite.lantern && !rite.path && !rite.drain) lines.push(`<p class="hm-hint">Hedge-craft: +1 Suspicion if the witchfinder sees.</p>`);
   if (!foundry.utils.isEmpty(upd) && actor.isOwner) await actor.update(upd);
   const msg = {
@@ -147,7 +157,7 @@ export async function usePathPower(actor, key, i) {
     position: { width: 430 },
     content: `<div class="hm-dialog hm-rite"><p class="hm-rite-tag">${esc(p.name)} · step ${i + 1}, ${esc(title)}</p>
       <p>${esc(ptext)}</p>${once ? `<p><b>${once}</b></p>` : ""}
-      <p class="hint">It takes your action and costs no Power. ${key === "lantern" ? "It goes dark if you've lied to a priest or used witchery since your last confession." : "Only you and the GM see this."}</p>
+      <p class="hint">It takes your action and costs no Power. ${key === "lantern" ? "It goes dark if you've lied to a priest, or used cunning-craft or a night rite, since your last confession. A gift you've confessed is allowed." : "Only you and the GM see this."}</p>
       <div class="form-group"><label>On whom, or how</label><div class="form-fields"><input type="text" name="note" placeholder="e.g. the risen at the North Gate"></div></div></div>`,
     rejectClose: false,
     buttons: [

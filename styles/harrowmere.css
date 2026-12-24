@@ -288,3 +288,6 @@
 .hm-ware-cost { font-size: 12px; white-space: nowrap; }
 .hm-ware button { width: auto; line-height: 1.3; padding: 0 6px; flex: none; }
 .hm-ware.poor { opacity: .55; }
+.hm-acts { border-top: 1px solid var(--hm-line); padding: 4px 0; }
+.hm-acts button { width: auto; display: inline-block; line-height: 1.4; min-height: 0; height: auto; padding: 1px 6px; margin: 2px 2px 0 0; font-size: 12px; white-space: normal; text-align: left; }
+.hm-turn-back { margin: 6px 0 0; text-align: right; font-size: 12px; }

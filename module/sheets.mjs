@@ -2,7 +2,8 @@ import { HM } from "./config.mjs";
 import { reloadRounds, reloadLabel } from "./reload.mjs";
 import { quickStart } from "./quickstart.mjs";
 import { openKnacks } from "./knacks.mjs";
-import { pathContext, takeStep } from "./paths.mjs";
+import { PATHS, pathContext, takeStep, turnBack } from "./paths.mjs";
+import { marksContext, wrestle, starve, passOn, doAct } from "./marks.mjs";
 import { openRites, performRite, pathRite, usePathPower } from "./rites.mjs";
 import { TownDay } from "./town.mjs";
 import { CHOICES, choiceOptions, applyChoice, scarContext, addScar, removeScar, rankFor } from "./choices.mjs";
@@ -173,7 +174,8 @@ export class VillagerSheet extends HarrowmereActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["villager"],
     position: { width: 720, height: 860 },
-    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep, removeScar: VillagerSheet.#onRemoveScar, nights: VillagerSheet.#onNights, dying: VillagerSheet.#onDying, stabilise: VillagerSheet.#onStabilise, rites: VillagerSheet.#onRites, pathRite: VillagerSheet.#onPathRite, pathPower: VillagerSheet.#onPathPower, town: VillagerSheet.#onTown }
+    actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep, removeScar: VillagerSheet.#onRemoveScar, nights: VillagerSheet.#onNights, dying: VillagerSheet.#onDying, stabilise: VillagerSheet.#onStabilise, rites: VillagerSheet.#onRites, pathRite: VillagerSheet.#onPathRite, pathPower: VillagerSheet.#onPathPower, town: VillagerSheet.#onTown,
+      wrestle: VillagerSheet.#onWrestle, starve: VillagerSheet.#onStarve, passOn: VillagerSheet.#onPassOn, act: VillagerSheet.#onAct, turnBack: VillagerSheet.#onTurnBack }
   };
 
   static PARTS = { sheet: { template: "systems/harrowmere/templates/villager.hbs", scrollable: [".hm-body"] } };
@@ -203,6 +205,14 @@ export class VillagerSheet extends HarrowmereActorSheet {
   static #onRites() { return openRites(this.document); }
   static #onPathRite(event, target) { return performRite(this.document, pathRite(this.document.system.path, Number(target.dataset.step))); }
   static #onPathPower(event, target) { return usePathPower(this.document, this.document.system.path, Number(target.dataset.step)); }
+  static #onWrestle() { if (this.isEditable) return wrestle(this.document); }
+  static #onStarve() { if (this.isEditable) return starve(this.document); }
+  static #onPassOn() { if (this.isEditable) return passOn(this.document); }
+  static #onTurnBack() { if (this.isEditable) return turnBack(this.document); }
+  static #onAct(event, target) {
+    const i = Number(target.dataset.act);
+    if (this.isEditable) return doAct(this.document, i, PATHS[this.document.system.path].acts[i]);
+  }
   static #onTown() { return TownDay.open(this.document.id); }
   static #onKnacks() { if (this.isEditable) return openKnacks(this.document); }
   static async #onTakeStep(event, target) {
@@ -249,7 +259,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
       gear: of("gear"),
       ranks: HM.ranks, paths: HM.paths, blank: items.length === 0,
       down: actor.system.wounds.value === 4, stable: !!actor.getFlag("harrowmere", "stable"),
-      pathInfo: pathContext(actor), scars: scarContext(actor),
+      pathInfo: pathContext(actor), marks: marksContext(actor), pathLocked: !!actor.system.path && !game.user.isGM, scars: scarContext(actor),
       choice: Object.fromEntries(Object.keys(CHOICES).map(k => [k, choiceOptions(k, actor.system[k])])),
       ...ladderContext(actor)
     });

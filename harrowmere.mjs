@@ -17,6 +17,7 @@ import { Muster, Warband, registerWarbandSettings } from "./module/warband.mjs";
 import { TownDay, Town, registerTownSettings } from "./module/town.mjs";
 import { DefencePalette, Defences, registerDefenceHooks } from "./module/defences.mjs";
 import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
+import { registerMarkHooks, registerMarkSocket, registerPathWording, updatePathWording } from "./module/marks.mjs";
 import { lootTheFallen, giveForbidden, registerLootSocket } from "./module/loot.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
@@ -53,6 +54,7 @@ Hooks.once("init", () => {
   registerWarbandSettings();
   registerMoneyWording();
   registerReloadWording();
+  registerPathWording();
   registerExpeditionSettings();
   registerArtSettings();
   registerDefenceHooks();
@@ -60,6 +62,7 @@ Hooks.once("init", () => {
   game.settings.register(HM.id, "battleMap", { scope: "world", config: false, type: Boolean, default: false });
   registerChatListeners();
   registerLedgerHooks();
+  registerMarkHooks();
   registerHotbar();
   game.settings.register(HM.id, "setupDone", { scope: "world", config: false, type: Boolean, default: false });
 
@@ -89,6 +92,7 @@ Hooks.once("ready", async () => {
   registerSocket();
   registerPathSocket();
   registerLootSocket();
+  registerMarkSocket();
   migrateArtIfNeeded();
   // Worlds set up before the battle map existed get it once, next to their old scene.
   if (game.user.isGM && game.users.activeGM?.id === game.user.id && game.settings.get(HM.id, "setupDone") && !game.settings.get(HM.id, "battleMap")) {
@@ -109,6 +113,7 @@ Hooks.once("ready", async () => {
   }
   await updateMoneyWording();
   await updateReloadWording();
+  await updatePathWording();
   await importExpeditionJournals();
   await updateExpeditionPages();
 });
