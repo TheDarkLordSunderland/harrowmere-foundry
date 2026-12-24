@@ -20,6 +20,7 @@ import { DefencePalette, Defences, registerDefenceHooks } from "./module/defence
 import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
 import { registerRulesWording, updateRulesWording } from "./module/rules-wording.mjs";
 import { registerMarkHooks, registerMarkSocket, registerPathWording, updatePathWording } from "./module/marks.mjs";
+import { Ballad, BalladSheet, registerBalladHooks } from "./module/ballad.mjs";
 import { campaignButton, CampaignGuide, beginAdventure, resetAdventure, registerCampaignSettings, registerCampaignSocket } from "./module/campaign.mjs";
 import { lootTheFallen, giveForbidden, registerLootSocket } from "./module/loot.mjs";
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
@@ -65,6 +66,7 @@ Hooks.once("init", () => {
   registerDefenceHooks();
   registerTownSettings();
   registerCampaignSettings();
+  registerBalladHooks();
   game.settings.register(HM.id, "battleMap", { scope: "world", config: false, type: Boolean, default: false });
   registerChatListeners();
   registerLedgerHooks();
@@ -85,7 +87,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected, campaign: campaignButton, openCampaign: () => CampaignGuide.open(), beginAdventure, resetAdventure };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected, campaign: campaignButton, openCampaign: () => CampaignGuide.open(), beginAdventure, resetAdventure, ballad: Ballad, openBallad: () => BalladSheet.open() };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -145,6 +147,10 @@ Hooks.on("getSceneControlButtons", controls => {
     name: "hmAttune", title: "Attune the selected villager to a path", icon: "fa-solid fa-book-skull", button: true,
     visible: game.user.isGM, order: 100, onChange: () => attuneSelected(), onClick: () => attuneSelected()
   };
+  const balladTool = {
+    name: "hmBallad", title: "The Ballad of Harrowmere: the song sheet", icon: "fa-solid fa-music", button: true,
+    visible: true, order: 105, onChange: () => BalladSheet.open(), onClick: () => BalladSheet.open()
+  };
   const campTool = {
     name: "hmCampaign", title: "The campaign: begin the adventure, follow it scene by scene, or reset it", icon: "fa-solid fa-book-open", button: true,
     visible: game.user.isGM, order: 99, onChange: () => campaignButton(), onClick: () => campaignButton()
@@ -158,10 +164,10 @@ Hooks.on("getSceneControlButtons", controls => {
     visible: game.user.isGM, order: 104, onChange: () => giveForbidden(), onClick: () => giveForbidden()
   };
   try {
-    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool, townTool, lootTool, forbidTool, campTool);
+    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool, townTool, lootTool, forbidTool, campTool, balladTool);
     else {
       const t = controls.tokens ?? controls.token;
-      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; t.tools.hmTown = townTool; t.tools.hmLoot = lootTool; t.tools.hmForbidden = forbidTool; t.tools.hmCampaign = campTool; }
+      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; t.tools.hmTown = townTool; t.tools.hmLoot = lootTool; t.tools.hmForbidden = forbidTool; t.tools.hmCampaign = campTool; t.tools.hmBallad = balladTool; }
     }
   } catch (err) { console.warn("Harrowmere | could not add the siege board button", err); }
 });

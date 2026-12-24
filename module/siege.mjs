@@ -143,6 +143,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       clockAdd: SiegeBoard.#onClockAdd,
       placeAdd: SiegeBoard.#onPlaceAdd,
       balladAdd: SiegeBoard.#onBalladAdd,
+      songSheet: () => game.harrowmere.openBallad(),
       balladDelete: SiegeBoard.#onBalladDelete,
       schemes: SiegeBoard.#onSchemes,
       warboss: SiegeBoard.#onWarboss,
@@ -415,9 +416,9 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       if (ranked.length) notes.push(ranked.join(". ") + ".");
       if (improve.length) notes.push(`Three deeds, so an improvement now: ${improve.join(", ")}.`);
       if (villagers.some(a => a.system.nights >= 3)) notes.push("Third night survived: a villager with Standing 14+ can be named Captain of the Gate by the council.");
-      s.ballad.forEach(b => b.used = true);
+      s.ballad.forEach(b => { b.used = true; b.sealed = true; });
       s.ballad.push({ night: from, villager: "", line: "", used: false });
-      notes.push(`The table writes a line of the Ballad for ${from}. That villager gets one reroll before the next dawn.`);
+      notes.push(`The table writes a line of the Ballad for ${from} on the song sheet (anyone can write it). That villager gets one reroll before the next dawn.`);
       if (from === "Night 4" && !s.fire) notes.push("The tower fire was out at the end of Night 4: the army turns back.");
     } else if (!s.fire) {
       s.courage = Math.max(0, s.courage - 2);

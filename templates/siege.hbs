@@ -110,8 +110,8 @@
   </div>
   {{/if}}
 
-  <h3 class="hm-h">The Ballad of Harrowmere {{#if gm}}<a class="hm-add" data-action="balladAdd" title="Add a line"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
-  <p class="hm-hint">At dawn after each night, the table picks the best deed and writes one line of the song. That villager gets one reroll before the next dawn.</p>
+  <h3 class="hm-h">The Ballad of Harrowmere <a class="hm-add" data-action="songSheet" title="Open the song sheet: everyone can write the night's verse"><i class="fa-solid fa-music"></i></a> {{#if gm}}<a class="hm-add" data-action="balladAdd" title="Add a line"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+  <p class="hm-hint">At dawn after each night, the table picks the best deed and writes one line of the song on the song sheet (the music note). That villager gets one reroll before the next dawn.</p>
   <ol class="hm-ballad">
     {{#each ballad}}
     <li>

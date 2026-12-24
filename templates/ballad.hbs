@@ -1,0 +1,49 @@
+<div class="hm-song">
+  <header class="hm-song-head">
+    <div class="hm-song-notes"><i class="fa-solid fa-music"></i></div>
+    <h1>The Ballad of Harrowmere</h1>
+    <p class="hm-song-sub">At dawn after each night, the table picks the best deed and writes one verse. Whoever is sung of gets one reroll before the next dawn.</p>
+  </header>
+
+  <ol class="hm-verses">
+    {{#each rows}}
+    <li class="hm-verse {{#if open}}open{{else}}sealed{{/if}}" data-i="{{i}}">
+      <div class="hm-verse-head">
+        <span class="hm-verse-num">{{num}}</span>
+        {{#if ../gm}}
+        <input class="hm-verse-night" type="text" data-verse-field="night" value="{{night}}" placeholder="Night">
+        {{else}}
+        <span class="hm-verse-night">{{night}}</span>
+        {{/if}}
+        {{#if open}}<span class="hm-verse-tag"><i class="fa-solid fa-feather"></i> open for writing</span>{{else}}<span class="hm-verse-tag" title="Sealed at dawn"><i class="fa-solid fa-stamp"></i> sealed</span>{{/if}}
+        {{#if ../gm}}
+        <a class="hm-verse-ctl" data-action="seal" title="{{#if open}}Seal this verse{{else}}Open it again for the players{{/if}}"><i class="fa-solid {{#if open}}fa-lock{{else}}fa-lock-open{{/if}}"></i></a>
+        <a class="hm-verse-ctl" data-action="del" title="Strike it out"><i class="fa-solid fa-trash"></i></a>
+        {{/if}}
+      </div>
+      {{#if edit}}
+      <textarea class="hm-verse-line" data-verse-field="line" rows="2" placeholder="Write the line of the song: who did what, and how it should be remembered.">{{line}}</textarea>
+      <div class="hm-verse-foot">
+        <label>Sung of <input class="hm-verse-who" type="text" list="hm-ballad-villagers" data-verse-field="villager" value="{{villager}}" placeholder="Villager"></label>
+        <label class="hm-verse-used"><input type="checkbox" data-verse-used {{checked used}}> reroll used</label>
+      </div>
+      {{else}}
+      <p class="hm-verse-line">{{#if line}}{{line}}{{else}}<span class="hm-empty">(no line was written)</span>{{/if}}</p>
+      <div class="hm-verse-foot">
+        {{#if villager}}<span class="hm-verse-who">for {{villager}}</span>{{/if}}
+        {{#if used}}<small>reroll used</small>{{/if}}
+      </div>
+      {{/if}}
+      {{#if by}}<small class="hm-verse-by">written down by {{by}}</small>{{/if}}
+    </li>
+    {{else}}
+    <li class="hm-verse hm-empty">No verses yet. The first is written at the dawn after Night 1.</li>
+    {{/each}}
+  </ol>
+  <datalist id="hm-ballad-villagers">{{#each villagers}}<option value="{{this}}"></option>{{/each}}</datalist>
+
+  <footer class="hm-song-foot">
+    {{#if canAdd}}<button type="button" data-action="add"><i class="fa-solid fa-plus"></i> Start a verse</button>{{/if}}
+    <button type="button" data-action="sing" {{#unless written}}disabled{{/unless}}><i class="fa-solid fa-bullhorn"></i> Sing it in chat</button>
+  </footer>
+</div>

@@ -349,11 +349,10 @@ export class CampaignGuide extends HandlebarsApplicationMixin(ApplicationV2) {
     ui.notifications.info(`Courage ${st.courage ?? -1}.`);
   }
   static async #onBallad() {
-    const s = game.settings.get(HM.id, "siege");
-    const lines = (s.ballad ?? []).filter(b => b.line);
-    if (!lines.length) return ui.notifications.warn("The Ballad has no lines yet. Write them on the siege board.");
-    return ChatMessage.create({ speaker: { alias: "Harrowmere" }, content: `<div class="hm-roll hm-card hm-story"><header><h3>The Ballad of Harrowmere</h3></header>${lines.map(b => `<p><i>${esc(b.line)}</i><br><small>${esc(b.night)}${b.villager ? `, ${esc(b.villager)}` : ""}</small></p>`).join("")}</div>` });
+    game.harrowmere.openBallad();
+    return game.harrowmere.ballad.sing();
   }
+
 
   _onRender(context, options) {
     super._onRender?.(context, options);

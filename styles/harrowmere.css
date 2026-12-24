@@ -326,3 +326,29 @@
 .hm-danger { color: #8b1a1a; width: auto; }
 .hm-story h2 { border: none; }
 .hm-story p { font-style: italic; }
+
+/* The Ballad song sheet */
+.hm-songsheet .window-content { padding: 0; background: #efe4c8 radial-gradient(ellipse at top, #f7efd9 0%, #e8d9b4 70%, #d9c596 100%); color: #2c2116; }
+.hm-song { padding: 18px 26px 12px; font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; height: 100%; overflow-y: auto; }
+.hm-song-head { text-align: center; border-bottom: 2px double #8a6d3b; margin-bottom: 12px; padding-bottom: 8px; }
+.hm-song-head h1 { font-size: 26px; margin: 2px 0; border: none; font-variant: small-caps; letter-spacing: 1px; color: #4a2f17; }
+.hm-song-notes { color: #8a6d3b; font-size: 18px; }
+.hm-song-sub { font-style: italic; font-size: 12px; color: #5a4630; margin: 0; }
+.hm-verses { list-style: none; margin: 0; padding: 0; }
+.hm-verse { padding: 8px 4px 10px; border-bottom: 1px dashed #b89f6e; }
+.hm-verse.open { background: rgba(255, 250, 230, .55); border-left: 3px solid #a8742a; padding-left: 8px; }
+.hm-verse-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.hm-verse-num { font-size: 22px; font-weight: bold; color: #7a1f12; width: 26px; text-align: center; }
+.hm-verse-night { font-variant: small-caps; font-weight: bold; color: #4a2f17; }
+input.hm-verse-night { width: 110px; flex: none; }
+.hm-verse-tag { font-size: 11px; color: #7a6040; margin-left: auto; }
+.hm-verse-ctl { color: #5a4630; }
+.hm-song textarea.hm-verse-line { width: 100%; font-family: inherit; font-style: italic; font-size: 16px; background: rgba(255, 255, 255, .5); border: 1px solid #b89f6e; color: #2c2116; resize: vertical; }
+.hm-song p.hm-verse-line { font-style: italic; font-size: 17px; margin: 0 0 2px 34px; line-height: 1.35; }
+.hm-verse-foot { display: flex; align-items: center; gap: 14px; margin-left: 34px; font-size: 12px; }
+.hm-verse.open .hm-verse-foot { margin-left: 0; }
+.hm-verse-foot label { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+input.hm-verse-who { width: 170px; }
+.hm-verse-by { display: block; text-align: right; color: #7a6040; font-size: 10px; }
+.hm-song-foot { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.hm-song-foot button { flex: 0 1 auto; }
