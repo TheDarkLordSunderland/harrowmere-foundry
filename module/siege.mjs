@@ -158,6 +158,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       ledger: () => Ledger.open(),
       town: () => game.harrowmere.openTown(),
       campaign: () => game.harrowmere.campaign(),
+      gmHotbar: () => game.harrowmere.offerGmMacros(),
       loot: () => game.harrowmere.lootTheFallen(),
       forbidden: () => game.harrowmere.giveForbidden(),
       seatWarboss: () => seatWarboss(),

@@ -16,6 +16,9 @@ Token icons are from [game-icons.net](https://game-icons.net), licensed under [C
 - **Skoll**: burning-skull, cultist, gas-mask, goat, mounted-knight, musket, skeleton, winchester-rifle
 - **Zajkonur**: skull-with-syringe
 
+## GM macro icons
+The hotbar macro icons in assets/macros are also from game-icons.net (CC BY 3.0), recoloured and framed: **Lorc**: open-book, stone-tower, sun, crossed-swords, lantern-flame, swap-bag, evil-book, quill-ink. **Delapouite**: harp, farmer.
+
 ## Portraits of people
 The portraits on the tokens for townsfolk, soldiers and other people are cropped from prints in the [Rijksmuseum](https://www.rijksmuseum.nl) collection, Amsterdam. The prints are in the public domain and the museum releases its images under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), so no attribution is required; they are credited here anyway. Monsters keep their game-icons.net icons.
 

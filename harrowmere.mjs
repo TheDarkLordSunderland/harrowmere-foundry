@@ -20,6 +20,7 @@ import { DefencePalette, Defences, registerDefenceHooks } from "./module/defence
 import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
 import { registerRulesWording, updateRulesWording } from "./module/rules-wording.mjs";
 import { registerMarkHooks, registerMarkSocket, registerPathWording, updatePathWording } from "./module/marks.mjs";
+import { newVillager, placeGmMacros, offerGmMacros, setupGmHotbar } from "./module/gm-macros.mjs";
 import { Ballad, BalladSheet, registerBalladHooks } from "./module/ballad.mjs";
 import { campaignButton, CampaignGuide, beginAdventure, resetAdventure, registerCampaignSettings, registerCampaignSocket } from "./module/campaign.mjs";
 import { lootTheFallen, giveForbidden, registerLootSocket } from "./module/loot.mjs";
@@ -87,7 +88,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected, campaign: campaignButton, openCampaign: () => CampaignGuide.open(), beginAdventure, resetAdventure, ballad: Ballad, openBallad: () => BalladSheet.open() };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected, campaign: campaignButton, openCampaign: () => CampaignGuide.open(), beginAdventure, resetAdventure, ballad: Ballad, openBallad: () => BalladSheet.open(), newVillager, placeGmMacros, offerGmMacros };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -124,6 +125,7 @@ Hooks.once("ready", async () => {
   await updateReloadWording();
   await updatePathWording();
   await updateRulesWording();
+  await setupGmHotbar();
   await tagExistingWorld();
   await importExpeditionJournals();
   await updateExpeditionPages();
