@@ -1,8 +1,8 @@
 <div class="hm-town-body">
   <nav class="hm-town-tabs">
-    <a class="{{#if (hmEq tab "plans")}}active{{/if}}" data-action="tab" data-tab="plans"><i class="fa-solid fa-sun"></i> The day's plans</a>
-    <a class="{{#if (hmEq tab "market")}}active{{/if}}" data-action="tab" data-tab="market"><i class="fa-solid fa-scale-balanced"></i> The market</a>
-    <a class="{{#if (hmEq tab "sell")}}active{{/if}}" data-action="tab" data-tab="sell"><i class="fa-solid fa-sack-dollar"></i> Sell or hand in</a>
+    <a class="{{#if (hmEq tab "plans")}}active{{/if}}" data-action="townTab" data-tab="plans"><i class="fa-solid fa-sun"></i> The day's plans</a>
+    <a class="{{#if (hmEq tab "market")}}active{{/if}}" data-action="townTab" data-tab="market"><i class="fa-solid fa-scale-balanced"></i> The market</a>
+    <a class="{{#if (hmEq tab "sell")}}active{{/if}}" data-action="townTab" data-tab="sell"><i class="fa-solid fa-sack-dollar"></i> Sell or hand in</a>
     <span class="hm-town-phase">{{#if night}}<i class="fa-solid fa-moon"></i> {{phase}}: planning for {{day}}{{else}}<i class="fa-solid fa-sun"></i> {{day}}{{/if}} · Stores {{stores}}</span>
   </nav>
 

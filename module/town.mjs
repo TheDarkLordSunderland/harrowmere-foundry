@@ -240,7 +240,7 @@ export class TownDay extends HandlebarsApplicationMixin(ApplicationV2) {
     window: { title: "Harrowmere by day", icon: "fa-solid fa-sun", resizable: true },
     position: { width: 760, height: 760 },
     actions: {
-      tab: TownDay.#onTab, buy: TownDay.#onBuy, rollPlan: TownDay.#onRollPlan, announce: TownDay.#onAnnounce,
+      townTab: TownDay.#onTab, buy: TownDay.#onBuy, rollPlan: TownDay.#onRollPlan, announce: TownDay.#onAnnounce,
       announceAll: TownDay.#onAnnounceAll, sell: TownDay.#onSell, clearPlans: TownDay.#onClear, resolve: TownDay.#onResolve, clearPlan: TownDay.#onClearPlan
     }
   };
