@@ -264,8 +264,10 @@
 .hm-picklist .hm-pick small { margin-left: auto; opacity: .7; }
 
 /* Harrowmere by day */
-.hm-town-body { padding: 6px 10px; display: flex; flex-direction: column; gap: 6px; }
-.hm-town-tabs { display: flex; gap: 10px; align-items: center; border-bottom: 1px solid rgba(0,0,0,.2); padding-bottom: 4px; }
+.hm-town .window-content { padding: 0; overflow: hidden; }
+.hm-town-body { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 6px; height: 100%; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.hm-town-body > * { flex-shrink: 0; }
+.hm-town-tabs { display: flex; gap: 10px; align-items: center; border-bottom: 1px solid rgba(0,0,0,.2); padding: 6px 0 4px; position: sticky; top: 0; z-index: 2; background: var(--hm-paper, #f4efe4); }
 .hm-town-tabs a { padding: 2px 8px; border-radius: 3px; }
 .hm-town-tabs a.active { background: #7a5230; color: #fff; }
 .hm-town-phase { margin-left: auto; font-size: 12px; opacity: .8; }

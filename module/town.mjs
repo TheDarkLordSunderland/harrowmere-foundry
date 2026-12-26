@@ -244,7 +244,7 @@ export class TownDay extends HandlebarsApplicationMixin(ApplicationV2) {
       announceAll: TownDay.#onAnnounceAll, sell: TownDay.#onSell, clearPlans: TownDay.#onClear, resolve: TownDay.#onResolve, clearPlan: TownDay.#onClearPlan
     }
   };
-  static PARTS = { body: { template: "systems/harrowmere/templates/town.hbs" } };
+  static PARTS = { body: { template: "systems/harrowmere/templates/town.hbs", scrollable: [".hm-town-body"] } };
 
   tab = "plans";
   buyerId = null;
