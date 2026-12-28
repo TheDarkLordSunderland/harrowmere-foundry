@@ -1,0 +1,117 @@
+{
+ "_id": "CmRkBdFBl5fw0Bzz",
+ "name": "Loot: Bandits and rebels",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p><b>Looting the dead.</b> Everyone who spends the lull searching gets one find from this table. Wisdom margin 5+: a second find, or one from Odd finds.</p><p><b>The catch:</b> Some of it belongs to people in town, and they'll know it.</p><p>Loot the fallen (key 7) rolls these for you and puts the finds on the sheets.</p>",
+ "results": [
+  {
+   "_id": "nEAEdYpgZAAdmCVx",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!CmRkBdFBl5fw0Bzz.nEAEdYpgZAAdmCVx",
+   "type": "document",
+   "name": "Hunting carbine",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.IHjFSiI815YTAQ05"
+  },
+  {
+   "_id": "DzC8JK4cAr3lOaPj",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!CmRkBdFBl5fw0Bzz.DzC8JK4cAr3lOaPj",
+   "type": "text",
+   "name": "A purse",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 1d6]] silver coins.</p>"
+  },
+  {
+   "_id": "pfv99Pzp7qVUD7WH",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!CmRkBdFBl5fw0Bzz.pfv99Pzp7qVUD7WH",
+   "type": "document",
+   "name": "Buff coat",
+   "img": "icons/svg/shield.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.FCpNu5rTMQBQHhPr"
+  },
+  {
+   "_id": "i32DPwxeNw2NnVOd",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!CmRkBdFBl5fw0Bzz.i32DPwxeNw2NnVOd",
+   "type": "document",
+   "name": "Powder and shot",
+   "img": "icons/svg/item-bag.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.QibHHUvGZ2H92lyW"
+  },
+  {
+   "_id": "lB3k0Zk0dJSaQZPw",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!CmRkBdFBl5fw0Bzz.lB3k0Zk0dJSaQZPw",
+   "type": "text",
+   "name": "A wanted poster with a familiar face",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "SMlPmDF2kmydVrxZ",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!CmRkBdFBl5fw0Bzz.SMlPmDF2kmydVrxZ",
+   "type": "document",
+   "name": "Rations",
+   "img": "icons/svg/item-bag.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.DtZ30ZShsHmXzqF6"
+  }
+ ],
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!CmRkBdFBl5fw0Bzz"
+}

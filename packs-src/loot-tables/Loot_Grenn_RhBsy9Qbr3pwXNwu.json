@@ -1,0 +1,113 @@
+{
+ "_id": "RhBsy9Qbr3pwXNwu",
+ "name": "Loot: Grenn",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p><b>Looting the dead.</b> Everyone who spends the lull searching gets one find from this table. Wisdom margin 5+: a second find, or one from Odd finds.</p><p><b>The catch:</b> Grenn weapons are huge: -2 unless Strength 9+. Their muskets misfire on 17+.</p><p>Loot the fallen (key 7) rolls these for you and puts the finds on the sheets.</p>",
+ "results": [
+  {
+   "_id": "YtUc9NLCLpHLfrs5",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!RhBsy9Qbr3pwXNwu.YtUc9NLCLpHLfrs5",
+   "type": "text",
+   "name": "Grenn choppa (W2K)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>A weapon: W2K.</p>"
+  },
+  {
+   "_id": "XidSiwyTpZEpqDA8",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!RhBsy9Qbr3pwXNwu.XidSiwyTpZEpqDA8",
+   "type": "text",
+   "name": "Looted musket (M3K, misfires on 17+)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>A weapon: M3K, armour-piercing.</p>"
+  },
+  {
+   "_id": "3RP2XKHytMWJAKZB",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!RhBsy9Qbr3pwXNwu.3RP2XKHytMWJAKZB",
+   "type": "text",
+   "name": "Crude Grenn plate (armour 2, -2 to move quietly)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "mkSNk3JxLMk9EHta",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!RhBsy9Qbr3pwXNwu.mkSNk3JxLMk9EHta",
+   "type": "text",
+   "name": "Shiny junk: buttons and a cow-bell",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "mz0Tu6tBllbeGhpF",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!RhBsy9Qbr3pwXNwu.mz0Tu6tBllbeGhpF",
+   "type": "text",
+   "name": "An officer's gorget",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 1]] silver coins.</p>"
+  },
+  {
+   "_id": "kPak6zpospO9BX1t",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!RhBsy9Qbr3pwXNwu.kPak6zpospO9BX1t",
+   "type": "text",
+   "name": "A string of teeth, some of them human",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  }
+ ],
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!RhBsy9Qbr3pwXNwu"
+}

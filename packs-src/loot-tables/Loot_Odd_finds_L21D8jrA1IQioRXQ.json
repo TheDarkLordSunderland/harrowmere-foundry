@@ -1,0 +1,113 @@
+{
+ "_id": "L21D8jrA1IQioRXQ",
+ "name": "Loot: Odd finds",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p>For Wisdom margin 5+ when looting, or a quiet moment searching the town.</p>",
+ "results": [
+  {
+   "_id": "OSaHucQWavD7tSwq",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!L21D8jrA1IQioRXQ.OSaHucQWavD7tSwq",
+   "type": "text",
+   "name": "A letter from home, unsent",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "4FI0RBDNdjMVYfJO",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!L21D8jrA1IQioRXQ.4FI0RBDNdjMVYfJO",
+   "type": "text",
+   "name": "A Lantern medal, on a Hornkin of all things",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "eluB74rQDhKcUnib",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!L21D8jrA1IQioRXQ.eluB74rQDhKcUnib",
+   "type": "text",
+   "name": "A map of the Rim with the Breach marked before it happened",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "T3zz1iDKqwxYt0oM",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!L21D8jrA1IQioRXQ.T3zz1iDKqwxYt0oM",
+   "type": "text",
+   "name": "A key to a house in Harrowmere",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "Z2Em9FJBx5LhYz54",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!L21D8jrA1IQioRXQ.Z2Em9FJBx5LhYz54",
+   "type": "text",
+   "name": "A two-headed bird on an old coin",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "yYksNEt7hdyqt1N8",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!L21D8jrA1IQioRXQ.yYksNEt7hdyqt1N8",
+   "type": "text",
+   "name": "Something still alive in a sack",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  }
+ ],
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 1100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!L21D8jrA1IQioRXQ"
+}

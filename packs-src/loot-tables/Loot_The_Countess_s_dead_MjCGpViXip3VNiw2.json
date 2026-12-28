@@ -1,0 +1,177 @@
+{
+ "_id": "MjCGpViXip3VNiw2",
+ "name": "Loot: The Countess's dead",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p><b>Looting the dead.</b> Everyone who spends the lull searching gets one find from this table. Wisdom margin 5+: a second find, or one from Odd finds.</p><p><b>The catch:</b> The coins are cursed: whoever spends them gains a Mark at the next new moon, unless a Lantern priest blesses them first. Most of their blades are cursed too.</p><p>Loot the fallen (key 7) rolls these for you and puts the finds on the sheets.</p>",
+ "results": [
+  {
+   "_id": "3APq8hoPrGjqZUf6",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.3APq8hoPrGjqZUf6",
+   "type": "text",
+   "name": "An old ring",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "v4ivP8DAHbGQShxv",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.v4ivP8DAHbGQShxv",
+   "type": "text",
+   "name": "A rotted sword (W4M, breaks on a 20)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>A weapon: W4M.</p>"
+  },
+  {
+   "_id": "YmcJUetgJAfRSW2L",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.YmcJUetgJAfRSW2L",
+   "type": "text",
+   "name": "Coins from a reign no one remembers",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 1d6]] silver coins.</p>"
+  },
+  {
+   "_id": "tSzRK4ARAHk69f5E",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.tSzRK4ARAHk69f5E",
+   "type": "text",
+   "name": "Coins from a reign no one remembers",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 1d6]] silver coins.</p>"
+  },
+  {
+   "_id": "vjuuFZjQNWOqGnZz",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.vjuuFZjQNWOqGnZz",
+   "type": "text",
+   "name": "A burial locket with someone's hair",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "jAo8GZv5arogTT0p",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.jAo8GZv5arogTT0p",
+   "type": "text",
+   "name": "An old ring",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "LUtNCEwD9NBFecQo",
+   "weight": 1,
+   "range": [
+    7,
+    7
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.LUtNCEwD9NBFecQo",
+   "type": "document",
+   "name": "Grave-cold sword",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.MnIwDFNu9QRlNE1C"
+  },
+  {
+   "_id": "DetNCREJqOUWwC9N",
+   "weight": 1,
+   "range": [
+    8,
+    8
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.DetNCREJqOUWwC9N",
+   "type": "document",
+   "name": "Fang-knife",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.59tFgDBsHSDWWeJp"
+  },
+  {
+   "_id": "1H2hcB3RNvUGAKcX",
+   "weight": 1,
+   "range": [
+    9,
+    9
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.1H2hcB3RNvUGAKcX",
+   "type": "document",
+   "name": "Court rapier",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.qByzImr9aPCe38mm"
+  },
+  {
+   "_id": "6JMwwmXAz9QtWhNb",
+   "weight": 1,
+   "range": [
+    10,
+    10
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!MjCGpViXip3VNiw2.6JMwwmXAz9QtWhNb",
+   "type": "document",
+   "name": "Barrow warden's sword",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.7x7xL6foPBrWYinu"
+  }
+ ],
+ "formula": "1d10",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!MjCGpViXip3VNiw2"
+}

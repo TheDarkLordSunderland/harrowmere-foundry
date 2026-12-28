@@ -1,0 +1,17 @@
+{
+ "_id": "FHRL26XIEW6ZY1Mb",
+ "name": "Raised by the villagers' rites",
+ "type": "Actor",
+ "folder": null,
+ "sorting": "m",
+ "sort": 9000,
+ "color": "#b8892b",
+ "flags": {},
+ "description": "",
+ "_key": "!folders!FHRL26XIEW6ZY1Mb",
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ }
+}

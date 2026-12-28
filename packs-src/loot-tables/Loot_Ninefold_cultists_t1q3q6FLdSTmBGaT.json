@@ -1,0 +1,114 @@
+{
+ "_id": "t1q3q6FLdSTmBGaT",
+ "name": "Loot: Ninefold cultists",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p><b>Looting the dead.</b> Everyone who spends the lull searching gets one find from this table. Wisdom margin 5+: a second find, or one from Odd finds.</p><p><b>The catch:</b> Spending their silver or wearing the cord is +1 Suspicion. The cord marks you as one of them to other cultists.</p><p>Loot the fallen (key 7) rolls these for you and puts the finds on the sheets.</p>",
+ "results": [
+  {
+   "_id": "dtzsAhP9c46X0YlP",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!t1q3q6FLdSTmBGaT.dtzsAhP9c46X0YlP",
+   "type": "text",
+   "name": "Good boots",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "8HmMPkhNlZIFkBPt",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!t1q3q6FLdSTmBGaT.8HmMPkhNlZIFkBPt",
+   "type": "document",
+   "name": "Wheellock pistol",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.nbVb4vesv14e928z"
+  },
+  {
+   "_id": "xb7t51L5VxVj3u9B",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!t1q3q6FLdSTmBGaT.xb7t51L5VxVj3u9B",
+   "type": "text",
+   "name": "Ordinary clothes that fit you",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "uKrHLESznJKxeAFZ",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!t1q3q6FLdSTmBGaT.uKrHLESznJKxeAFZ",
+   "type": "text",
+   "name": "Cultist silver",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 1d6]] silver coins.</p>"
+  },
+  {
+   "_id": "CNUBFIj7t95H9uMN",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!t1q3q6FLdSTmBGaT.CNUBFIj7t95H9uMN",
+   "type": "text",
+   "name": "A nine-knotted cord",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "vG3BJyAogn4Q1ydn",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!t1q3q6FLdSTmBGaT.vG3BJyAogn4Q1ydn",
+   "type": "text",
+   "name": "Silver coins with nine notches",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 1d6]] silver coins.</p>"
+  }
+ ],
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!t1q3q6FLdSTmBGaT"
+}

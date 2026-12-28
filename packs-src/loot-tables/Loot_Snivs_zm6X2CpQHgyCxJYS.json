@@ -1,0 +1,114 @@
+{
+ "_id": "zm6X2CpQHgyCxJYS",
+ "name": "Loot: Snivs",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p><b>Looting the dead.</b> Everyone who spends the lull searching gets one find from this table. Wisdom margin 5+: a second find, or one from Odd finds.</p><p><b>The catch:</b> Some of that powder is your own.</p><p>Loot the fallen (key 7) rolls these for you and puts the finds on the sheets.</p>",
+ "results": [
+  {
+   "_id": "FrV2x7DqFCCubpIg",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zm6X2CpQHgyCxJYS.FrV2x7DqFCCubpIg",
+   "type": "text",
+   "name": "Stolen powder (5 shots)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "AOk8k97qvABZ1eD5",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zm6X2CpQHgyCxJYS.AOk8k97qvABZ1eD5",
+   "type": "document",
+   "name": "Knife, dagger",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.KTgxRg2qjz6EPxYY"
+  },
+  {
+   "_id": "rCLETjVb2DBgv6B2",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zm6X2CpQHgyCxJYS.rCLETjVb2DBgv6B2",
+   "type": "text",
+   "name": "A fistful of stolen rings",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 1d3]] silver coins.</p>"
+  },
+  {
+   "_id": "OrmwEw381epE0Pt8",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zm6X2CpQHgyCxJYS.OrmwEw381epE0Pt8",
+   "type": "text",
+   "name": "A live rat in a sack",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "EJAs4hTjwdCfakjw",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zm6X2CpQHgyCxJYS.EJAs4hTjwdCfakjw",
+   "type": "text",
+   "name": "Stolen powder (5 shots)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "C5qUmlfQvmiAHciP",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zm6X2CpQHgyCxJYS.C5qUmlfQvmiAHciP",
+   "type": "text",
+   "name": "Somebody's good boots, too small for a Snivs",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  }
+ ],
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!zm6X2CpQHgyCxJYS"
+}

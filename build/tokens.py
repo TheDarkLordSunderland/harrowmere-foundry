@@ -38,6 +38,7 @@ M = {
  'Risen dead, mob': ('shambling-zombie', 'dead'), 'Grave-bats, swarm': ('evil-bat', 'dead'), 'Charmed thrall': ('puppet', 'dead'),
  'Her get': ('vampire-dracula', 'dead'), 'Countess Ysolde Varn': ('vampire-cape', 'dead'), 'The Pale Cavalier': ('black-knight-helm', 'dead'),
  'Bat-kin': ('bat-wing', 'dead'), 'Barrow knights, four': ('skeleton', 'dead'), 'The Weeping Bride': ('floating-ghost', 'dead'),
+ 'Raised fallen, band': ('shambling-zombie', 'pc'), 'The Grey Host, mob': ('tombstone', 'pc'), 'The Watchers, band': ('floating-ghost', 'holy'),
  'Ninefold cultist': ('cultist', 'cult'), 'Cultist': ('cultist', 'cult'), 'Brother Adalbert, Mouth of the Nine': ('hooded-assassin', 'cult'),
  'The Silver Tongue': ('double-face-mask', 'cult'), 'The Vessel': ('tentacles-skull', 'cult'), 'Brotherhood bandits, mob': ('bandit', 'cult'),
  'The Marked': ('tentacle-strike', 'cult'),

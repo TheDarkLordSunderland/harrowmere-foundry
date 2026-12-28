@@ -291,7 +291,8 @@
   "icon": "floating-ghost",
   "author": "delapouite",
   "used_for": [
-   "The Weeping Bride"
+   "The Weeping Bride",
+   "The Watchers, band"
   ]
  },
  {
@@ -641,7 +642,8 @@
   "icon": "shambling-zombie",
   "author": "delapouite",
   "used_for": [
-   "Risen dead, mob"
+   "Risen dead, mob",
+   "Raised fallen, band"
   ]
  },
  {
@@ -739,7 +741,8 @@
   "icon": "tombstone",
   "author": "lorc",
   "used_for": [
-   "prof: Gravedigger"
+   "prof: Gravedigger",
+   "The Grey Host, mob"
   ]
  },
  {

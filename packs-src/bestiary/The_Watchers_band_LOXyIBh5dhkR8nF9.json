@@ -1,0 +1,68 @@
+{
+ "_id": "LOXyIBh5dhkR8nF9",
+ "name": "The Watchers, band",
+ "type": "npc",
+ "img": "systems/harrowmere/assets/tokens/the-watchers-band.webp",
+ "system": {
+  "faction": "Called by a villager (Lantern Psalter)",
+  "attack": 10,
+  "damage": "W3K",
+  "ap": false,
+  "armour": 0,
+  "protection": 0,
+  "breaksAt": 6,
+  "ignore": 0,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Call the Watchers</b> (Lantern Psalter, Warden, Major rite): the spirits of Harrowmere's old defenders guard one gate for a night. A band, Attack 10, hurt only by witchery and blessed steel. Courage +1 while they stand. They fade at dawn (the dawn after next on margin 5+).</p><p><b>Damage:</b> Old spears and swords W3K. They stay at their gate.</p><p class=\"hm-hint\">The damage code W3K and \"never break\" are not in the rite: they're suggestions. Foundry also lets fire hurt them (its \"only fire, blessed weapons and witchery\" setting); rule that out at the table if you like.</p>",
+  "nature": "none",
+  "hurtBy": "witchery"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "FHRL26XIEW6ZY1Mb",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "The Watchers, band",
+  "actorLink": false,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/harrowmere/assets/tokens/the-watchers-band.webp"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!LOXyIBh5dhkR8nF9"
+}

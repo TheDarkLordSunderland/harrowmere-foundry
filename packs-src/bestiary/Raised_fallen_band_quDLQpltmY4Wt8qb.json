@@ -1,0 +1,68 @@
+{
+ "_id": "quDLQpltmY4Wt8qb",
+ "name": "Raised fallen, band",
+ "type": "npc",
+ "img": "systems/harrowmere/assets/tokens/raised-fallen-band.webp",
+ "system": {
+  "faction": "Raised by a villager (Liber Mortis)",
+  "attack": 8,
+  "damage": "W4M",
+  "ap": false,
+  "armour": 0,
+  "protection": 0,
+  "breaksAt": 6,
+  "ignore": 2,
+  "lives": 1,
+  "killsTaken": 0,
+  "mob": true,
+  "heldBack": false,
+  "cost": 0,
+  "wounds": {
+   "value": 0,
+   "max": 5
+  },
+  "stats": {
+   "str": 0,
+   "dex": 0,
+   "con": 0,
+   "int": 0,
+   "wis": 0,
+   "cha": 0,
+   "power": 0,
+   "stealth": 0
+  },
+  "notes": "<p><b>Raise the Fallen</b> (Liber Mortis, Bone-Caller, Major rite): up to six corpses rise as a band for one night. Attack 8, never break, feel nothing, then collapse at dawn (the dawn after next on margin 5+).</p><p><b>Damage:</b> Grasping and old weapons W4M.</p><p>Needs fouled ground (Foul the Ground) unless it's done in the churchyard. Courage -1 if townsfolk see them; -2 and Standing -3 if they're the town's own dead. Blessed weapons hit them one step harder.</p><p class=\"hm-hint\">The damage code W4M and \"feel nothing\" as ignoring Snafued and Wounded are not in the rite: they're suggestions.</p>",
+  "nature": "dead",
+  "hurtBy": "none"
+ },
+ "items": [],
+ "effects": [],
+ "folder": "FHRL26XIEW6ZY1Mb",
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "prototypeToken": {
+  "name": "Raised fallen, band",
+  "actorLink": false,
+  "disposition": 1,
+  "displayBars": 20,
+  "displayName": 30,
+  "bar1": {
+   "attribute": "wounds"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/harrowmere/assets/tokens/raised-fallen-band.webp"
+  }
+ },
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.0.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!actors!quDLQpltmY4Wt8qb"
+}

@@ -1,3 +1,4 @@
+import { summon } from "./summons.mjs";
 import { HM, damageStep, parseDamage, resolveHit } from "./config.mjs";
 import { reloadRounds } from "./reload.mjs";
 import { hitAgainst, defencesAgainst, natureOf, canHurt, hurtOnlyBy, asKind, isFire, HIT_KINDS, blessSelected } from "./tags.mjs";
@@ -472,6 +473,7 @@ export function registerChatListeners() {
       btn.addEventListener("click", ev => {
         ev.preventDefault();
         const a = btn.dataset.hmAction;
+        if (a === "summon") return summon(btn.dataset.rite, btn.dataset.caster, Number(btn.dataset.dawns) || 1);
         if (a === "bless") return blessSelected(Number(btn.dataset.dawns) || 1);
         if (a === "apply" || a === "apply-options" || a === "apply-choose") onApplyClick(message, a === "apply-options", a === "apply-choose");
       });

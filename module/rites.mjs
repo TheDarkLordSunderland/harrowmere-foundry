@@ -1,3 +1,4 @@
+import { summonButton } from "./summons.mjs";
 import { HM } from "./config.mjs";
 import { PATHS } from "./paths.mjs";
 import { rollCheck, rollGift } from "./rolls.mjs";
@@ -132,6 +133,7 @@ export async function performRite(actor, rite) {
     else if (had) lines.push(`<p>The Marks that are left are the price of the book, and stay.</p>`);
   }
   if (rite.daily && r.success && actor.isOwner) await doneToday(actor, rite.daily);
+  if (r.success) { const b = summonButton(rite, actor, r.margin); if (b) lines.push(b); }
   if (rite.key === "blessing" && r.success) lines.push(`<div class="hm-buttons"><button type="button" data-hm-action="bless" data-dawns="${r.margin >= 5 ? 2 : 1}"><i class="fa-solid fa-sun"></i> GM: bless the selected tokens' weapons</button></div>`);
   if (!rite.lantern && !rite.path && !rite.drain) lines.push(`<p class="hm-hint">Hedge-craft: +1 Suspicion if the witchfinder sees.</p>`);
   if (!foundry.utils.isEmpty(upd) && actor.isOwner) await actor.update(upd);

@@ -1,0 +1,132 @@
+{
+ "_id": "zGYnCTCHg2F5Cvni",
+ "name": "Loot: Gnawkin",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p><b>Looting the dead.</b> Everyone who spends the lull searching gets one find from this table. Wisdom margin 5+: a second find, or one from Odd finds.</p><p><b>The catch:</b> A tunnel map takes 1 off the Gnawkin clock. Carrying witchglass, or a weapon made with it, makes the Gnawkin hunt you.</p><p>Loot the fallen (key 7) rolls these for you and puts the finds on the sheets.</p>",
+ "results": [
+  {
+   "_id": "VfL4mlQkpL9rSu0V",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zGYnCTCHg2F5Cvni.VfL4mlQkpL9rSu0V",
+   "type": "text",
+   "name": "Strange Gnawkin tools",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "qekEYQgh6aTmXt2K",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zGYnCTCHg2F5Cvni.qekEYQgh6aTmXt2K",
+   "type": "text",
+   "name": "Poison-blade (W4M, poison)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>A weapon: W4M.</p>"
+  },
+  {
+   "_id": "lHkx596CSYrz8pD4",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zGYnCTCHg2F5Cvni.lHkx596CSYrz8pD4",
+   "type": "text",
+   "name": "A grubby map of the tunnels",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "yt2rFOVD5kRqGvrh",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zGYnCTCHg2F5Cvni.yt2rFOVD5kRqGvrh",
+   "type": "document",
+   "name": "Witchglass dagger",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.iDX6vy3GVF876Bqm"
+  },
+  {
+   "_id": "gJ2qd9RhGKDIorz9",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zGYnCTCHg2F5Cvni.gJ2qd9RhGKDIorz9",
+   "type": "document",
+   "name": "Overseer's hook-whip",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.BnLzYKjpnMHK6hvh"
+  },
+  {
+   "_id": "105qEaAwi4xq9DCZ",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zGYnCTCHg2F5Cvni.105qEaAwi4xq9DCZ",
+   "type": "document",
+   "name": "Witchglass pistol",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.QIPdFgnrJvz3m9Om"
+  },
+  {
+   "_id": "RhPYgDm1KnrUe68b",
+   "weight": 1,
+   "range": [
+    7,
+    7
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!zGYnCTCHg2F5Cvni.RhPYgDm1KnrUe68b",
+   "type": "document",
+   "name": "Witchglass shard",
+   "img": "icons/svg/item-bag.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.cmVs5ggbo6WjVv6T"
+  }
+ ],
+ "formula": "1d7",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!zGYnCTCHg2F5Cvni"
+}

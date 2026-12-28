@@ -1,0 +1,113 @@
+{
+ "_id": "9ATmX1L6YMheN3JK",
+ "name": "Loot: Grenn nob or boss",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p><b>Looting the dead.</b> Everyone who spends the lull searching gets one find from this table. Wisdom margin 5+: a second find, or one from Odd finds.</p><p><b>The catch:</b> Grenn come back for their banners.</p><p><b>GM only:</b> Taking a banner advances the Grenn clock 1.</p><p>Loot the fallen (key 7) rolls these for you and puts the finds on the sheets.</p>",
+ "results": [
+  {
+   "_id": "lSrYMxG8apJ7z0ka",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!9ATmX1L6YMheN3JK.lSrYMxG8apJ7z0ka",
+   "type": "text",
+   "name": "Big choppa (M2K)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>A weapon: M2K.</p>"
+  },
+  {
+   "_id": "raCgjgwwtyP3sZHV",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!9ATmX1L6YMheN3JK.raCgjgwwtyP3sZHV",
+   "type": "text",
+   "name": "A trophy banner",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>Tell only the finder what it means.</p>"
+  },
+  {
+   "_id": "5jYHoUqTaCheCP0z",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!9ATmX1L6YMheN3JK.5jYHoUqTaCheCP0z",
+   "type": "text",
+   "name": "A pouch of coin from a dozen burned farms",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 1d6]] silver coins.</p>"
+  },
+  {
+   "_id": "YgVWlqyDjQYUnVfV",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!9ATmX1L6YMheN3JK.YgVWlqyDjQYUnVfV",
+   "type": "text",
+   "name": "A pouch of coin from a dozen burned farms",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 1d6]] silver coins.</p>"
+  },
+  {
+   "_id": "8ulKXDYmlazAQVw7",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!9ATmX1L6YMheN3JK.8ulKXDYmlazAQVw7",
+   "type": "text",
+   "name": "Big choppa (M2K)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>A weapon: M2K.</p>"
+  },
+  {
+   "_id": "RKb0b0SCMLPTqMOG",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!9ATmX1L6YMheN3JK.RKb0b0SCMLPTqMOG",
+   "type": "text",
+   "name": "A trophy banner",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>Tell only the finder what it means.</p>"
+  }
+ ],
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!9ATmX1L6YMheN3JK"
+}

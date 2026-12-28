@@ -1,0 +1,113 @@
+{
+ "_id": "cCG2YBAg66RMefTg",
+ "name": "Loot: The Thorn Court",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p><b>Looting the dead.</b> Everyone who spends the lull searching gets one find from this table. Wisdom margin 5+: a second find, or one from Odd finds.</p><p><b>The catch:</b> Their things are beautiful and wrong. Townsfolk who see them on you get nervous: -1 Standing while you carry one openly.</p><p>Loot the fallen (key 7) rolls these for you and puts the finds on the sheets.</p>",
+ "results": [
+  {
+   "_id": "4K8seRqFqXI0t1IL",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!cCG2YBAg66RMefTg.4K8seRqFqXI0t1IL",
+   "type": "text",
+   "name": "A splinter-blade (W3K)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>A weapon: W3K.</p>"
+  },
+  {
+   "_id": "A26xwoDEN0mZgDAL",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!cCG2YBAg66RMefTg.A26xwoDEN0mZgDAL",
+   "type": "text",
+   "name": "A barbed hook still wet",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "mPfEDNrlQPcnEG8d",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!cCG2YBAg66RMefTg.mPfEDNrlQPcnEG8d",
+   "type": "text",
+   "name": "A glass vial of something that moves",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "quqRyfUfb54eiKyC",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!cCG2YBAg66RMefTg.quqRyfUfb54eiKyC",
+   "type": "text",
+   "name": "A mask of fine bone",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "AcnAKZhYPCsCjD6w",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!cCG2YBAg66RMefTg.AcnAKZhYPCsCjD6w",
+   "type": "text",
+   "name": "A captive's tag with a villager's name on it",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "1yF4BPVSaExE6Qxa",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!cCG2YBAg66RMefTg.1yF4BPVSaExE6Qxa",
+   "type": "text",
+   "name": "A splinter-blade (W3K)",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>A weapon: W3K.</p>"
+  }
+ ],
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!cCG2YBAg66RMefTg"
+}

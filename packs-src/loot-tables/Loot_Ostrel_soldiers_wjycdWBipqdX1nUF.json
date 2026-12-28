@@ -1,0 +1,116 @@
+{
+ "_id": "wjycdWBipqdX1nUF",
+ "name": "Loot: Ostrel soldiers",
+ "img": "systems/harrowmere/assets/macros/loot.svg",
+ "description": "<p><b>Looting the dead.</b> Everyone who spends the lull searching gets one find from this table. Wisdom margin 5+: a second find, or one from Odd finds.</p><p><b>The catch:</b> Wearing Ostrel colours on the barricade is asking to get shot by your own side. Ostrel coin makes a priest notice: +1 Suspicion if spent openly.</p><p>Loot the fallen (key 7) rolls these for you and puts the finds on the sheets.</p>",
+ "results": [
+  {
+   "_id": "d1aWTloGcCloOJqw",
+   "weight": 1,
+   "range": [
+    1,
+    1
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!wjycdWBipqdX1nUF.d1aWTloGcCloOJqw",
+   "type": "document",
+   "name": "Matchlock musket",
+   "img": "icons/svg/sword.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.lSZ1POkB7i9DE5v2"
+  },
+  {
+   "_id": "qLdJU9Ve5CVQ1y3c",
+   "weight": 1,
+   "range": [
+    2,
+    2
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!wjycdWBipqdX1nUF.qLdJU9Ve5CVQ1y3c",
+   "type": "document",
+   "name": "Breastplate and helmet",
+   "img": "icons/svg/shield.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.WjRGDiwD4HY4rSwq"
+  },
+  {
+   "_id": "SSKH00Y6VGcMiAj6",
+   "weight": 1,
+   "range": [
+    3,
+    3
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!wjycdWBipqdX1nUF.SSKH00Y6VGcMiAj6",
+   "type": "text",
+   "name": "Ostrel coin",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 2d6]] silver coins.</p>"
+  },
+  {
+   "_id": "gAoPlYj3l2mgjX9K",
+   "weight": 1,
+   "range": [
+    4,
+    4
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!wjycdWBipqdX1nUF.gAoPlYj3l2mgjX9K",
+   "type": "text",
+   "name": "Orders in a sealed letter",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": ""
+  },
+  {
+   "_id": "S8qPqsJ5yjs4C29q",
+   "weight": 1,
+   "range": [
+    5,
+    5
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!wjycdWBipqdX1nUF.S8qPqsJ5yjs4C29q",
+   "type": "document",
+   "name": "Ostrel cartridges",
+   "img": "icons/svg/item-bag.svg",
+   "description": "",
+   "documentUuid": "Compendium.harrowmere.armoury.Item.m3ydzIAC0hpUQZzu"
+  },
+  {
+   "_id": "NqYjc4s78eS0VtWI",
+   "weight": 1,
+   "range": [
+    6,
+    6
+   ],
+   "drawn": false,
+   "flags": {},
+   "_key": "!tables.results!wjycdWBipqdX1nUF.NqYjc4s78eS0VtWI",
+   "type": "text",
+   "name": "Ostrel coin",
+   "img": "systems/harrowmere/assets/macros/loot.svg",
+   "description": "<p>[[/r 2d6]] silver coins.</p>"
+  }
+ ],
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {},
+ "_stats": {
+  "systemId": "harrowmere",
+  "systemVersion": "1.25.0",
+  "coreVersion": "14.371"
+ },
+ "_key": "!tables!wjycdWBipqdX1nUF"
+}
