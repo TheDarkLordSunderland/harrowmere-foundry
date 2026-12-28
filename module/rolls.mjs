@@ -109,7 +109,7 @@ export async function rollCheck(o) {
   const targets = Array.from(game.user.targets ?? []).map(t => ({ uuid: t.document.uuid, name: t.name }));
   if (hit) {
     const safe = Array.from(game.user.targets ?? []).filter(t => t.actor && !canHurt(hit, t.actor));
-    if (safe.length) lines.push(`<p class="hm-warn"><b>It does ${safe.map(t => esc(t.name)).join(", ")} no harm.</b> ${safe.some(t => hurtOnlyBy(t.actor) === "holy") ? "Only fire and blessed weapons will." : "Only fire, blessed weapons and witchery will."}</p>`);
+    if (safe.length) lines.push(`<p class="hm-warn"><b>It does ${safe.map(t => esc(t.name)).join(", ")} no harm.</b> ${safe.some(t => hurtOnlyBy(t.actor) === "spirit") ? "Only blessed weapons and witchery will." : safe.some(t => hurtOnlyBy(t.actor) === "holy") ? "Only fire and blessed weapons will." : "Only fire, blessed weapons and witchery will."}</p>`);
   }
   let buttons = "";
   if (hit) {

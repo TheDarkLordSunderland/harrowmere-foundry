@@ -11,8 +11,9 @@ const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const DialogV2 = () => foundry.applications.api.DialogV2;
 
 export const NATURES = { auto: "Work it out (name and faction)", none: "Ordinary flesh and blood", dead: "The dead or undying", hornkin: "Hornkin", other: "From the Other Side" };
-export const HURT_BY = { auto: "Work it out (from the notes)", none: "Anything", witchery: "Only fire, blessed weapons, witchery", holy: "Only fire and blessed weapons" };
+export const HURT_BY = { auto: "Work it out (from the notes)", none: "Anything", witchery: "Only fire, blessed weapons, witchery", holy: "Only fire and blessed weapons", spirit: "Only blessed weapons and witchery (not fire)" };
 export const LASTS = { 0: "Always", 1: "Until dawn", 2: "Until the dawn after next" };
+export const ONLY_LINE = { witchery: "only fire, blessed weapons and witchery hurt it.", holy: "only fire and blessed weapons hurt it.", spirit: "only blessed weapons and witchery hurt it. Fire passes through." };
 export const HIT_KINDS = { steel: "Steel, shot, blast or gas", fire: "Fire", blessed: "Blessed weapon or holy water", witchery: "Witchery" };
 
 /** What a target is, for blessed weapons: "dead", "hornkin", "other", "oldblood" or "none". */
@@ -28,13 +29,14 @@ export function natureOf(actor) {
   return "none";
 }
 
-/** What can hurt a target: "none" (anything), "witchery" or "holy". */
+/** What can hurt a target: "none" (anything), "witchery", "holy" or "spirit" (blessed steel and witchery, never fire). */
 export function hurtOnlyBy(actor) {
   const s = actor?.system ?? {};
   if (actor?.type !== "npc") return "none";
   if (s.hurtBy && s.hurtBy !== "auto") return s.hurtBy;
   const notes = String(s.notes ?? "").replace(/<[^>]+>/g, " ");
   if (/hurt only by fire, blessed weapons and witchery/i.test(notes)) return "witchery";
+  if (/hurt only by witchery and blessed steel/i.test(notes)) return "spirit";
   if (/only blessed weapons, fire or sunlight|fire and blessed steel only/i.test(notes)) return "holy";
   return "none";
 }
@@ -45,14 +47,16 @@ const healsEachRound = actor => actor?.type === "npc" && /heals a step each roun
 export function canHurt(hit, actor) {
   if (!hit.kind) return true;
   const only = hurtOnlyBy(actor);
-  if (only === "none" || hit.fire || hit.blessed || hit.holy) return true;
+  if (only === "none" || hit.blessed || hit.holy) return true;
+  if (only === "spirit") return !!(hit.cursed || hit.kind === "witchery");
+  if (hit.fire) return true;
   return only === "witchery" && (hit.cursed || hit.kind === "witchery");
 }
 
 /** The hit as this target feels it: the step it deals, whether it can hurt at all, and a line to say why. */
 export function hitAgainst(hit, actor) {
   if (!canHurt(hit, actor)) {
-    return { step: 0, immune: true, note: hurtOnlyBy(actor) === "holy" ? "No harm: only fire and blessed weapons hurt it." : "No harm: only fire, blessed weapons and witchery hurt it." };
+    return { step: 0, immune: true, note: `No harm: ${ONLY_LINE[hurtOnlyBy(actor)] ?? ONLY_LINE.witchery}` };
   }
   let step = hit.step, note = "";
   if (hit.blessed && natureOf(actor) !== "none") {

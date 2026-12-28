@@ -31,9 +31,9 @@
    "power": 0,
    "stealth": 0
   },
-  "notes": "<p><b>Call the Watchers</b> (Lantern Psalter, Warden, Major rite): the spirits of Harrowmere's old defenders guard one gate for a night. A band, Attack 10, hurt only by witchery and blessed steel. Courage +1 while they stand. They fade at dawn (the dawn after next on margin 5+).</p><p><b>Damage:</b> Old spears and swords W3K. They stay at their gate.</p><p class=\"hm-hint\">The damage code W3K and \"never break\" are not in the rite: they're suggestions. Foundry also lets fire hurt them (its \"only fire, blessed weapons and witchery\" setting); rule that out at the table if you like.</p>",
+  "notes": "<p><b>Call the Watchers</b> (Lantern Psalter, Warden, Major rite): the spirits of Harrowmere's old defenders guard one gate for a night. A band, Attack 10, hurt only by witchery and blessed steel (fire passes through them). Courage +1 while they stand. They fade at dawn (the dawn after next on margin 5+).</p><p><b>Damage:</b> Old spears and swords W3K. They stay at their gate.</p><p class=\"hm-hint\">The damage code W3K and \"never break\" are not in the rite: they're suggestions.</p>",
   "nature": "none",
-  "hurtBy": "witchery"
+  "hurtBy": "spirit"
  },
  "items": [],
  "effects": [],
