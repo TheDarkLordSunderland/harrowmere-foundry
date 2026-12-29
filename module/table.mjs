@@ -45,6 +45,8 @@ export class TableCompanion extends HandlebarsApplicationMixin(ApplicationV2) {
       for (const e of idx) {
         if (e.type !== "npc") continue;
         const g = e.system?.faction || pack.metadata.label;
+        // The same unit is in several compendiums (roster, faction sheets, warband) with the same numbers: list it once.
+        if ((groups[g] ?? []).some(x => x.name === e.name)) continue;
         (groups[g] ??= []).push({ uuid: e.uuid ?? `Compendium.${pack.collection}.Actor.${e._id}`, name: e.name });
       }
     }
@@ -73,7 +75,8 @@ export class TableCompanion extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext() {
     const roster = await this.#rosterOptions();
-    const tokens = this.#sceneTokens().map(t => ({ id: t.id, name: t.name, sel: t.id === this.tokenId, step: HM.steps[t.actor.system.wounds?.value ?? 0] }));
+    const seen = {};
+    const tokens = this.#sceneTokens().map(t => ({ id: t.id, name: (seen[t.name] = (seen[t.name] ?? 0) + 1) > 1 ? `${t.name} ${seen[t.name]}` : t.name, sel: t.id === this.tokenId, step: HM.steps[t.actor.system.wounds?.value ?? 0] }));
     const tgt = this.#target();
     const ctx = { tokens, roster: roster.map(g => ({ ...g, list: g.list.map(e => ({ ...e, sel: e.uuid === this.rosterUuid && !this.tokenId })) })), scene: canvas.scene?.name ?? "no scene" };
     if (!tgt) return ctx;
