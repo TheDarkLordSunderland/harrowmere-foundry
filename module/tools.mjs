@@ -88,7 +88,7 @@ async function dropTokens(entries, { hidden = true, wounded = false } = {}) {
   const counts = {};
   const tokens = [];
   const missing = [];
-  for (const [name, spot] of entries) {
+  for (const [name, spot, flags] of entries) {
     const actor = await worldActorFor(name);
     if (!actor) { missing.push(name); continue; }
     const key = SPOTS[spot] ? spot : "Q";
@@ -100,11 +100,29 @@ async function dropTokens(entries, { hidden = true, wounded = false } = {}) {
     const td = await actor.getTokenDocument({ x: Math.round(x), y: Math.round(y), hidden });
     const obj = td.toObject();
     if (wounded) obj.delta = { system: { wounds: { value: 2 } } };
+    if (flags) obj.flags = foundry.utils.mergeObject(obj.flags ?? {}, flags);
     tokens.push(obj);
   }
   if (tokens.length) await scene.createEmbeddedDocuments("Token", tokens);
   if (missing.length) ui.notifications.warn(`Couldn't find: ${missing.join(", ")}`);
   return tokens.length;
+}
+
+/**
+ * Put Gutrakk's muster on the current scene: every unit marked "In the fight", at the gate set in the muster.
+ * Units that already have a token on this scene are left where they are.
+ */
+export async function deployMuster({ hidden = true } = {}) {
+  if (!game.user.isGM) return;
+  const w = game.harrowmere.warband.get();
+  const scene = canvas.scene;
+  if (!scene) return ui.notifications.warn("Open a scene first.");
+  const placed = new Set(scene.tokens.map(t => t.getFlag(HM.id, "musterUnit")).filter(Boolean));
+  const units = (w.units ?? []).filter(u => u.status === "fight" && !placed.has(u.id));
+  if (!units.length) return ui.notifications.info(placed.size ? "Every unit in the fight is already on this scene." : "No units are marked In the fight in Gutrakk's muster.");
+  const n = await dropTokens(units.map(u => [u.name, SPOTS[u.gate] ? u.gate : "N", { [HM.id]: { musterUnit: u.id } }]), { hidden });
+  if (n) ui.notifications.info(`Gutrakk's muster: ${n} unit${n === 1 ? "" : "s"} on the map${hidden ? " (hidden: reveal them when the villagers see them coming)" : ""}.`);
+  return n;
 }
 
 /** Send in one of the planned waves (the campaign guide's buttons). */
@@ -120,6 +138,8 @@ export async function sendWave(i, { hidden = true } = {}) {
 export async function spawnWave() {
   if (!game.user.isGM) return;
   const waveOpts = WAVES.map((w, i) => `<option value="${i}">${w.night}: ${esc(w.name)}</option>`).join("");
+  const fighting = (game.harrowmere.warband.get().units ?? []).filter(u => u.status === "fight").length;
+  const musterOpt = fighting ? `<option value="muster">Gutrakk's muster: the ${fighting} unit${fighting === 1 ? "" : "s"} marked In the fight, at their gates</option>` : "";
   const spotOpts = Object.entries(SPOTS).map(([k, s]) => `<option value="${k}">${s.label}</option>`).join("");
   const names = new Set();
   for (const key of ["harrowmere.bestiary", "harrowmere.warband", "harrowmere.factions"]) {
@@ -132,7 +152,7 @@ export async function spawnWave() {
     position: { width: 480 },
     content: `<div class="hm-dialog">
       <p>Tokens go onto the current scene at the spot you pick, placed for the Harrowmere map. Each stat block is imported once into the "Tonight's attackers" folder. If your dad has the warboss seat, Grenn units are his to command.</p>
-      <div class="form-group"><label>Planned wave</label><div class="form-fields"><select name="wave"><option value="">None: just the units below</option>${waveOpts}</select></div></div>
+      <div class="form-group"><label>Planned wave</label><div class="form-fields"><select name="wave"><option value="">None: just the units below</option>${musterOpt}${waveOpts}</select></div></div>
       <hr><p><b>Or add units by hand</b></p>
       <div class="form-group"><label>Unit</label><div class="form-fields"><select name="unit"><option value="">None</option>${actorOpts}</select></div></div>
       <div class="form-group"><label>How many</label><div class="form-fields"><input type="number" name="count" value="1" min="1" max="12"></div></div>
@@ -148,7 +168,8 @@ export async function spawnWave() {
   });
   if (!res) return;
   let n = 0;
-  if (res.wave !== "") {
+  if (res.wave === "muster") n += (await deployMuster({ hidden: res.hidden })) ?? 0;
+  else if (res.wave !== "") {
     const w = WAVES[Number(res.wave)];
     n += await dropTokens(w.units, { hidden: res.hidden, wounded: !!w.wounded });
   }

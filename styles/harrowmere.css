@@ -376,3 +376,5 @@ input.hm-verse-who { width: 170px; }
 .hm-table-result.yes { background: rgba(163, 21, 27, .12); border-left: 3px solid var(--hm-red); }
 .hm-table-result.no { background: rgba(60, 90, 50, .12); border-left: 3px solid #3e5a2e; }
 .hm-table-loot ol { margin: 2px 0 4px; padding-left: 22px; }
+.hm-deploy-hidden { display: flex; align-items: center; gap: 3px; white-space: nowrap; font-size: 12px; }
+.hm-muster-table select[data-gate] { width: auto; }

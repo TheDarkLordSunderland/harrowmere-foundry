@@ -8,7 +8,7 @@ import { HarrowmereActor } from "./module/documents.mjs";
 import { VillagerSheet, NpcSheet, HarrowmereItemSheet } from "./module/sheets.mjs";
 import { rollCheck, applyHit, registerChatListeners, registerSocket } from "./module/rolls.mjs";
 import { Siege, SiegeBoard, registerSiegeSettings, keepOldDefaultSiege } from "./module/siege.mjs";
-import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss } from "./module/tools.mjs";
+import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss, deployMuster } from "./module/tools.mjs";
 import { registerMoneyWording, updateMoneyWording } from "./module/money.mjs";
 import { registerReloadWording, updateReloadWording } from "./module/reload.mjs";
 import { registerTagHooks, tagExistingWorld, blessSelected } from "./module/tags.mjs";
@@ -94,7 +94,7 @@ Hooks.once("init", () => {
   });
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
-    spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
+    spawnWave, deployMuster, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
     startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected, campaign: campaignButton, openCampaign: () => CampaignGuide.open(), beginAdventure, resetAdventure, ballad: Ballad, openBallad: () => BalladSheet.open(), newVillager, placeGmMacros, offerGmMacros, openTable: () => TableCompanion.open() };
 
   foundry.applications.handlebars.loadTemplates([

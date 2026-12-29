@@ -10,20 +10,22 @@
 
   <h3 class="hm-h">Tonight's warband</h3>
   <table class="hm-muster-table">
-    <tr><th></th><th>Unit</th><th title="Plunder paid tonight (0 = came back free)">Paid</th><th>What happened</th><th></th></tr>
+    <tr><th></th><th>Unit</th><th title="Where it goes in when you send the muster onto the map">Goes in at</th><th title="Plunder paid tonight (0 = came back free)">Paid</th><th>What happened</th><th></th></tr>
     {{#each fighting}}
     <tr data-drag-uuid="{{uuid}}" class="{{#if free}}free{{/if}}">
       <td>{{#if img}}<img src="{{img}}" alt="">{{/if}}</td>
       <td><b>{{name}}</b>{{#if free}} <small>back free</small>{{/if}}</td>
+      <td><select data-gate="{{id}}">{{#each gates}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{v}}</option>{{/each}}</select></td>
       <td><input type="number" data-paid="{{id}}" value="{{paid}}"></td>
       <td><select data-status="{{id}}">{{#each options}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{v}}</option>{{/each}}</select></td>
       <td><a data-action="remove" data-id="{{id}}" title="Take it off the muster (a mistake, not a death)"><i class="fa-solid fa-xmark"></i></a></td>
     </tr>
-    {{else}}<tr><td colspan="5" class="hm-empty">Nobody mustered yet. Drop units here.</td></tr>{{/each}}
+    {{else}}<tr><td colspan="6" class="hm-empty">Nobody mustered yet. Drop units here.</td></tr>{{/each}}
     {{#each gone}}
     <tr class="gone">
       <td>{{#if img}}<img src="{{img}}" alt="">{{/if}}</td>
       <td><s>{{name}}</s></td>
+      <td></td>
       <td><input type="number" data-paid="{{id}}" value="{{paid}}"></td>
       <td><select data-status="{{id}}">{{#each options}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{v}}</option>{{/each}}</select></td>
       <td><a data-action="remove" data-id="{{id}}" title="Take it off the muster"><i class="fa-solid fa-xmark"></i></a></td>
@@ -56,6 +58,8 @@
   {{/if}}
 
   <footer class="hm-siege-foot">
+    <button type="button" data-action="deploy" {{#unless inFight}}disabled{{/unless}} title="Every unit marked In the fight goes onto the current scene at its gate. Units already on this scene stay where they are."><i class="fa-solid fa-flag"></i> Send them onto the map ({{inFight}})</button>
+    <label class="hm-deploy-hidden"><input type="checkbox" name="deployHidden" checked> start hidden</label>
     <button type="button" data-action="endNight"><i class="fa-solid fa-moon"></i> End the night</button>
     <button type="button" data-action="report"><i class="fa-solid fa-scroll"></i> Muster to chat (warboss and GM only)</button>
     {{#if gm}}<button type="button" data-action="reset"><i class="fa-solid fa-rotate-left"></i> Clear</button>{{/if}}

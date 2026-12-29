@@ -30,6 +30,8 @@ export const STATUSES = {
   ready: "Survived: back free"
 };
 const GONE = new Set(["killed", "wrecked"]);
+/** Where a unit goes in when the muster is sent onto the map (the wave spawner's spots). */
+export const GATES = { N: "North Gate", S: "South Gate", R: "River Gate", F: "The fields", Q: "The Square", C: "The church" };
 
 function freshWarband() {
   return { night: "Night 1", budget: 15, units: [], lost: [], history: [] };
@@ -84,6 +86,8 @@ export const Warband = {
         break;
       }
       case "status": if (unit && STATUSES[args.status]) unit.status = args.status; break;
+      case "gate": if (unit && GATES[args.gate]) unit.gate = args.gate; break;
+      case "deploy": return game.harrowmere.deployMuster({ hidden: !!args.hidden });
       case "paid": if (unit) unit.paid = Math.max(0, Number(args.paid) || 0); break;
       case "remove": w.units = w.units.filter(u => u.id !== args.id); break;
       case "budget": w.budget = Math.max(0, w.budget + (Number(args.delta) || 0)); break;
@@ -141,6 +145,7 @@ export class Muster extends HandlebarsApplicationMixin(ApplicationV2) {
       remove: Muster.#onRemove,
       unlose: Muster.#onUnlose,
       endNight: Muster.#onEndNight,
+      deploy: Muster.#onDeploy,
       buy: Muster.#onBuy,
       report: Muster.#onReport,
       reset: Muster.#onReset
@@ -153,6 +158,7 @@ export class Muster extends HandlebarsApplicationMixin(ApplicationV2) {
     const w = Warband.get();
     const t = totals(w);
     const rows = w.units.map(u => ({ ...u, gone: GONE.has(u.status), free: u.paid === 0,
+      gates: Object.entries(GATES).map(([k, v]) => ({ k, v, sel: k === (u.gate ?? "N") })),
       options: Object.entries(STATUSES).filter(([k]) => k !== "wrecked" || u.kind === "contraption").map(([k, v]) => ({ k, v, sel: k === u.status })) }));
     // The units on offer, from the compendium, with their costs.
     let shop = [];
@@ -168,7 +174,7 @@ export class Muster extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       w, ...t, over: t.left < 0, gm: game.user.isGM, mogrub, builtTonight: builtTonight?.name ?? "",
       units: shop.filter(x => !x.contraption), contraptions: shop.filter(x => x.contraption),
-      fighting: rows.filter(r => !r.gone), gone: rows.filter(r => r.gone),
+      fighting: rows.filter(r => !r.gone), gone: rows.filter(r => r.gone), inFight: rows.filter(r => r.status === "fight").length,
       lost: [...w.lost].reverse(), history: w.history, shop
     };
   }
@@ -197,6 +203,7 @@ export class Muster extends HandlebarsApplicationMixin(ApplicationV2) {
       });
     });
     el.querySelectorAll("select[data-status]").forEach(s => s.addEventListener("change", () => Warband.request("status", { id: s.dataset.status, status: s.value })));
+    el.querySelectorAll("select[data-gate]").forEach(s => s.addEventListener("change", () => Warband.request("gate", { id: s.dataset.gate, gate: s.value })));
     el.querySelectorAll("input[data-paid]").forEach(i => i.addEventListener("change", () => Warband.request("paid", { id: i.dataset.paid, paid: i.value })));
     el.querySelector("input[name=night]")?.addEventListener("change", ev => Warband.request("night", { night: ev.target.value }));
     el.querySelector("input[name=budget]")?.addEventListener("change", ev => Warband.request("setBudget", { value: ev.target.value }));
@@ -229,6 +236,10 @@ export class Muster extends HandlebarsApplicationMixin(ApplicationV2) {
     return Warband.request("add", { name, img, uuid, cost });
   }
 
+  static #onDeploy() {
+    const hidden = !!this.element.querySelector("input[name=deployHidden]")?.checked;
+    return Warband.request("deploy", { hidden });
+  }
   static #onBuy(event, target) { return Muster.buy(target.dataset.name, target.dataset.img, target.dataset.uuid); }
   static #onBudget(event, target) { return Warband.request("budget", { delta: Number(target.dataset.delta) }); }
   static #onRemove(event, target) { return Warband.request("remove", { id: target.dataset.id }); }
