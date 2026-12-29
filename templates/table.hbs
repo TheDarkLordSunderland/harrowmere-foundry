@@ -1,0 +1,59 @@
+<div class="hm-table-body">
+  <section class="hm-table-pick">
+    <label>On this scene ({{scene}})</label>
+    <div class="hm-table-tokens">
+      {{#each tokens}}<a class="{{#if sel}}active{{/if}}" data-action="pickToken" data-id="{{id}}" title="{{step}}">{{name}}{{#if (hmNe step "Okay")}} <small>({{step}})</small>{{/if}}</a>{{else}}<span class="hm-empty">No enemy tokens here. Select one on the map, or pick from the roster.</span>{{/each}}
+    </div>
+    <label>Or anyone from the GM roster</label>
+    <select name="roster"><option value="">Pick an enemy…</option>
+      {{#each roster}}<optgroup label="{{name}}">{{#each list}}<option value="{{uuid}}" {{#if sel}}selected{{/if}}>{{name}}</option>{{/each}}</optgroup>{{/each}}
+    </select>
+  </section>
+
+  {{#if t}}
+  <section class="hm-table-stats">
+    <header><img src="{{t.img}}" alt=""><div><h2>{{t.name}}</h2><small>{{t.faction}}{{#if t.mob}} · mob or band{{/if}}{{#unless t.onToken}} · from the roster{{/unless}}</small></div></header>
+    <div class="hm-table-grid">
+      <span>Attack <b>{{t.attack}}</b></span><span>Damage <b>{{t.damage}}</b>{{#if t.ap}} AP{{/if}}{{#if t.blessed}} blessed{{/if}}{{#if t.cursed}} cursed{{/if}}</span>
+      <span>Armour <b>{{t.armour}}</b></span><span>Protection <b>{{t.protection}}</b></span>
+      <span>Breaks at <b>{{t.breaks}}</b></span><span>Shrugs off <b>{{t.ignore}}</b></span>
+      {{#if (hmNe t.lives 1)}}<span>Must be Killed <b>{{t.lives}} times</b></span>{{/if}}
+    </div>
+    {{#if t.only}}<p class="hm-warn">{{t.only}} can hurt it.</p>{{/if}}
+    {{#if t.nature}}<p class="hm-hint">{{t.nature}}: blessed weapons hit it one step harder.</p>{{/if}}
+    <details><summary>Notes</summary><div class="hm-table-notes">{{{t.notes}}}</div></details>
+  </section>
+
+  <section class="hm-table-hit">
+    <h3 class="hm-h">Would this hurt it?</h3>
+    <div class="hm-table-form">
+      <label>Damage <input type="text" data-hit="code" value="{{hit.code}}" size="5"></label>
+      <label>Margin <input type="number" data-hit="margin" value="{{hit.margin}}" min="0" max="30"></label>
+      <label>Kind <select data-hit="kind">{{#each hit.kinds}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label><input type="checkbox" data-hit="ap" {{checked hit.ap}}> Armour-piercing</label>
+      <label><input type="checkbox" data-hit="cursed" {{checked hit.cursed}}> Cursed</label>
+      <label>It is now <select data-hit="step">{{#each t.steps}}<option value="{{i}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    </div>
+    {{#if result.bad}}<p class="hm-warn">Write a damage code like W3K or M2K.</p>
+    {{else if result.immune}}<p class="hm-table-result no"><b>No harm.</b> {{result.note}}</p>
+    {{else}}
+    <p class="hm-table-result {{#if result.hurt}}yes{{else}}no{{/if}}">
+      {{result.dealt}} − {{result.reduced}} {{result.word}} → {{result.landed}}. {{result.before}} → <b>{{result.after}}</b>.
+      {{#if result.killed}}<b>Killed.</b>{{else if result.breaks}}<b>It breaks and runs!</b>{{/if}} {{result.note}}
+    </p>
+    {{/if}}
+    {{#if t.onToken}}{{#unless result.bad}}{{#unless result.immune}}<button type="button" data-action="apply"><i class="fa-solid fa-heart-crack"></i> Apply it to the token</button>{{/unless}}{{/unless}}{{/if}}
+  </section>
+
+  <section class="hm-table-loot">
+    <h3 class="hm-h">What they might carry</h3>
+    {{#if loot}}
+    <p><b>{{loot.name}}</b>, roll {{loot.die}}:</p>
+    <ol>{{#each loot.finds}}<li>{{name}}{{#if coin}} ({{coin}} silver coin{{#if (hmNe coin "1")}}s{{/if}}){{/if}}{{#if gm}} <small>(only the finder knows)</small>{{/if}}</li>{{/each}}</ol>
+    <p class="hm-hint"><b>The catch:</b> {{loot.catch}}{{#if loot.gmCatch}} <b>GM:</b> {{loot.gmCatch}}{{/if}}</p>
+    <p class="hm-hint">Wisdom margin 5+ when searching: a second find, or an odd find.</p>
+    <div class="hm-buttons"><button type="button" data-action="rollLoot"><i class="fa-solid fa-dice"></i> Roll a find (whispered to you)</button><button type="button" data-action="odd"><i class="fa-solid fa-question"></i> Odd find</button></div>
+    {{else}}<p class="hm-empty">Nothing worth taking, or no loot table for this one.</p>{{/if}}
+  </section>
+  {{/if}}
+</div>

@@ -7,7 +7,7 @@ import * as models from "./module/data.mjs";
 import { HarrowmereActor } from "./module/documents.mjs";
 import { VillagerSheet, NpcSheet, HarrowmereItemSheet } from "./module/sheets.mjs";
 import { rollCheck, applyHit, registerChatListeners, registerSocket } from "./module/rolls.mjs";
-import { Siege, SiegeBoard, registerSiegeSettings } from "./module/siege.mjs";
+import { Siege, SiegeBoard, registerSiegeSettings, keepOldDefaultSiege } from "./module/siege.mjs";
 import { spawnWave, areaHit, rollItemMacro, registerHotbar, seatWarboss } from "./module/tools.mjs";
 import { registerMoneyWording, updateMoneyWording } from "./module/money.mjs";
 import { registerReloadWording, updateReloadWording } from "./module/reload.mjs";
@@ -20,6 +20,8 @@ import { DefencePalette, Defences, registerDefenceHooks } from "./module/defence
 import { attuneSelected, attune, registerPathSocket } from "./module/paths.mjs";
 import { registerRulesWording, updateRulesWording } from "./module/rules-wording.mjs";
 import { registerMarkHooks, registerMarkSocket, registerPathWording, updatePathWording } from "./module/marks.mjs";
+import { TableCompanion, registerTableHooks, GM_TABLE_SCENE } from "./module/table.mjs";
+import { registerNameSettings, showAllTokenNames } from "./module/names.mjs";
 import { newVillager, placeGmMacros, offerGmMacros, setupGmHotbar } from "./module/gm-macros.mjs";
 import { Ballad, BalladSheet, registerBalladHooks } from "./module/ballad.mjs";
 import { campaignButton, CampaignGuide, beginAdventure, resetAdventure, registerCampaignSettings, registerCampaignSocket } from "./module/campaign.mjs";
@@ -27,6 +29,7 @@ import { lootTheFallen, giveForbidden, registerLootSocket } from "./module/loot.
 import { Ledger, registerLedgerSettings, registerLedgerHooks, ledgerNote } from "./module/ledger.mjs";
 
 const MAP = "systems/harrowmere/assets/harrowmere-map.webp";
+const MAP_GM = "systems/harrowmere/assets/harrowmere-map-gm.webp";
 const BATTLE_MAP = "systems/harrowmere/assets/harrowmere-battle.webp";
 export const BATTLE_SCENE = "Harrowmere battle map";
 
@@ -53,6 +56,7 @@ Hooks.once("init", () => {
   DSC.registerSheet(Item, HM.id, HarrowmereItemSheet, { makeDefault: true, label: "Harrowmere item" });
 
   Handlebars.registerHelper("hmEq", (a, b) => a === b);
+  Handlebars.registerHelper("hmNe", (a, b) => a !== b);
 
   registerSiegeSettings();
   registerLedgerSettings();
@@ -68,6 +72,9 @@ Hooks.once("init", () => {
   registerTownSettings();
   registerCampaignSettings();
   registerBalladHooks();
+  registerTableHooks();
+  registerNameSettings();
+  game.settings.register(HM.id, "gmTableScene", { scope: "world", config: false, type: Boolean, default: false });
   game.settings.register(HM.id, "battleMap", { scope: "world", config: false, type: Boolean, default: false });
   registerChatListeners();
   registerLedgerHooks();
@@ -88,7 +95,7 @@ Hooks.once("init", () => {
 
   game.harrowmere = { HM, rollCheck, applyHit, siege: Siege, SiegeBoard, openSiegeBoard: () => SiegeBoard.open(), setupWorld,
     spawnWave, areaHit, rollItemMacro, seatWarboss, ledgerNote, openLedger: () => Ledger.open(), applyTokenArt,
-    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected, campaign: campaignButton, openCampaign: () => CampaignGuide.open(), beginAdventure, resetAdventure, ballad: Ballad, openBallad: () => BalladSheet.open(), newVillager, placeGmMacros, offerGmMacros };
+    startExpedition, openMineMap, warband: Warband, openMuster: () => Muster.open(), attuneSelected, attune, openDefences: () => DefencePalette.open(), defences: Defences, town: Town, openTown: id => TownDay.open(id), lootTheFallen, giveForbidden, blessSelected, campaign: campaignButton, openCampaign: () => CampaignGuide.open(), beginAdventure, resetAdventure, ballad: Ballad, openBallad: () => BalladSheet.open(), newVillager, placeGmMacros, offerGmMacros, openTable: () => TableCompanion.open() };
 
   foundry.applications.handlebars.loadTemplates([
     "systems/harrowmere/templates/ladder.hbs",
@@ -103,11 +110,17 @@ Hooks.once("ready", async () => {
   registerLootSocket();
   registerCampaignSocket();
   registerMarkSocket();
+  await keepOldDefaultSiege();
   migrateArtIfNeeded();
   // Worlds set up before the battle map existed get it once, next to their old scene.
   if (game.user.isGM && game.users.activeGM?.id === game.user.id && game.settings.get(HM.id, "setupDone") && !game.settings.get(HM.id, "battleMap")) {
     await createBattleScene({ quiet: false });
     await game.settings.set(HM.id, "battleMap", true);
+  }
+  // Worlds set up before the GM table map existed get it once.
+  if (game.user.isGM && game.users.activeGM?.id === game.user.id && game.settings.get(HM.id, "setupDone") && !game.settings.get(HM.id, "gmTableScene")) {
+    await createGmTableScene({ quiet: false });
+    await game.settings.set(HM.id, "gmTableScene", true);
   }
   if (game.user.isGM && !game.settings.get(HM.id, "setupDone")) {
     const ok = await foundry.applications.api.DialogV2.confirm({
@@ -126,6 +139,7 @@ Hooks.once("ready", async () => {
   await updatePathWording();
   await updateRulesWording();
   await setupGmHotbar();
+  await showAllTokenNames();
   await tagExistingWorld();
   await importExpeditionJournals();
   await updateExpeditionPages();
@@ -153,6 +167,10 @@ Hooks.on("getSceneControlButtons", controls => {
     name: "hmBallad", title: "The Ballad of Harrowmere: the song sheet", icon: "fa-solid fa-music", button: true,
     visible: true, order: 105, onChange: () => BalladSheet.open(), onClick: () => BalladSheet.open()
   };
+  const tableTool = {
+    name: "hmTable", title: "Table companion: would this hit hurt it, and what does it carry?", icon: "fa-solid fa-magnifying-glass", button: true,
+    visible: game.user.isGM, order: 106, onChange: () => TableCompanion.open(), onClick: () => TableCompanion.open()
+  };
   const campTool = {
     name: "hmCampaign", title: "The campaign: begin the adventure, follow it scene by scene, or reset it", icon: "fa-solid fa-book-open", button: true,
     visible: game.user.isGM, order: 99, onChange: () => campaignButton(), onClick: () => campaignButton()
@@ -166,10 +184,10 @@ Hooks.on("getSceneControlButtons", controls => {
     visible: game.user.isGM, order: 104, onChange: () => giveForbidden(), onClick: () => giveForbidden()
   };
   try {
-    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool, townTool, lootTool, forbidTool, campTool, balladTool);
+    if (Array.isArray(controls)) controls.find(c => c.name === "token")?.tools.push(tool, attuneTool, defTool, townTool, lootTool, forbidTool, campTool, balladTool, tableTool);
     else {
       const t = controls.tokens ?? controls.token;
-      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; t.tools.hmTown = townTool; t.tools.hmLoot = lootTool; t.tools.hmForbidden = forbidTool; t.tools.hmCampaign = campTool; t.tools.hmBallad = balladTool; }
+      if (t?.tools) { t.tools.hmSiege = tool; t.tools.hmAttune = attuneTool; t.tools.hmDefences = defTool; t.tools.hmTown = townTool; t.tools.hmLoot = lootTool; t.tools.hmForbidden = forbidTool; t.tools.hmCampaign = campTool; t.tools.hmBallad = balladTool; t.tools.hmTable = tableTool; }
     }
   } catch (err) { console.warn("Harrowmere | could not add the siege board button", err); }
 });
@@ -220,6 +238,8 @@ async function setupWorld() {
   await createMapScene();
   await createBattleScene();
   await game.settings.set(HM.id, "battleMap", true);
+  await createGmTableScene();
+  await game.settings.set(HM.id, "gmTableScene", true);
   ui.notifications.info("Harrowmere is ready. Open the siege board from the rook icon, or press Shift+B.");
 }
 
@@ -234,6 +254,14 @@ async function createBattleScene({ quiet = true } = {}) {
   const scene = await createScene({ name: BATTLE_SCENE, width: 6400, height: 6080, padding: 0.02, backgroundColor: "#8c9a57",
     grid: { type: 1, size: 40, distance: 5, units: "ft" }, flags: { harrowmere: { frame } } }, BATTLE_MAP);
   if (scene && !quiet) ui.notifications.info(`Added the scene "${BATTLE_SCENE}": the town at 5 ft squares. Your old Harrowmere scene is untouched.`);
+}
+
+/** The GM's own copy of the town plan, with the secrets on it, for in-person games. Players can't open it. */
+async function createGmTableScene({ quiet = true } = {}) {
+  if (game.scenes.getName(GM_TABLE_SCENE)) return;
+  const scene = await createScene({ name: GM_TABLE_SCENE, navName: "GM table", width: 3000, height: 2280, padding: 0.05, backgroundColor: "#f4efe4",
+    grid: { type: 0 }, navigation: true, ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE }, flags: { harrowmere: { gmTable: true } } }, MAP_GM);
+  if (scene && !quiet) ui.notifications.info(`Added the scene "${GM_TABLE_SCENE}" for in-person games: only you can see it. Viewing it opens the table companion.`);
 }
 
 /** Make a scene with a background picture, whichever way this Foundry version stores it. */

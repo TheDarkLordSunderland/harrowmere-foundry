@@ -105,7 +105,7 @@
   "actorLink": false,
   "disposition": 1,
   "displayBars": 20,
-  "displayName": 30,
+  "displayName": 50,
   "bar1": {
    "attribute": "wounds"
   },

@@ -16,7 +16,10 @@ export class HarrowmereActor extends Actor {
     }
     if (this.type === "villager") Object.assign(proto, { actorLink: true, disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY, sight: { enabled: true } });
     else proto.disposition = CONST.TOKEN_DISPOSITIONS.HOSTILE;
-    this.updateSource({ prototypeToken: foundry.utils.mergeObject(proto, data.prototypeToken ?? {}, { inplace: false }) });
+    const merged = foundry.utils.mergeObject(proto, data.prototypeToken ?? {}, { inplace: false });
+    // Names always showing (John, 29 Dec), except the wooden blocks and carts of Build defences.
+    if (!data.flags?.harrowmere?.defence) merged.displayName = CONST.TOKEN_DISPLAY_MODES.ALWAYS;
+    this.updateSource({ prototypeToken: merged });
   }
 
   _onUpdate(changed, options, userId) {

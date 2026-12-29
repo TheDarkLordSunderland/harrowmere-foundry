@@ -354,3 +354,25 @@ input.hm-verse-who { width: 170px; }
 .hm-verse-by { display: block; text-align: right; color: #7a6040; font-size: 10px; }
 .hm-song-foot { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
 .hm-song-foot button { flex: 0 1 auto; }
+
+/* Table companion (GM, in-person games) */
+.hm-table .window-content { padding: 0; overflow: hidden; }
+.hm-table-body { height: 100%; overflow-y: auto; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.hm-table-body > section { flex-shrink: 0; }
+.hm-table-pick label { font-weight: bold; font-size: 12px; display: block; margin: 4px 0 2px; }
+.hm-table-tokens { display: flex; flex-wrap: wrap; gap: 4px; }
+.hm-table-tokens a { padding: 1px 6px; border: 1px solid var(--hm-line); border-radius: 3px; }
+.hm-table-tokens a.active { background: #7a5230; color: #fff; }
+.hm-table-stats header { display: flex; gap: 10px; align-items: center; }
+.hm-table-stats header img { width: 56px; height: 56px; border: none; }
+.hm-table-stats h2 { margin: 0; border: none; }
+.hm-table-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; margin: 6px 0; }
+.hm-table-notes { font-size: 12px; }
+.hm-table-form { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.hm-table-form label { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.hm-table-form input[type=number] { width: 50px; }
+.hm-table-form input[type=text] { width: 60px; }
+.hm-table-result { padding: 6px 8px; border-radius: 4px; margin: 6px 0; }
+.hm-table-result.yes { background: rgba(163, 21, 27, .12); border-left: 3px solid var(--hm-red); }
+.hm-table-result.no { background: rgba(60, 90, 50, .12); border-left: 3px solid #3e5a2e; }
+.hm-table-loot ol { margin: 2px 0 4px; padding-left: 22px; }

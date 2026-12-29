@@ -94,9 +94,20 @@ export const Siege = {
   open() { return SiegeBoard.open(); }
 };
 
+/**
+ * Worlds made before 1.26 showed John's table state as the default without saving it.
+ * Save it for them, so the new fresh default doesn't reset a siege in progress.
+ */
+export async function keepOldDefaultSiege() {
+  if (!game.user.isGM || game.users.activeGM?.id !== game.user.id) return;
+  if (!game.settings.get(HM.id, "setupDone")) return; // a brand-new world: fresh siege
+  const stored = game.settings.storage.get("world")?.find?.(s => s.key === `${HM.id}.siege`);
+  if (!stored) await game.settings.set(HM.id, "siege", campaignSiege());
+}
+
 export function registerSiegeSettings() {
   game.settings.register(HM.id, "siege", {
-    scope: "world", config: false, type: Object, default: campaignSiege(),
+    scope: "world", config: false, type: Object, default: freshSiege(),
     onChange: () => SiegeBoard.instance?.render()
   });
   game.settings.register(HM.id, "warbossUser", {
@@ -160,6 +171,7 @@ export class SiegeBoard extends HandlebarsApplicationMixin(ApplicationV2) {
       town: () => game.harrowmere.openTown(),
       campaign: () => game.harrowmere.campaign(),
       gmHotbar: () => game.harrowmere.offerGmMacros(),
+      tableCompanion: () => game.harrowmere.openTable(),
       loot: () => game.harrowmere.lootTheFallen(),
       forbidden: () => game.harrowmere.giveForbidden(),
       seatWarboss: () => seatWarboss(),
