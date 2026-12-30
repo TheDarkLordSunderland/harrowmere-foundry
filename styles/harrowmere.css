@@ -378,3 +378,23 @@ input.hm-verse-who { width: 170px; }
 .hm-table-loot ol { margin: 2px 0 4px; padding-left: 22px; }
 .hm-deploy-hidden { display: flex; align-items: center; gap: 3px; white-space: nowrap; font-size: 12px; }
 .hm-muster-table select[data-gate] { width: auto; }
+
+/* Quick actions strip on the villager sheet */
+.hm-quickbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 12px; border-bottom: 1px solid var(--hm-line); background: rgba(122, 82, 48, .06); min-height: 30px; flex: none; }
+.hm-quickbar.hm-drop-hover { outline: 2px dashed #7a5230; outline-offset: -3px; }
+.hm-quick-label { font-size: 11px; font-weight: bold; text-transform: uppercase; color: var(--hm-soft); margin-right: 2px; }
+.hm-quick-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid #7a5230; border-radius: 12px; background: #fff8ec; white-space: nowrap; cursor: pointer; }
+.hm-quick-chip:hover { background: #7a5230; color: #fff; }
+.hm-quick-chip small { opacity: .75; }
+.hm-quick-x { opacity: 0; margin-left: 2px; font-size: 10px; }
+.hm-quick-chip:hover .hm-quick-x { opacity: .8; }
+.hm-quick-empty { font-size: 11px; font-style: italic; color: var(--hm-soft); }
+.hm-quick-add { margin-left: auto; padding: 0 6px; }
+
+/* Every window and popup scrolls when it doesn't fit the screen (John, 30 Dec) */
+.application.harrowmere, .application.dialog { max-height: calc(100vh - 12px); }
+.application.harrowmere > .window-content { min-height: 0; overflow-y: auto; }
+.application.dialog > .window-content { min-height: 0; overflow-y: auto; }
+.application.dialog > .window-content > * { flex-shrink: 0; }
+.hm-camp-body { height: 100%; overflow-y: auto; }
+.hm-camp-body > * { flex-shrink: 0; }

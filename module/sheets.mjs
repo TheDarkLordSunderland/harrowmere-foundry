@@ -6,6 +6,7 @@ import { PATHS, pathContext, takeStep, turnBack } from "./paths.mjs";
 import { marksContext, wrestle, starve, passOn, doAct } from "./marks.mjs";
 import { openRites, performRite, pathRite, usePathPower } from "./rites.mjs";
 import { TownDay } from "./town.mjs";
+import { quickContext, runQuick, unpinQuick, chooseQuick, bindQuickbar, pinQuick } from "./quick.mjs";
 import { CHOICES, choiceOptions, applyChoice, scarContext, addScar, removeScar, rankFor } from "./choices.mjs";
 import { NATURES, HURT_BY, LASTS, natureOf, hurtOnlyBy } from "./tags.mjs";
 import { rollDying, rollAbility, rollSpecialty, rollWeapon, rollGift, rollNpcAttack, setStep, weaponTarget } from "./rolls.mjs";
@@ -176,7 +177,8 @@ export class VillagerSheet extends HarrowmereActorSheet {
     classes: ["villager"],
     position: { width: 720, height: 860 },
     actions: { hmTab: VillagerSheet.#onTab, quickStart: VillagerSheet.#onQuickStart, knacks: VillagerSheet.#onKnacks, takeStep: VillagerSheet.#onTakeStep, removeScar: VillagerSheet.#onRemoveScar, nights: VillagerSheet.#onNights, dying: VillagerSheet.#onDying, stabilise: VillagerSheet.#onStabilise, rites: VillagerSheet.#onRites, pathRite: VillagerSheet.#onPathRite, pathPower: VillagerSheet.#onPathPower, town: VillagerSheet.#onTown,
-      wrestle: VillagerSheet.#onWrestle, starve: VillagerSheet.#onStarve, passOn: VillagerSheet.#onPassOn, act: VillagerSheet.#onAct, turnBack: VillagerSheet.#onTurnBack }
+      wrestle: VillagerSheet.#onWrestle, starve: VillagerSheet.#onStarve, passOn: VillagerSheet.#onPassOn, act: VillagerSheet.#onAct, turnBack: VillagerSheet.#onTurnBack,
+      quick: VillagerSheet.#onQuick, quickAdd: VillagerSheet.#onQuickAdd, quickRemove: VillagerSheet.#onQuickRemove, quickPin: VillagerSheet.#onQuickPin }
   };
 
   static PARTS = { sheet: { template: "systems/harrowmere/templates/villager.hbs", scrollable: [".hm-body"] } };
@@ -215,6 +217,10 @@ export class VillagerSheet extends HarrowmereActorSheet {
     if (this.isEditable) return doAct(this.document, i, PATHS[this.document.system.path].acts[i]);
   }
   static #onTown() { return TownDay.open(this.document.id); }
+  static #onQuick(event, target) { return runQuick(this.document, Number(target.closest("[data-quick]").dataset.quick)); }
+  static #onQuickAdd() { if (this.isEditable) return chooseQuick(this.document); }
+  static #onQuickRemove(event, target) { event.stopPropagation(); if (this.isEditable) return unpinQuick(this.document, Number(target.closest("[data-quick]").dataset.quick)); }
+  static #onQuickPin(event, target) { const item = this._itemFrom(target); if (item && this.isEditable) return pinQuick(this.document, { kind: "item", id: item.id }); }
   static #onKnacks() { if (this.isEditable) return openKnacks(this.document); }
   static async #onTakeStep(event, target) {
     if (!this.isEditable) return;
@@ -231,6 +237,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
       ev.stopPropagation();
       if (this.isEditable) applyChoice(this.document, sel.dataset.hmChoice, sel.value);
     }));
+    bindQuickbar(this);
     this.element.querySelector("select[data-hm-scar]")?.addEventListener("change", ev => {
       ev.stopPropagation();
       if (this.isEditable && ev.target.value) addScar(this.document, ev.target.value);
@@ -260,6 +267,7 @@ export class VillagerSheet extends HarrowmereActorSheet {
       gear: of("gear"),
       ranks: HM.ranks, paths: HM.paths, blank: items.length === 0,
       down: actor.system.wounds.value === 4, stable: !!actor.getFlag("harrowmere", "stable"),
+      quick: quickContext(actor),
       pathInfo: pathContext(actor), marks: marksContext(actor), pathLocked: !!actor.system.path && !game.user.isGM, scars: scarContext(actor),
       choice: Object.fromEntries(Object.keys(CHOICES).map(k => [k, choiceOptions(k, actor.system[k])])),
       ...ladderContext(actor)

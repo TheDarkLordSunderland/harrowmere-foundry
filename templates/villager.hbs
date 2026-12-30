@@ -20,6 +20,13 @@
     </div>
   </header>
 
+  <div class="hm-quickbar" title="Quick actions: drag weapons, specialties or gifts here">
+    <span class="hm-quick-label"><i class="fa-solid fa-bolt"></i> Quick</span>
+    {{#each quick}}<a class="hm-quick-chip" data-action="quick" data-quick="{{n}}" title="{{label}}{{#if sub}} ({{sub}}){{/if}}"><i class="fa-solid {{icon}}"></i> {{label}}{{#if sub}} <small>{{sub}}</small>{{/if}}{{#if ../editable}}<i class="fa-solid fa-xmark hm-quick-x" data-action="quickRemove" title="Take it off"></i>{{/if}}</a>
+    {{else}}<span class="hm-quick-empty">Pin your most used weapons, gifts and rites here: press + or drag a row up.</span>{{/each}}
+    {{#if editable}}<a class="hm-quick-add" data-action="quickAdd" title="Pin a quick action"><i class="fa-solid fa-plus"></i></a>{{/if}}
+  </div>
+
   <nav class="hm-tabs">
     <a data-action="hmTab" data-tab="main" class="{{#if (hmEq tab 'main')}}active{{/if}}">Fight</a>
     <a data-action="hmTab" data-tab="gear" class="{{#if (hmEq tab 'gear')}}active{{/if}}">Gifts and gear</a>
@@ -67,7 +74,7 @@
           <a class="hm-item-name" data-action="rollItem">{{name}}</a>
           <span class="hm-item-sub">{{abilityLabel}} · {{kindLabel}}</span>
           <span class="hm-item-num">{{system.rating}}</span>
-          <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+          <span class="hm-ctl"><a data-action="quickPin" title="Pin to quick actions"><i class="fa-solid fa-thumbtack"></i></a><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
         </li>
         {{else}}<li class="hm-empty">No specialties yet. Drag them in or click +.</li>{{/each}}
       </ol>
@@ -79,7 +86,7 @@
           <a class="hm-item-name" data-action="rollItem" title="Attack">{{name}}</a>
           <span class="hm-item-sub">{{system.damage}}{{#if system.ap}} · armour-piercing{{/if}}{{#if system.blessed}} · <b class="hm-blessed">blessed{{#if system.blessedDawns}} until dawn{{/if}}</b>{{/if}}{{#if system.cursed}} · <b class="hm-cursed">cursed</b>{{/if}}{{#if via}} · rolls {{via}}{{/if}}{{#if reload}} · {{reload}}{{/if}}</span>
           <span class="hm-item-num">{{target}}</span>
-          <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+          <span class="hm-ctl"><a data-action="quickPin" title="Pin to quick actions"><i class="fa-solid fa-thumbtack"></i></a><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
         </li>
         {{else}}<li class="hm-empty">No weapons. Fists and bottles are S5W.</li>{{/each}}
       </ol>
@@ -104,7 +111,7 @@
         <li class="hm-item" data-item-id="{{id}}">
           <a class="hm-item-name" data-action="rollItem" title="Use it">{{name}}</a>
           <span class="hm-item-sub">{{kindLabel}}{{#if system.tell}} · tell: {{system.tell}}{{/if}}</span>
-          <span class="hm-ctl"><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
+          <span class="hm-ctl"><a data-action="quickPin" title="Pin to quick actions"><i class="fa-solid fa-thumbtack"></i></a><a data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></a><a data-action="deleteItem" title="Delete"><i class="fa-solid fa-trash"></i></a></span>
         </li>
         {{else}}<li class="hm-empty">Drag a gift from the Gifts compendium.</li>{{/each}}
       </ol>
